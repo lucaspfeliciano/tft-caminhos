@@ -1,0 +1,75 @@
+name: Coletar partidas e publicar
+
+on:
+  schedule:
+    - cron: "17 7 * * *"   # todo dia às 04:17 de Brasília
+  workflow_dispatch:        # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: coletar
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    outputs:
+      coleta: ${{ steps.coleta.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restaurar banco
+        uses: actions/cache/restore@v4
+        with:
+          path: tft.db
+          key: tftdb-${{ github.run_id }}
+          restore-keys: tftdb-
+
+      - name: Coletar
+        id: coleta
+        continue-on-error: true
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: python coletor.py --partidas 10 --max-minutos 300
+
+      - name: Salvar banco
+        if: always() && hashFiles('tft.db') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: tft.db
+          key: tftdb-${{ github.run_id }}
+
+      - name: Exportar dados e montar o site
+        run: |
+          mkdir -p _site
+          cp site/index.html _site/
+          if [ -f tft.db ]; then python export.py --dias 14 --saida _site/dados.json; fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: coletar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Avisar se a coleta falhou
+        if: needs.coletar.outputs.coleta == 'failure'
+        run: |
+          echo "::error::A coleta falhou (provavelmente a chave da Riot expirou). O site foi publicado com os dados anteriores. Atualize o secret RIOT_API_KEY."
+          exit 1

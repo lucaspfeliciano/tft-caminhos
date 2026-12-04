@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFT Caminhos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: ferramenta de treino, direta, para usar no meio da partida
+   IDEA: o próprio tabuleiro hexagonal do TFT
+   PICTURE: board 4x7 de hexágonos que se enche com as suas unidades
+   COLOUR and TYPE: arena verde-petróleo, acento prismático magenta; Chakra Petch + Inter
+   LAYOUT: board + itens à esquerda, caminhos à direita, augments embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f0,#0d1514);--card:light-dark(#ffffff,#152120);--ink:light-dark(#14201f,#e6eeec);--mut:light-dark(#5b6b69,#94a6a3);--line:light-dark(#d5dedb,#26403d);--hex:light-dark(#cfdcd8,#1b3331);--hexon:light-dark(#1f5c57,#2b7a73);--acc:#c2307a;--ok:#1f8a5b;--bad:#b8463a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+input[type=range]{accent-color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:20px;margin-bottom:12px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:40px;padding:0 12px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 12px}
+.mut{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(30px,4vw,44px)}
+.load{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.load label{border:1px solid var(--acc);color:var(--acc);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;cursor:pointer;font-weight:600}
+.load input{position:absolute;opacity:0;width:1px}
+#fonte{font-size:14px}
+#fonte b{color:var(--acc)}
+</style>
+<header class="band top">
+  <div>
+    <h1>Caminhos do board</h1>
+    <p class="mut" style="margin:6px 0 0">Monte o board e os itens que você tem. A ferramenta procura boards de Challenger/GM (BR, NA, KR, EUW) parecidos e mostra para onde eles foram e como terminaram.</p>
+  </div>
+  <div class="load"><span id="fonte">Carregando dados…</span></div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding-top:0}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.board{display:grid;gap:4px;margin:4px 0 14px}
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.row:nth-child(even){margin-left:calc(100% / 14)}
+.row:nth-child(odd){margin-right:calc(100% / 14)}
+.hx{aspect-ratio:1/1.08;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--hex);display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;border-radius:0;padding:2px;min-height:0;font-size:clamp(10px,1.3vw,13px);font-weight:600;line-height:1.1;text-align:center;transition:background .15s}
+.hx.on{background:var(--hexon);color:#fff}
+.hx .st{color:#ffd76a;font-size:11px;letter-spacing:1px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.hint{margin:8px 0 0}
+.comps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.comps button{position:relative;font-size:13px;padding:4px;line-height:1.15;min-height:48px}
+.comps button b{position:absolute;top:-6px;right:-6px;background:var(--acc);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 10px;font-size:14px;min-height:32px}
+.chip button{border:0;background:none;min-height:28px;padding:0 6px;color:var(--mut)}
+.sec{margin-top:18px}
+.sec h3{font-size:15px;margin:0 0 4px}
+</style>
+<main class="band main">
+  <section class="panel" aria-label="Seu board">
+    <h2>Seu board</h2>
+    <div class="board" id="board"></div>
+    <div class="add">
+      <input list="lu" id="iu" placeholder="Adicionar unidade (ex.: Ahri)" autocomplete="off">
+      <button id="limpar">Limpar</button>
+    </div>
+    <p class="mut hint">Toque num hexágono para trocar as estrelas. Toque em 3★ para remover.</p>
+    <div class="sec">
+      <h3>Componentes na mão</h3>
+      <div class="comps" id="comps"></div>
+    </div>
+    <div class="sec">
+      <h3>Itens completos</h3>
+      <input list="li" id="ii" placeholder="Adicionar item completo" autocomplete="off">
+      <div class="chips" id="itens"></div>
+    </div>
+    <div class="sec">
+      <label class="mut" for="minm">Unidades em comum exigidas: <b id="minv"></b></label>
+      <input type="range" id="minm" min="1" max="1" value="1" style="width:100%">
+    </div>
+  </section>
+
+<style>
+.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.path{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.path:first-of-type{border-top:0}
+.rk{font-family:"Chakra Petch",Inter,sans-serif;font-size:22px;color:var(--mut);width:1.4em}
+.nm{font-weight:600;font-size:17px}
+.avg{font-family:"Chakra Petch",Inter,sans-serif;font-size:28px;text-align:right;white-space:nowrap}
+.avg small{display:block;font:500 12px Inter;color:var(--mut)}
+.units{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px}
+.u{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--hexon);color:#fff}
+.u.miss{background:none;color:var(--ink);border:1px dashed var(--acc)}
+.carry{grid-column:2/4;font-size:14px;color:var(--mut)}
+.carry .fit{color:var(--ok);font-weight:600}
+.empty{padding:28px 0;color:var(--mut)}
+</style>
+  <section class="panel" aria-label="Caminhos">
+    <div class="res-head"><h2>Caminhos mais fortes</h2><span class="mut" id="nres"></span></div>
+    <div id="paths"></div>
+    <p class="mut" style="margin:8px 0 0">Ordenado pela colocação média ajustada à amostra (menor é melhor; a média do lobby é 4,5). Tracejado = unidade que falta.</p>
+  </section>
+</main>
+
+<style>
+.aug-in{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+@media(max-width:700px){.aug-in{grid-template-columns:minmax(0,1fr)}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:56px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.bars{margin-top:14px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .track{grid-column:1/3;order:3}}
+.bar .lab{font-weight:600;font-size:15px}
+.bar .lab small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.track{height:14px;background:var(--hex);border-radius:99px;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--hexon)}
+.track i.best{background:var(--acc)}
+.track s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mut);left:50%}
+.bar .v{font-family:"Chakra Petch",Inter,sans-serif;font-size:20px;text-align:right;white-space:nowrap}
+</style>
+<section class="band" aria-label="Augments" style="padding-top:0">
+  <div class="panel">
+    <div class="res-head"><h2>Qual augment pegar?</h2><span class="mut" id="actx"></span></div>
+    <div class="aug-in">
+      <div class="seg" role="group" aria-label="Qual augment">
+        <button data-s="1" aria-pressed="true">2-1</button><button data-s="2" aria-pressed="false">3-2</button><button data-s="3" aria-pressed="false">4-2</button>
+      </div>
+      <input list="la" class="ai" placeholder="Opção 1" autocomplete="off">
+      <input list="la" class="ai" placeholder="Opção 2" autocomplete="off">
+      <input list="la" class="ai" placeholder="Opção 3" autocomplete="off">
+    </div>
+    <div class="bars" id="bars"></div>
+    <p class="mut" style="margin:12px 0 0">Barra mais curta = colocação média melhor. A risca no meio marca 4,5. Sem opções digitadas, mostra os melhores augments desse stage para o seu board.</p>
+  </div>
+</section>
+
+<datalist id="lu"></datalist><datalist id="li"></datalist><datalist id="la"></datalist>
+
+<script>
+{
+const COMP = [
+  ["TFT_Item_BFSword","B.F. Sword"],["TFT_Item_RecurveBow","Recurve Bow"],["TFT_Item_NeedlesslyLargeRod","Rod"],
+  ["TFT_Item_TearOfTheGoddess","Tear"],["TFT_Item_ChainVest","Chain Vest"],["TFT_Item_NegatronCloak","Cloak"],
+  ["TFT_Item_GiantsBelt","Belt"],["TFT_Item_SparringGloves","Gloves"],["TFT_Item_Spatula","Spatula"],["TFT_Item_FryingPan","Frying Pan"]];
+// receita: id do item, nome, índices dos componentes em COMP (verificar ids a cada set)
+const REC = [
+ ["Deathblade","Deathblade",0,0],["MadredsBloodrazor","Giant Slayer",0,1],["HextechGunblade","Hextech Gunblade",0,2],["SpearOfShojin","Spear of Shojin",0,3],
+ ["GuardianAngel","Edge of Night",0,4],["Bloodthirster","Bloodthirster",0,5],["SteraksGage","Sterak's Gage",0,6],["InfinityEdge","Infinity Edge",0,7],
+ ["RapidFireCannon","Red Buff",1,1],["GuinsoosRageblade","Guinsoo's Rageblade",1,2],["StatikkShiv","Void Staff",1,3],["TitansResolve","Titan's Resolve",1,4],
+ ["RunaansHurricane","Kraken's Fury",1,5],["Leviathan","Nashor's Tooth",1,6],["LastWhisper","Last Whisper",1,7],
+ ["RabadonsDeathcap","Rabadon's Deathcap",2,2],["ArchangelsStaff","Archangel's Staff",2,3],["Crownguard","Crownguard",2,4],["IonicSpark","Ionic Spark",2,5],
+ ["Morellonomicon","Morellonomicon",2,6],["JeweledGauntlet","Jeweled Gauntlet",2,7],
+ ["BlueBuff","Blue Buff",3,3],["FrozenHeart","Protector's Vow",3,4],["AdaptiveHelm","Adaptive Helm",3,5],["Redemption","Redemption",3,6],["UnstableConcoction","Hand of Justice",3,7],
+ ["BrambleVest","Bramble Vest",4,4],["GargoyleStoneplate","Gargoyle Stoneplate",4,5],["RedBuff","Sunfire Cape",4,6],["NightHarvester","Steadfast Heart",4,7],
+ ["DragonsClaw","Dragon's Claw",5,5],["SpectralGauntlet","Evenshroud",5,6],["Quicksilver","Quicksilver",5,7],
+ ["WarmogsArmor","Warmog's Armor",6,6],["PowerGauntlet","Striker's Flail",6,7],["ThiefsGloves","Thief's Gloves",7,7]
+].map(r=>({id:"TFT_Item_"+r[0],nome:r[1],c:[r[2],r[3]]}));
+const RECID = Object.fromEntries(REC.map(r=>[r.id,r]));
+const K = 12, MEDIA = 4.5;
+
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const camel = s=>s.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
+const nomeU = id=>camel(id.replace(/^TFT\d*_/,""));
+const nomeT = id=>camel(id.replace(/^(TFT\d*_|Set\d+_)/,""));
+const nomeA = id=>camel(id.replace(/^.*Augment_/,"").replace(/^TFT\d*_/,""));
+const nomeI = id=>RECID[id]?.nome || camel(id.replace(/^.*Item_/,"").replace(/^TFT\d*_/,""));
+
+let D, B, fonte, sel=[], mao=Array(COMP.length).fill(0), feitos=[], stage=1, minm=1;
+
+function preparar(raw, rotulo){
+  D = raw; fonte = rotulo;
+  const ci = Object.fromEntries(COMP.map((c,i)=>[c[0],i]));
+  D.ic = D.i.map(id=>RECID[id]?.c || (ci[id]!==undefined?[ci[id]]:[]));
+  B = D.b.map(b=>({p:b[0], us:b[1], uset:new Set(b[1].map(x=>x[0])), a:b[2], t:b[3]}));
+  const ord = (arr,f)=>arr.map((x,i)=>[f(x),i]).sort((x,y)=>x[0].localeCompare(y[0]));
+  D.mapU={}; D.mapI={}; D.mapA={};
+  $("#lu").innerHTML = ord(D.u,nomeU).map(([n,i])=>(D.mapU[n.toLowerCase()]=i,`<option value="${esc(n)}">`)).join("");
+  $("#li").innerHTML = ord(D.i,nomeI).filter(([,i])=>!COMP.some(c=>c[0]===D.i[i])).map(([n,i])=>(D.mapI[n.toLowerCase()]=i,`<option value="${esc(n)}">`)).join("");
+  $("#la").innerHTML = ord(D.a,nomeA).map(([n,i])=>(D.mapA[n.toLowerCase()]=i,`<option value="${esc(n)}">`)).join("");
+  sel=[]; feitos=[];
+  const st = carregarEstado();
+  if (st) { sel = st.sel.filter(x=>D.mapU[x.n.toLowerCase()]!==undefined).map(x=>({u:D.mapU[x.n.toLowerCase()],s:x.s}));
+            feitos = st.feitos.map(n=>D.mapI[n.toLowerCase()]).filter(i=>i!==undefined); mao = st.mao||mao; }
+  else if (rotulo==="exemplo") { sel = ["ahri","evelynn"].map((n,k)=>({u:D.mapU[n],s:2-k})).filter(x=>x.u!==undefined); mao[2]=1; mao[3]=1; }
+  minm = Math.max(1, sel.length);
+  $("#fonte").innerHTML = rotulo==="exemplo"
+    ? `<b>Ainda sem partidas coletadas</b> · mostrando dados de exemplo inventados`
+    : `Set ${esc(D.set)} · ${D.partidas.toLocaleString("pt-BR")} partidas · gerado em ${esc(D.gerado)}${D.dias?` · últimos ${esc(D.dias)} dias`:""}`;
+  tudo();
+}
+
+function salvar(){ try{ localStorage.setItem("tftcam", JSON.stringify({sel:sel.map(x=>({n:nomeU(D.u[x.u]),s:x.s})),feitos:feitos.map(i=>nomeI(D.i[i])),mao})) }catch(e){} }
+function carregarEstado(){ try{ return JSON.parse(localStorage.getItem("tftcam")) }catch(e){ return null } }
+
+function compativel(itemIdx){ const c=D.ic[itemIdx]; return c.length>0 && c.some(k=>mao[k]>0); }
+
+function filtrar(){
+  const need = Math.min(minm, sel.length);
+  const temItens = feitos.length>0 || mao.some(x=>x>0);
+  const fs = new Set(feitos);
+  return B.filter(b=>{
+    let c=0; for (const s of sel) if (b.uset.has(s.u)) c++;
+    if (c<need) return false;
+    if (!temItens) return true;
+    for (const u of b.us) for (const it of u[2]) if (fs.has(it) || compativel(it)) return true;
+    return false;
+  });
+}
+
+function grupos(bs){
+  const g = new Map();
+  for (const b of bs){
+    const top = [...b.t].sort((x,y)=>y[1]-x[1]).slice(0,2);
+    const key = top.map(t=>nomeT(D.t[t[0]])).join(" + ") || "Sem trait ativa";
+    if (!g.has(key)) g.set(key,{key,n:0,soma:0,top4:0,uc:new Map(),carry:new Map(),nt:0});
+    const x = g.get(key); x.n++; x.soma+=b.p; x.top4+=b.p<=4; x.nt+=top[0]?top[0][1]:0;
+    for (const u of b.us){
+      x.uc.set(u[0],(x.uc.get(u[0])||0)+1);
+      if (u[2].length>=3){ const c = x.carry.get(u[0]) || {n:0,it:new Map()}; c.n++;
+        for (const it of u[2]) c.it.set(it,(c.it.get(it)||0)+1); x.carry.set(u[0],c); }
+    }
+  }
+  return [...g.values()].map(x=>({...x, media:x.soma/x.n, ajust:(x.soma+MEDIA*K)/(x.n+K)})).sort((a,b)=>a.ajust-b.ajust);
+}
+
+function desenharBoard(){
+  let h="", i=0;
+  for (let r=0;r<4;r++){ h+=`<div class="row">`;
+    for (let c=0;c<7;c++,i++){ const s=sel[i];
+      h+= s ? `<button class="hx on" data-i="${i}" aria-label="${esc(nomeU(D.u[s.u]))} ${s.s} estrelas"><span class="st">${"★".repeat(s.s)}</span>${esc(nomeU(D.u[s.u]))}</button>`
+            : `<span class="hx" aria-hidden="true"></span>`; }
+    h+=`</div>`; }
+  $("#board").innerHTML=h;
+  $("#comps").innerHTML = COMP.map((c,i)=>`<button data-c="${i}" title="Clique para somar, clique com o botão direito para tirar">${esc(c[1])}${mao[i]?`<b>${mao[i]}</b>`:""}</button>`).join("");
+  $("#itens").innerHTML = feitos.map((it,k)=>`<span class="chip">${esc(nomeI(D.i[it]))}<button data-f="${k}" aria-label="Remover">×</button></span>`).join("")
+    + (mao.some(x=>x>0)?`<span class="chip">limpar componentes<button data-lc="1" aria-label="Limpar componentes">×</button></span>`:"");
+  const r=$("#minm"); r.max=Math.max(1,sel.length); minm=Math.min(Math.max(1,minm),Math.max(1,sel.length)); r.value=minm;
+  $("#minv").textContent = sel.length ? `${minm} de ${sel.length}` : "nenhuma unidade no board";
+}
+
+function desenharCaminhos(bs){
+  const gs = grupos(bs).filter(g=>g.n>=5).slice(0,6);
+  $("#nres").textContent = `${bs.length.toLocaleString("pt-BR")} boards parecidos`;
+  if (!gs.length){ $("#paths").innerHTML=`<p class="empty">Nenhum board parecido. Diminua as unidades em comum exigidas ou tire itens.</p>`; return; }
+  const tenho = new Set(sel.map(s=>s.u));
+  $("#paths").innerHTML = gs.map((g,k)=>{
+    const core = [...g.uc].filter(([,n])=>n/g.n>=0.5).sort((a,b)=>b[1]-a[1]).slice(0,9);
+    const cr = [...g.carry].sort((a,b)=>b[1].n-a[1].n)[0];
+    let carry = "";
+    if (cr){ const its=[...cr[1].it].sort((a,b)=>b[1]-a[1]).slice(0,3);
+      carry = `Carry: <b>${esc(nomeU(D.u[cr[0]]))}</b> com ${its.map(([it])=>`<span class="${compativel(it)||feitos.includes(it)?"fit":""}">${esc(nomeI(D.i[it]))}</span>`).join(", ")}`; }
+    return `<div class="path"><span class="rk">${k+1}</span><span class="nm">${esc(g.key)}<br><span class="mut">${g.n} boards · top 4 em ${Math.round(100*g.top4/g.n)}% · em média ${Math.round(g.nt/g.n)} ${esc(g.key.split(" + ")[0])}</span></span>
+      <span class="avg">${g.media.toFixed(2).replace(".",",")}<small>colocação média</small></span>
+      <div class="units">${core.map(([u])=>`<span class="u ${tenho.has(u)?"":"miss"}">${esc(nomeU(D.u[u]))}</span>`).join("")}</div>
+      <div class="carry">${carry}</div></div>`;
+  }).join("");
+}
+
+function statsAug(bs, idx){
+  const m=new Map();
+  for (const b of bs){ const a=b.a[stage-1]; if (a===undefined || (idx && !idx.has(a))) continue;
+    const x=m.get(a)||{n:0,s:0,t4:0}; x.n++; x.s+=b.p; x.t4+=b.p<=4; m.set(a,x); }
+  return m;
+}
+
+function desenharAugs(bs){
+  const escolhidos = [...document.querySelectorAll(".ai")].map(e=>D.mapA[e.value.trim().toLowerCase()]).filter(x=>x!==undefined);
+  let linhas;
+  if (escolhidos.length){
+    const set=new Set(escolhidos), loc=statsAug(bs,set), ger=statsAug(B,set);
+    linhas = escolhidos.map(a=>{ const l=loc.get(a), g=ger.get(a); const x = l&&l.n>=10 ? l : g;
+      return x ? {a, n:x.n, m:(x.s+MEDIA*K)/(x.n+K), t4:x.t4/x.n, ctx: x===l?"no seu caminho":"geral (poucos dados no seu caminho)"} : {a,n:0}; });
+    $("#actx").textContent = "Comparando as suas opções";
+  } else {
+    const loc=statsAug(bs);
+    linhas = [...loc].filter(([,x])=>x.n>=10).map(([a,x])=>({a,n:x.n,m:(x.s+MEDIA*K)/(x.n+K),t4:x.t4/x.n,ctx:"no seu caminho"})).sort((p,q)=>p.m-q.m).slice(0,8);
+    $("#actx").textContent = "Melhores para o seu board";
+  }
+  const best = Math.min(...linhas.filter(l=>l.n).map(l=>l.m));
+  $("#bars").innerHTML = linhas.length ? linhas.map(l=> l.n ? `<div class="bar"><span class="lab">${esc(nomeA(D.a[l.a]))}<small>${l.n} jogos ${esc(l.ctx)} · top 4 em ${Math.round(100*l.t4)}%</small></span>
+      <span class="track"><i class="${l.m===best?"best":""}" style="width:${((l.m-1)/7*100).toFixed(1)}%"></i><s></s></span><span class="v">${l.m.toFixed(2).replace(".",",")}</span></div>`
+      : `<div class="bar"><span class="lab">${esc(nomeA(D.a[l.a]))}<small>sem jogos neste stage</small></span><span class="track"></span><span class="v">–</span></div>`).join("")
+    : `<p class="empty">Sem dados suficientes para este stage.</p>`;
+}
+
+function tudo(){ desenharBoard(); const bs=filtrar(); desenharCaminhos(bs); desenharAugs(bs); salvar(); }
+
+// eventos
+$("#iu").addEventListener("change",e=>{ const u=D.mapU[e.target.value.trim().toLowerCase()];
+  if (u!==undefined && sel.length<28 && !sel.some(s=>s.u===u)){ sel.push({u,s:1}); minm=sel.length; } e.target.value=""; tudo(); });
+$("#ii").addEventListener("change",e=>{ const i=D.mapI[e.target.value.trim().toLowerCase()]; if (i!==undefined) feitos.push(i); e.target.value=""; tudo(); });
+$("#board").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; const s=sel[+b.dataset.i];
+  if (s.s<3) s.s++; else { sel.splice(+b.dataset.i,1); minm=Math.min(minm,sel.length); } tudo(); });
+$("#comps").addEventListener("click",e=>{ const b=e.target.closest("[data-c]"); if(b){ mao[+b.dataset.c]++; tudo(); } });
+$("#comps").addEventListener("contextmenu",e=>{ const b=e.target.closest("[data-c]"); if(b){ e.preventDefault(); mao[+b.dataset.c]=Math.max(0,mao[+b.dataset.c]-1); tudo(); } });
+$("#itens").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  if (b.dataset.lc) mao.fill(0); else feitos.splice(+b.dataset.f,1); tudo(); });
+$("#limpar").addEventListener("click",()=>{ sel=[]; feitos=[]; mao.fill(0); minm=1; tudo(); });
+$("#minm").addEventListener("input",e=>{ minm=+e.target.value; tudo(); });
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{ stage=+b.dataset.s;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
+document.querySelectorAll(".ai").forEach(e=>e.addEventListener("change",tudo));
+
+// dados de exemplo (inventados) para a página abrir já em uso
+function exemplo(){
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const arq=[
+    {t:[["KDA",6],["Prodigy",2]],u:["Ahri","Akali","Evelynn","Seraphine","Kaisa","Lux","Galio","Sona"],c:"Ahri",it:["JeweledGauntlet","BlueBuff","RabadonsDeathcap"],m:3.6},
+    {t:[["Pentakill",5],["Bodyguard",2]],u:["Kayle","Yorick","Mordekaiser","Karthus","Olaf","Galio","Sona"],c:"Kayle",it:["GuinsoosRageblade","Deathblade","LastWhisper"],m:3.9},
+    {t:[["TrueDamage",4],["Renegade",2]],u:["Yone","Ekko","Qiyana","Senna","Samira","Wukong","Galio"],c:"Yone",it:["InfinityEdge","Bloodthirster","SteraksGage"],m:4.1},
+    {t:[["Hyperpop",6],["Juggernaut",2]],u:["Ziggs","Tristana","Kobuko","Lulu","Poppy","Wukong","Zac"],c:"Tristana",it:["GuinsoosRageblade","RapidFireCannon","InfinityEdge"],m:4.4},
+    {t:[["Heartsteel",5],["Classical",2]],u:["Alune","Sett","Kayn","Yasuo","Nasus","Syndra","Zac"],c:"Alune",it:["ArchangelsStaff","SpearOfShojin","JeweledGauntlet"],m:4.7},
+    {t:[["BeachPop",4],["Trickshot",2]],u:["Ashe","Jinx","Vayne","Aphelios","Zac","Pyke","Galio"],c:"Jinx",it:["RapidFireCannon","LastWhisper","InfinityEdge"],m:5.0}];
+  const augs=["AdvancedLoan","DoubleTrouble","Flexible","Verticality","Swordsmith","Staffsmith","BonusGifts","TraitLadder","SoulAwakening","BoxingLessons","HoldTheLine","GroupHug","Recombobulator","GoodForSomething","JeweledLotusII","PrismaticTicket","NewRecruitPlus","FlowingTears"];
+  const bonus=augs.map(()=>rnd()*1.4-0.7);
+  const U=[],I=[],A=augs.map(a=>"TFT19_Augment_"+a),T=[]; const ix=(arr,v)=>{let i=arr.indexOf(v); if(i<0){arr.push(v); i=arr.length-1;} return i;};
+  const b=[];
+  for (let g=0; g<300; g++){
+    const jog=[];
+    for (let p=0;p<8;p++){ const c=arq[Math.floor(rnd()*arq.length)]; const as=[0,1,2].map(()=>Math.floor(rnd()*augs.length));
+      const score=c.m+as.reduce((s,a)=>s+bonus[a],0)/2+(rnd()-0.5)*3; jog.push({c,as,score}); }
+    jog.sort((x,y)=>x.score-y.score).forEach((j,k)=>{
+      const us=j.c.u.filter(()=>rnd()>0.15).map(n=>[ix(U,"TFT19_"+n), rnd()>0.7?3:2, n===j.c.c? j.c.it.map(i=>ix(I,"TFT_Item_"+i)) : (rnd()>0.6?[ix(I,"TFT_Item_"+REC[Math.floor(rnd()*REC.length)].id.slice(9))]:[])]);
+      b.push([k+1, us, j.as, j.c.t.map(t=>[ix(T,"TFT19_"+t[0]), t[1]-(rnd()>0.7?1:0)])]); });
+  }
+  return {set:19, partidas:300, gerado:"exemplo", u:U, i:I, a:A, t:T, b};
+}
+fetch("dados.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject())
+  .then(raw=>{ if(!raw.b||!raw.b.length) throw 0; preparar(raw,"arquivo"); })
+  .catch(()=>preparar(exemplo(),"exemplo"));
+}
+</script>
+</body>
+</html>

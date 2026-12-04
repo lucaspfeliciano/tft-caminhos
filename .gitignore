@@ -1,0 +1,6 @@
+tft.db
+dados.json
+site/dados.json
+saida/
+_site/
+__pycache__/
