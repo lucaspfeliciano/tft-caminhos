@@ -11,20 +11,25 @@
    IDEA: o próprio tabuleiro hexagonal do TFT
    PICTURE: board 4x7 de hexágonos que se enche com as suas unidades
    COLOUR and TYPE: arena verde-petróleo, acento prismático magenta; Chakra Petch + Inter
-   LAYOUT: board + itens à esquerda, caminhos à direita, augments embaixo */
-:root{color-scheme:light dark;--bg:light-dark(#eef2f0,#0d1514);--card:light-dark(#ffffff,#152120);--ink:light-dark(#14201f,#e6eeec);--mut:light-dark(#5b6b69,#94a6a3);--line:light-dark(#d5dedb,#26403d);--hex:light-dark(#cfdcd8,#1b3331);--hexon:light-dark(#1f5c57,#2b7a73);--acc:#c2307a;--ok:#1f8a5b;--bad:#b8463a}
+   LAYOUT: board + itens à esquerda, caminhos à direita, augments e desbloqueios embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f0,#0d1514);--card:light-dark(#ffffff,#152120);--ink:light-dark(#14201f,#e6eeec);--mut:light-dark(#5b6b69,#94a6a3);--line:light-dark(#d5dedb,#26403d);--hex:light-dark(#cfdcd8,#1b3331);--hexon:light-dark(#1f5c57,#2b7a73);--acc:#c2307a;--ok:light-dark(#1d7a51,#4cc38a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-input[type=range]{accent-color:var(--acc)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
 h2{font-size:20px;margin-bottom:12px}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
-button,input,select{font:inherit;font-size:16px;color:inherit}
+button,input{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:40px;padding:0 12px}
-button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 12px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[list],input[type=search]{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 12px}
+input[type=range]{accent-color:var(--acc)}
+a{color:inherit}
 .mut{color:var(--mut);font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tier{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:6px;font:700 13px "Chakra Petch",Inter,sans-serif;color:#fff;background:#6b7a78;vertical-align:2px}
+.tier.S{background:var(--acc)}.tier.A{background:#2b7a73}.tier.B{background:#4f6f9a}.tier.C{background:#8a7a55}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -33,24 +38,20 @@ input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--l
 <style>
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .top h1{font-size:clamp(30px,4vw,44px)}
-.load{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.load label{border:1px solid var(--acc);color:var(--acc);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;cursor:pointer;font-weight:600}
-.load input{position:absolute;opacity:0;width:1px}
-#fonte{font-size:14px}
+#fonte{font-size:14px;max-width:34em}
 #fonte b{color:var(--acc)}
 </style>
 <header class="band top">
   <div>
     <h1>Caminhos do board</h1>
-    <p class="mut" style="margin:6px 0 0">Monte o board e os itens que você tem. A ferramenta procura boards de Challenger/GM (BR, NA, KR, EUW) parecidos e mostra para onde eles foram e como terminaram.</p>
+    <p class="mut" style="margin:6px 0 0">Monte o board e os itens que você tem. A página cruza com as comps dos pros e, quando houver coleta, com boards reais de Challenger/GM.</p>
   </div>
-  <div class="load"><span id="fonte">Carregando dados…</span></div>
+  <span id="fonte" class="mut">Carregando dados…</span>
 </header>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding-top:0}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .board{display:grid;gap:4px;margin:4px 0 14px}
 .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .row:nth-child(even){margin-left:calc(100% / 14)}
@@ -59,7 +60,6 @@ input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--l
 .hx.on{background:var(--hexon);color:#fff}
 .hx .st{color:#ffd76a;font-size:11px;letter-spacing:1px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.hint{margin:8px 0 0}
 .comps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
 .comps button{position:relative;font-size:13px;padding:4px;line-height:1.15;min-height:48px}
 .comps button b{position:absolute;top:-6px;right:-6px;background:var(--acc);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
@@ -68,6 +68,23 @@ input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--l
 .chip button{border:0;background:none;min-height:28px;padding:0 6px;color:var(--mut)}
 .sec{margin-top:18px}
 .sec h3{font-size:15px;margin:0 0 4px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:6px}
+.tabs button{border:0;border-radius:0}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+.path{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.path:first-child{border-top:0}
+.nm{font-weight:600;font-size:17px}
+.nm a{text-decoration:none}.nm a:hover{text-decoration:underline}
+.avg{font-family:"Chakra Petch",Inter,sans-serif;font-size:26px;text-align:right;white-space:nowrap}
+.avg small{display:block;font:500 12px Inter,sans-serif;color:var(--mut)}
+.units{grid-column:1/3;display:flex;flex-wrap:wrap;gap:4px}
+.u{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--hexon);color:#fff;white-space:nowrap}
+.u.miss{background:none;color:var(--ink);border:1px dashed var(--acc)}
+.it{grid-column:1/3;font-size:14px;color:var(--mut)}
+.it b{color:var(--ink);font-weight:600}
+.fit{color:var(--ok);font-weight:600}
+.dica{grid-column:1/3;font-size:14px;border-left:3px solid var(--acc);padding-left:10px}
+.empty{padding:20px 0;color:var(--mut)}
 </style>
 <main class="band main">
   <section class="panel" aria-label="Seu board">
@@ -77,9 +94,10 @@ input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--l
       <input list="lu" id="iu" placeholder="Adicionar unidade (ex.: Ahri)" autocomplete="off">
       <button id="limpar">Limpar</button>
     </div>
-    <p class="mut hint">Toque num hexágono para trocar as estrelas. Toque em 3★ para remover.</p>
+    <p class="mut" style="margin:8px 0 0">Toque num hexágono para trocar as estrelas. Toque em 3★ para remover.</p>
     <div class="sec">
       <h3>Componentes na mão</h3>
+      <p class="mut" style="margin:0">Clique soma, botão direito tira.</p>
       <div class="comps" id="comps"></div>
     </div>
     <div class="sec">
@@ -87,31 +105,15 @@ input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--l
       <input list="li" id="ii" placeholder="Adicionar item completo" autocomplete="off">
       <div class="chips" id="itens"></div>
     </div>
-    <div class="sec">
-      <label class="mut" for="minm">Unidades em comum exigidas: <b id="minv"></b></label>
-      <input type="range" id="minm" min="1" max="1" value="1" style="width:100%">
-    </div>
   </section>
 
-<style>
-.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.path{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start}
-.path:first-of-type{border-top:0}
-.rk{font-family:"Chakra Petch",Inter,sans-serif;font-size:22px;color:var(--mut);width:1.4em}
-.nm{font-weight:600;font-size:17px}
-.avg{font-family:"Chakra Petch",Inter,sans-serif;font-size:28px;text-align:right;white-space:nowrap}
-.avg small{display:block;font:500 12px Inter;color:var(--mut)}
-.units{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px}
-.u{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--hexon);color:#fff}
-.u.miss{background:none;color:var(--ink);border:1px dashed var(--acc)}
-.carry{grid-column:2/4;font-size:14px;color:var(--mut)}
-.carry .fit{color:var(--ok);font-weight:600}
-.empty{padding:28px 0;color:var(--mut)}
-</style>
   <section class="panel" aria-label="Caminhos">
-    <div class="res-head"><h2>Caminhos mais fortes</h2><span class="mut" id="nres"></span></div>
+    <div class="res-head"><h2>Para onde ir</h2><span class="mut" id="nres"></span></div>
+    <div class="tabs" role="group" aria-label="Fonte">
+      <button data-v="pro" aria-pressed="true">Comps dos pros</button><button data-v="dados" aria-pressed="false">Boards Challenger/GM</button>
+    </div>
     <div id="paths"></div>
-    <p class="mut" style="margin:8px 0 0">Ordenado pela colocação média ajustada à amostra (menor é melhor; a média do lobby é 4,5). Tracejado = unidade que falta.</p>
+    <p class="mut" id="nota" style="margin:8px 0 0"></p>
   </section>
 </main>
 
@@ -135,16 +137,51 @@ input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--l
 <section class="band" aria-label="Augments" style="padding-top:0">
   <div class="panel">
     <div class="res-head"><h2>Qual augment pegar?</h2><span class="mut" id="actx"></span></div>
-    <div class="aug-in">
-      <div class="seg" role="group" aria-label="Qual augment">
-        <button data-s="1" aria-pressed="true">2-1</button><button data-s="2" aria-pressed="false">3-2</button><button data-s="3" aria-pressed="false">4-2</button>
+    <div id="augbox">
+      <div class="aug-in">
+        <div class="seg" role="group" aria-label="Qual augment">
+          <button data-s="1" aria-pressed="true">2-1</button><button data-s="2" aria-pressed="false">3-2</button><button data-s="3" aria-pressed="false">4-2</button>
+        </div>
+        <input list="la" class="ai" placeholder="Opção 1" autocomplete="off">
+        <input list="la" class="ai" placeholder="Opção 2" autocomplete="off">
+        <input list="la" class="ai" placeholder="Opção 3" autocomplete="off">
       </div>
-      <input list="la" class="ai" placeholder="Opção 1" autocomplete="off">
-      <input list="la" class="ai" placeholder="Opção 2" autocomplete="off">
-      <input list="la" class="ai" placeholder="Opção 3" autocomplete="off">
+      <div class="bars" id="bars"></div>
+      <p class="mut" style="margin:12px 0 0">Barra mais curta = colocação média melhor. A risca no meio marca 4,5. Sem opções digitadas, mostra os melhores desse stage para o seu board.</p>
     </div>
-    <div class="bars" id="bars"></div>
-    <p class="mut" style="margin:12px 0 0">Barra mais curta = colocação média melhor. A risca no meio marca 4,5. Sem opções digitadas, mostra os melhores augments desse stage para o seu board.</p>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;padding-top:0}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.ul{display:grid;gap:0}
+.ul>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.ul>div:first-child{border-top:0}
+.ul .c{font:700 15px "Chakra Petch",Inter,sans-serif;white-space:nowrap}
+.ul .c small{display:block;font:500 12px Inter,sans-serif;color:var(--mut)}
+.ul p{margin:0;font-size:15px}
+.ul .tip{color:var(--mut);font-size:14px}
+.ul .hot{background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:8px;padding-inline:8px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tl{display:grid;gap:10px}
+.tl div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.src{font-size:13px;color:var(--mut);margin-top:12px}
+</style>
+<section class="band two" aria-label="Referência">
+  <div class="panel">
+    <div class="res-head"><h2>Desbloqueios</h2><span class="mut" id="nunl"></span></div>
+    <div class="ul" id="perto"></div>
+    <details style="margin-top:8px"><summary>Ver todos os 32</summary>
+      <input type="search" id="busca" placeholder="Buscar campeão ou condição" style="margin:6px 0 4px">
+      <div class="ul" id="todos"></div>
+    </details>
+    <p class="src">Condições: <a href="https://tftlab.com.br/desbloqueios">TFTLab</a>, patch 19.1.</p>
+  </div>
+  <div class="panel">
+    <h2>Tier list TFT Academy</h2>
+    <div class="tl" id="acad"></div>
+    <p class="src"><a href="https://tftacademy.com/tierlist/comps">TFT Academy</a>, patch 19.1b. Só os nomes das comps estão disponíveis para leitura automática.</p>
   </div>
 </section>
 
@@ -152,11 +189,10 @@ input[type=text],input[list]{width:100%;min-height:44px;border:1px solid var(--l
 
 <script>
 {
-const COMP = [
-  ["TFT_Item_BFSword","B.F. Sword"],["TFT_Item_RecurveBow","Recurve Bow"],["TFT_Item_NeedlesslyLargeRod","Rod"],
+// ---------- dados fixos -----------------------------------------------------
+const COMP = [["TFT_Item_BFSword","B.F. Sword"],["TFT_Item_RecurveBow","Recurve Bow"],["TFT_Item_NeedlesslyLargeRod","Rod"],
   ["TFT_Item_TearOfTheGoddess","Tear"],["TFT_Item_ChainVest","Chain Vest"],["TFT_Item_NegatronCloak","Cloak"],
   ["TFT_Item_GiantsBelt","Belt"],["TFT_Item_SparringGloves","Gloves"],["TFT_Item_Spatula","Spatula"],["TFT_Item_FryingPan","Frying Pan"]];
-// receita: id do item, nome, índices dos componentes em COMP (verificar ids a cada set)
 const REC = [
  ["Deathblade","Deathblade",0,0],["MadredsBloodrazor","Giant Slayer",0,1],["HextechGunblade","Hextech Gunblade",0,2],["SpearOfShojin","Spear of Shojin",0,3],
  ["GuardianAngel","Edge of Night",0,4],["Bloodthirster","Bloodthirster",0,5],["SteraksGage","Sterak's Gage",0,6],["InfinityEdge","Infinity Edge",0,7],
@@ -164,185 +200,258 @@ const REC = [
  ["RunaansHurricane","Kraken's Fury",1,5],["Leviathan","Nashor's Tooth",1,6],["LastWhisper","Last Whisper",1,7],
  ["RabadonsDeathcap","Rabadon's Deathcap",2,2],["ArchangelsStaff","Archangel's Staff",2,3],["Crownguard","Crownguard",2,4],["IonicSpark","Ionic Spark",2,5],
  ["Morellonomicon","Morellonomicon",2,6],["JeweledGauntlet","Jeweled Gauntlet",2,7],
- ["BlueBuff","Blue Buff",3,3],["FrozenHeart","Protector's Vow",3,4],["AdaptiveHelm","Adaptive Helm",3,5],["Redemption","Redemption",3,6],["UnstableConcoction","Hand of Justice",3,7],
+ ["BlueBuff","Blue Buff",3,3],["FrozenHeart","Protector's Vow",3,4],["AdaptiveHelm","Adaptive Helm",3,5],["Redemption","Spirit Visage",3,6],["UnstableConcoction","Hand of Justice",3,7],
  ["BrambleVest","Bramble Vest",4,4],["GargoyleStoneplate","Gargoyle Stoneplate",4,5],["RedBuff","Sunfire Cape",4,6],["NightHarvester","Steadfast Heart",4,7],
  ["DragonsClaw","Dragon's Claw",5,5],["SpectralGauntlet","Evenshroud",5,6],["Quicksilver","Quicksilver",5,7],
  ["WarmogsArmor","Warmog's Armor",6,6],["PowerGauntlet","Striker's Flail",6,7],["ThiefsGloves","Thief's Gloves",7,7]
 ].map(r=>({id:"TFT_Item_"+r[0],nome:r[1],c:[r[2],r[3]]}));
 const RECID = Object.fromEntries(REC.map(r=>[r.id,r]));
-const K = 12, MEDIA = 4.5;
+const RECNOME = Object.fromEntries(REC.map(r=>[r.nome,r]));
 
+// comps dos pros: TFTLab (tier S a B), patch 19.1. [nome, tier TFTLab, tier TFT Academy, estilo, unidades "Nome*estrelas", carry, itens do carry, outros "Unidade:item|item", dica, slug]
+const L = "https://tftlab.com.br/comps/";
+const PRO = [
+ ["Zeri Fast 9","S","","Fast 9","Jax,Galio,Leona,Nunu & Willump,Vi,Dr. Mundo*2,Smeech*2,Bard,Zeri*2","Zeri","Spear of Shojin|Striker's Flail|Infinity Edge",["Dr. Mundo:Warmog's Armor|Dragon's Claw|Bramble Vest","Smeech:Bloodthirster|Sterak's Gage|Titan's Resolve","Nunu & Willump:Sunfire Cape"],"Faça streak cedo com itens de AD, chegue ao stage 5 com 60+ de gold e suba para 9 sem roll down no caminho.","zeri-fast-9"],
+ ["Ahri Alune","S","S","Fast 8","Ahri*2,Garen*2,Alune*2,Leona,K'Sante,Viego,Yone,Malzahar","Ahri","Spear of Shojin|Jeweled Gauntlet|Striker's Flail",["Garen:Gargoyle Stoneplate|Sterak's Gage|Sterak's Gage","Alune:Morellonomicon|Spear of Shojin","Yone:Thief's Gloves"],"","ahri-alune"],
+ ["Jhin Jazz","S","","Fast 8","Jhin*2,Vladimir*2,Thresh*2,Galio,Nasus,K'Sante,Lucian,Mel","Jhin","Last Whisper|Deathblade|Infinity Edge",["Vladimir:Morellonomicon|Void Staff|Blue Buff","Thresh:Gargoyle Stoneplate|Spirit Visage|Crownguard"],"Jogue quando tiver Classical no 2-1. Segure itens de AD.","jazz-jhin"],
+ ["Zeri Vlad Rush 9","A","","Fast 9","Rell*2,Vladimir*2,Zeri*2,Smeech*2","Zeri","Spear of Shojin|Infinity Edge|Last Whisper",["Rell:Gargoyle Stoneplate|Crownguard|Warmog's Armor","Vladimir:Blue Buff|Morellonomicon|Adaptive Helm","Smeech:Bloodthirster|Sterak's Gage"],"","goth-vladdies"],
+ ["K/DA RR","A","A","Reroll","Akali,Lillia,Ekko,Leona,Gragas,Ahri,Neeko*3,Evelynn*3,Seraphine*3","Neeko","Nashor's Tooth|Striker's Flail|Jeweled Gauntlet",["Evelynn:Thief's Gloves","Seraphine:Morellonomicon|Void Staff","Akali:Red Buff|Edge of Night","Gragas:Gargoyle Stoneplate|Spirit Visage|Warmog's Armor"],"Roll no 2-2 ou 2-3 para desbloquear Seraphine. Jogue com várias cópias ou itens e augments que apontem para cá.","k-da-rr"],
+ ["Ziggs Kobuko RR","A","A","Reroll","Kobuko*3,Ziggs*3,Teemo*2,Seraphine*3,Swain,Tristana,Lulu","Ziggs","Guinsoo's Rageblade|Rabadon's Deathcap|Giant Slayer",["Kobuko:Gargoyle Stoneplate|Spirit Visage|Crownguard","Teemo:Blue Buff|Jeweled Gauntlet|Striker's Flail","Seraphine:Void Staff|Morellonomicon|Spear of Shojin"],"Precisa de 2 Ziggs até o 1-4 ou 2-1 (desbloqueia Kobuko). Dê 4 rerolls antes do 2-5 para liberar Seraphine.","ziggs-kobuko-rr"],
+ ["Jinx Jazz","A","","Fast 8","Braum,Annie,Galio,Shyvana*2,Smeech*2,Lucian,Mel,Yuumi*2,Jinx*2","Jinx","Guinsoo's Rageblade|Infinity Edge|Kraken's Fury",["Shyvana:Spirit Visage|Gargoyle Stoneplate|Protector's Vow","Yuumi:Jeweled Gauntlet|Striker's Flail|Blue Buff","Smeech:Sterak's Gage|Titan's Resolve|Bloodthirster"],"Abre com Ionic Spark e fecha no nível 9 com Smeech.","jazz-jinx"],
+ ["Ahri Jazz","A","","Fast 8","K'Sante,Galio,Swain,Garen,Leona*2,Lucian,Mel,Ahri*2","Ahri","Blue Buff|Jeweled Gauntlet|Striker's Flail",["Leona:Spirit Visage|Gargoyle Stoneplate|Warmog's Armor","Mel:Morellonomicon|Void Staff"],"Abre com Neeko e sobe para 8 com Neeko e Lillia 2★.","ahri-jazz"],
+ ["Vayne Graves","A","A","Fast 8","Zac*2,Yorick,Graves*2,Maracas,Taric,Pyke*2,Olaf,Vayne*2,Gnar","Vayne","Guinsoo's Rageblade|Kraken's Fury|Giant Slayer",["Zac:Sunfire Cape|Gargoyle Stoneplate|Warmog's Armor","Graves:Sterak's Gage|Deathblade|Hand of Justice","Pyke:Edge of Night|Last Whisper|Hand of Justice"],"","vayne-graves-colossos"],
+ ["Vayne Colossos","A","","Fast 8","Ídolo Infernal,Olaf,Braum,Yorick,Zac*2,Gnar,Pyke,Draven,Vayne*2,Twisted Fate","Vayne","Guinsoo's Rageblade|Kraken's Fury|Giant Slayer",["Zac:Spirit Visage|Gargoyle Stoneplate|Crownguard"],"","vayne-colossos"],
+ ["Vayne Vietnamita","A","","Fast 8","Ídolo Infernal,Swain,Galio,Pyke,Rell*2,Vladimir*2,Smeech*2,Samira,Vayne*2,Twisted Fate","Vayne","Guinsoo's Rageblade|Kraken's Fury|Giant Slayer",["Smeech:Sterak's Gage|Bloodthirster|Titan's Resolve","Rell:Proteção Imutável|Gargoyle Stoneplate|Warmog's Armor","Vladimir:Morellonomicon|Spear of Shojin|Void Staff"],"","vayne-vietnamita"],
+ ["Viego Dizimadores","A","A","Reroll","Amumu*3,Viego*3,Briar*3,Garen,Camille,Katarina,Kayn,Yone","Viego","Edge of Night|Infinity Edge|Hand of Justice",["Amumu:Sunfire Cape|Proteção Imutável|Gargoyle Stoneplate","Briar:Sterak's Gage|Bloodthirster|Titan's Resolve"],"","viego"],
+ ["Samira Qiyana","A","B","Reroll","Nasus*3,Qiyana*3,Samira*3,K'Sante,Evelynn,Seraphine,Kai'Sa","Samira","Deathblade|Last Whisper|Spear of Shojin",["Qiyana:Thief's Gloves","Nasus:Gargoyle Stoneplate|Protector's Vow|Crownguard"],"Melhor com Nasus e Qiyana cedo. Itens de tanque no Nasus.","samira-qiyana"],
+ ["Ashe Lulu RR","B","C","Reroll","Annie,Taric,Syndra,Maracas,Ashe*3,Lulu*3,Ziggs","Ashe","Last Whisper|Kraken's Fury|Infinity Edge",["Lulu:Spear of Shojin|Archangel's Staff|Blue Buff","Annie:Gargoyle Stoneplate|Gargoyle Stoneplate|Crownguard"],"","ashe-reroll"],
+ ["Graves Aurora","B","","Fast 8","Zac*2,Yorick,Graves*2,Maracas,Vi,Aurora*2,Pyke,Taric,Samira,Evelynn","Aurora","Spear of Shojin|Red Buff|Void Staff",["Graves:Sterak's Gage|Deathblade|Hand of Justice","Zac:Spirit Visage|Gargoyle Stoneplate|Evenshroud"],"Pyke desbloqueia ao terminar um combate com 85+ de gold: segure no nível 8.","graves-aurora-2"],
+ ["7 Ionic Spark","B","B","Fast 8","Tibbers,Annie,Elise,Shyvana*2,Gwen*2,Aurora,Miss Fortune,Jinx*2","Jinx","Guinsoo's Rageblade|Infinity Edge|Kraken's Fury",["Shyvana:Crownguard|Evenshroud|Protector's Vow","Gwen:Void Staff|Jeweled Gauntlet|Morellonomicon"],"Miss Fortune entra no nível máximo.","7-ionic-spark"],
+ ["Draven Viego RR","B","B","Reroll","Braum*3,Draven*3,Viego*3,Yone,Yorick,Gnar,Kai'Sa,Twisted Fate","Draven","Blue Buff|Last Whisper|Infinity Edge",["Braum:Gargoyle Stoneplate|Crownguard|Warmog's Armor","Viego:Infinity Edge|Striker's Flail|Hand of Justice"],"Abre com Viego e jogue por win streak.","draven-viego-rr"],
+ ["Kai'Sa Eve RR","B","","Reroll","Ekko,Lillia,Leona,Gragas*3,Evelynn*3,Akali*2,Samira,Kai'Sa*3","Kai'Sa","Guinsoo's Rageblade|Kraken's Fury|Kraken's Fury",["Evelynn:Hand of Justice|Jeweled Gauntlet|Ionic Spark","Akali:Edge of Night|Red Buff|Last Whisper","Gragas:Warmog's Armor|Gargoyle Stoneplate|Crownguard"],"Quando um Kai'Sa cedo ajuda a desbloquear Evelynn e os itens dão win streak.","k-da-kai-sa"],
+ ["Malzahar RR","B","B","Reroll","Ekko*3,Malzahar*3,Braum,Leona,Dr. Mundo,Neeko,Lux,Alune","Malzahar","Jeweled Gauntlet|Striker's Flail|Rabadon's Deathcap",["Ekko:Crownguard|Gargoyle Stoneplate|Spirit Visage"],"Troque Leona e Dr. Mundo por Baron Nashor quando der.","malzahar-prodigy"],
+ ["Aurora Alistar","B","","Fast 8","Ídolo Infernal,Swain,Galio,Locke,Alistar*2,Pyke*2,Mel,Aurora*2,Bard","Aurora","Spear of Shojin|Rabadon's Deathcap|Striker's Flail",["Alistar:Warmog's Armor|Protector's Vow|Adaptive Helm","Pyke:Edge of Night|Last Whisper|Bloodthirster"],"","aurora-alistar"],
+ ["Kayle Jazz","B","","Fast 8","Yorick*2,Kayle*2,Mel*2,Locke*2,Olaf,Swain,Galio,Bard","Kayle","Guinsoo's Rageblade|Striker's Flail|Jeweled Gauntlet",["Mel:Morellonomicon|Blue Buff|Void Staff","Yorick:Gargoyle Stoneplate|Warmog's Armor|Spirit Visage","Locke:Jeweled Gauntlet|Hand of Justice|Edge of Night"],"Abre com Pentakill ou Swiftstriker (Ziggs, Bard com Guinsoo).","jazz-kayle"],
+ ["Ashe Jax RR","B","","Reroll","K'Sante,Renekton*3,Jax*3,Maracas,Taric,Ashe*3,Bard,Galio","Jax","Bloodthirster|Spear of Shojin|Titan's Resolve",["Renekton:Proteção Imutável|Sunfire Cape|Gargoyle Stoneplate","Ashe:Guinsoo's Rageblade|Kraken's Fury|Kraken's Fury"],"","ashe-jax-rr"],
+ ["Xayah","B","","Fast 8","Wukong*2,K'Sante,Lee Sin,Leona,Xayah*2,Janna,Alune,Miss Fortune","Xayah","Spear of Shojin|Infinity Edge|Last Whisper",["Wukong:Crownguard|Gargoyle Stoneplate|Spirit Visage","Janna:Spear of Shojin|Morellonomicon"],"Só se o Xayah vier cedo.","xayah"]
+].map(p=>({n:p[0],t:p[1],ac:p[2],e:p[3],u:p[4].split(",").map(x=>{const [n,s]=x.split("*");return {n,s:+s||0};}),c:p[5],ci:p[6].split("|"),
+  o:p[7].map(x=>{const [u,i]=x.split(":");return {u,i:i.split("|")};}),d:p[8],url:L+p[9]}));
+
+// desbloqueios: [campeão, custo, condição, nível exigido, dica, unidades relacionadas]
+const UNL = [
+ ["Kobuko",1,"Ziggs 2★ com 1 item em combate","","Suba o Ziggs para 2★ cedo e dê qualquer item.","Ziggs"],
+ ["Ashe",2,"Campeão Beach Pop com 2 itens em combate","","2 itens em Taric ou Zoe no começo.","Taric,Zoe"],
+ ["Lulu",2,"Hyperpop usa habilidade 10 vezes com a trait ativa","","Ative Hyperpop com Ziggs + Kobuko antes.","Ziggs,Kobuko"],
+ ["Samira",2,"Campeão Classical, Renegade ou Trickshot com 2 itens","","Katarina, Qiyana ou Gnar com 2 itens.","Katarina,Qiyana,Gnar"],
+ ["Seraphine",2,"Dar refresh na loja 4 vezes antes do carrossel do stage 2","","Custa 8 de gold no stage 1.",""],
+ ["Tristana",2,"5 abates com Hyperpop ativo","","Costuma sair poucas rodadas depois de Hyperpop 2.","Ziggs,Kobuko,Lulu"],
+ ["Evelynn",3,"3 campeões K/DA ou Renegade diferentes em combate","","Cópias repetidas não contam.","Akali,Ahri,Kai'Sa,Samira,Qiyana"],
+ ["Tibbers",3,"Annie 2★ com 1 item em combate","","Igual ao Kobuko: Annie 2★ com um item.","Annie"],
+ ["Alistar",4,"Chain Vest num Caster ou Marksman em combate","7","Use uma Chain Vest sobrando num carry que você já joga.",""],
+ ["Alune",4,"4 campeões Heartsteel ou Prodigy diferentes em combate","7","Sett + Kayn + Ezreal + K'Sante, ou Neeko, Lux, Ekko.","Sett,Kayn,Ezreal,K'Sante,Neeko,Lux,Ekko"],
+ ["Jinx",4,"Campeão Ionic Spark ou Hitmaker com 3 itens","7","Carry de itens como Lucian, Senna ou Yunara.","Lucian,Senna,Yunara"],
+ ["Kayle",4,"4 campeões Pentakill ou Swiftstriker diferentes em combate","7","Olaf + Gnar + Karthus + Viego, ou Jax, Ziggs, Yunara.","Olaf,Gnar,Karthus,Viego,Jax,Ziggs,Yunara"],
+ ["Thresh",4,"Inimigos encantados por Classical por 300 segundos (acumulado)","","Acumula ao longo das rodadas com Classical 2.",""],
+ ["Vayne",4,"Rock ativo em campo por 3 combates","7","Mantenha Rock 3 depois de subir de nível.",""],
+ ["Wukong",4,"Aliados causam 25.000 de dano com Xayah em campo","","Coloque Xayah em campo assim que aparecer.","Xayah"],
+ ["Yasuo",4,"7 níveis de estrela únicos em True Damage ou Slayer","7","Kennen, Qiyana, Kayn ou Katarina ajudam.","Kennen,Qiyana,Kayn,Katarina"],
+ ["Zac",4,"5 campeões Beach Pop ou Juggernaut diferentes em combate","7","Taric, Olaf, Annie, Gragas, Ekko ou Braum contam.","Taric,Olaf,Annie,Gragas,Ekko,Braum"],
+ ["Akali (K/DA)",5,"12 níveis de estrela únicos em K/DA sem ter liberado a Akali True Damage","","Exclui a Akali True Damage.","Ahri,Evelynn,Seraphine,Neeko,Kai'Sa"],
+ ["Akali (True Damage)",5,"Ganhar 375 de Bling de True Damage sem ter liberado a Akali K/DA","","Exclui a Akali K/DA.",""],
+ ["Aphelios",5,"Alune ou Yone 2★ em combate","","Alune também precisa ser desbloqueado.","Alune,Yone"],
+ ["Gwen",5,"Fãs do Ionic Spark torcerem 250 vezes (acumulado)","","Entre cedo em Ionic Spark.","Jinx,Shyvana,Aurora,Elise,Annie"],
+ ["Janna",5,"Ganhar 20 de juros com Xayah em campo","","Cerca de 4 rodadas com 50 de gold e Xayah.","Xayah"],
+ ["Lee Sin",5,"Causar 40 de dano a jogadores com Xayah em campo","","Premia win streak com Xayah.","Xayah"],
+ ["Mordekaiser",5,"10 níveis de estrela únicos em Pentakill","","Só unidades diferentes contam.","Olaf,Gnar,Karthus,Viego,Yorick,Kayle"],
+ ["Pyke",5,"Terminar um combate com 85+ de gold","7","Segure gold no nível 7 antes de rolar.",""],
+ ["Taliyah",5,"Começar um combate com um campeão de cada custo nos hexes de instrumento do Beach Pop","","Mantenha a formação por uma rodada.",""],
+ ["Teemo",5,"Acumular 900 de Hype do Hyperpop","","Fim da cadeia Hyperpop; níveis maiores multiplicam o Hype.","Ziggs,Kobuko,Lulu,Tristana"],
+ ["Vladimir",5,"Só 1 campeão nas duas primeiras fileiras em combate","8","Aceite perder a rodada se precisar.",""],
+ ["Baron Nashor",7,"Juntar os 5 membros da banda do Baron e causar 60.000 de dano com o Malzahar","","Compre um Mystic Instrument de cada raridade; ocupa 2 espaços.","Malzahar"],
+ ["Rakan",7,"Vencer 4 seguidas e perder 3 seguidas no nível 8+","8","Precisa das duas sequências.",""],
+ ["Smeech",7,"8+ traits não-únicas ativas em combate","9","Board arco-íris; Jazz premia a mesma ideia.","Galio,Mel,Lucian"],
+ ["Sona",7,"Inspirar campeões Collab 15 vezes em combate","10","O elenco Collab muda a cada partida: confira no 1-1.",""]
+];
+
+// tier list TFT Academy (19.1b): só nomes
+const ACAD = {S:["Ahri Alune","Sona Max Cap"],A:["Goth Baddie","Vayne Graves","Beach Rock","Ionic Spazz","Jhin Flex","KDA Reroll","Hyperpop Reroll","Slayer Viego"],
+  B:["Pentakayle","Samira Qiyana","Backstage Access","Draven Viego","Malzahar Prodigy","Renata Guards","Lucian EZ","Ionic Spark"],
+  C:["Firestarter","Senna Steel","Gu Damage","Rock Idol","Heartsteel","Sad Sax","Ashe Lulu","Kaynarina","Jugg Karthus"]};
+
+// ---------- utilidades ------------------------------------------------------
+const K = 12, MEDIA = 4.5, ORD = {S:0,A:1,B:2,C:3};
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s=>s.normalize("NFD").replace(/[^A-Za-z]/g,"").toLowerCase();
 const camel = s=>s.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
-const nomeU = id=>camel(id.replace(/^TFT\d*_/,""));
+const nomeUid = id=>camel(id.replace(/^TFT\d*_/,""));
 const nomeT = id=>camel(id.replace(/^(TFT\d*_|Set\d+_)/,""));
 const nomeA = id=>camel(id.replace(/^.*Augment_/,"").replace(/^TFT\d*_/,""));
 const nomeI = id=>RECID[id]?.nome || camel(id.replace(/^.*Item_/,"").replace(/^TFT\d*_/,""));
 
-let D, B, fonte, sel=[], mao=Array(COMP.length).fill(0), feitos=[], stage=1, minm=1;
+// ---------- estado ----------------------------------------------------------
+let D=null, B=[], sel=[], mao=Array(COMP.length).fill(0), feitos=[], stage=1, vista="pro";
+const NOMES = new Map();   // norm -> nome de exibição
+PRO.forEach(p=>p.u.forEach(u=>NOMES.set(norm(u.n),u.n)));
+UNL.forEach(x=>NOMES.set(norm(x[0].replace(/ \(.*\)/,"")),x[0].replace(/ \(.*\)/,"")));
 
-function preparar(raw, rotulo){
-  D = raw; fonte = rotulo;
-  const ci = Object.fromEntries(COMP.map((c,i)=>[c[0],i]));
-  D.ic = D.i.map(id=>RECID[id]?.c || (ci[id]!==undefined?[ci[id]]:[]));
-  B = D.b.map(b=>({p:b[0], us:b[1], uset:new Set(b[1].map(x=>x[0])), a:b[2], t:b[3]}));
-  const ord = (arr,f)=>arr.map((x,i)=>[f(x),i]).sort((x,y)=>x[0].localeCompare(y[0]));
-  D.mapU={}; D.mapI={}; D.mapA={};
-  $("#lu").innerHTML = ord(D.u,nomeU).map(([n,i])=>(D.mapU[n.toLowerCase()]=i,`<option value="${esc(n)}">`)).join("");
-  $("#li").innerHTML = ord(D.i,nomeI).filter(([,i])=>!COMP.some(c=>c[0]===D.i[i])).map(([n,i])=>(D.mapI[n.toLowerCase()]=i,`<option value="${esc(n)}">`)).join("");
-  $("#la").innerHTML = ord(D.a,nomeA).map(([n,i])=>(D.mapA[n.toLowerCase()]=i,`<option value="${esc(n)}">`)).join("");
-  sel=[]; feitos=[];
-  const st = carregarEstado();
-  if (st) { sel = st.sel.filter(x=>D.mapU[x.n.toLowerCase()]!==undefined).map(x=>({u:D.mapU[x.n.toLowerCase()],s:x.s}));
-            feitos = st.feitos.map(n=>D.mapI[n.toLowerCase()]).filter(i=>i!==undefined); mao = st.mao||mao; }
-  else if (rotulo==="exemplo") { sel = ["ahri","evelynn"].map((n,k)=>({u:D.mapU[n],s:2-k})).filter(x=>x.u!==undefined); mao[2]=1; mao[3]=1; }
-  minm = Math.max(1, sel.length);
-  $("#fonte").innerHTML = rotulo==="exemplo"
-    ? `<b>Ainda sem partidas coletadas</b> · mostrando dados de exemplo inventados`
-    : `Set ${esc(D.set)} · ${D.partidas.toLocaleString("pt-BR")} partidas · gerado em ${esc(D.gerado)}${D.dias?` · últimos ${esc(D.dias)} dias`:""}`;
-  tudo();
+function salvar(){ try{ localStorage.setItem("tftcam2", JSON.stringify({sel,feitos,mao})) }catch(e){} }
+try{ const st=JSON.parse(localStorage.getItem("tftcam2")); if(st){ sel=st.sel||[]; feitos=st.feitos||[]; if(st.mao) mao=st.mao; } }catch(e){}
+
+const temComp = nome=>{ const r=RECNOME[nome]; return r && r.c.some(k=>mao[k]>0); };
+const itemOk = nome=>feitos.includes(nome) || temComp(nome);
+const tenho = ()=>new Set(sel.map(s=>norm(s.n)));
+
+// ---------- dados coletados (opcional) ---------------------------------------
+function prepararDados(raw){
+  D=raw;
+  const ci=Object.fromEntries(COMP.map((c,i)=>[c[0],i]));
+  D.ic=D.i.map(id=>RECID[id]?.c || (ci[id]!==undefined?[ci[id]]:[]));
+  D.un=D.u.map(id=>norm(nomeUid(id)));
+  D.u.forEach(id=>{ const n=nomeUid(id); if(!NOMES.has(norm(n))) NOMES.set(norm(n),n); });
+  B=D.b.map(b=>({p:b[0],us:b[1],un:new Set(b[1].map(x=>D.un[x[0]])),a:b[2],t:b[3]}));
+  D.mapA={};
+  $("#la").innerHTML=D.a.map((id,i)=>[nomeA(id),i]).sort((x,y)=>x[0].localeCompare(y[0])).map(([n,i])=>(D.mapA[n.toLowerCase()]=i,`<option value="${esc(n)}">`)).join("");
+  $("#fonte").innerHTML=`Pros: TFTLab e TFT Academy (19.1) · Boards: set ${esc(D.set)}, ${D.partidas.toLocaleString("pt-BR")} partidas, até ${esc(D.gerado)}`;
 }
 
-function salvar(){ try{ localStorage.setItem("tftcam", JSON.stringify({sel:sel.map(x=>({n:nomeU(D.u[x.u]),s:x.s})),feitos:feitos.map(i=>nomeI(D.i[i])),mao})) }catch(e){} }
-function carregarEstado(){ try{ return JSON.parse(localStorage.getItem("tftcam")) }catch(e){ return null } }
-
-function compativel(itemIdx){ const c=D.ic[itemIdx]; return c.length>0 && c.some(k=>mao[k]>0); }
-
-function filtrar(){
-  const need = Math.min(minm, sel.length);
-  const temItens = feitos.length>0 || mao.some(x=>x>0);
-  const fs = new Set(feitos);
+function filtrarBoards(){
+  const need=Math.max(1,sel.length-1), meus=tenho();
+  const temItens=feitos.length||mao.some(x=>x>0);
   return B.filter(b=>{
-    let c=0; for (const s of sel) if (b.uset.has(s.u)) c++;
-    if (c<need) return false;
-    if (!temItens) return true;
-    for (const u of b.us) for (const it of u[2]) if (fs.has(it) || compativel(it)) return true;
+    let c=0; for(const n of meus) if(b.un.has(n)) c++;
+    if(sel.length && c<need) return false;
+    if(!temItens) return true;
+    for(const u of b.us) for(const it of u[2]){ const nm=nomeI(D.i[it]); if(feitos.includes(nm) || D.ic[it].some(k=>mao[k]>0)) return true; }
     return false;
   });
 }
 
-function grupos(bs){
-  const g = new Map();
-  for (const b of bs){
-    const top = [...b.t].sort((x,y)=>y[1]-x[1]).slice(0,2);
-    const key = top.map(t=>nomeT(D.t[t[0]])).join(" + ") || "Sem trait ativa";
-    if (!g.has(key)) g.set(key,{key,n:0,soma:0,top4:0,uc:new Map(),carry:new Map(),nt:0});
-    const x = g.get(key); x.n++; x.soma+=b.p; x.top4+=b.p<=4; x.nt+=top[0]?top[0][1]:0;
-    for (const u of b.us){
-      x.uc.set(u[0],(x.uc.get(u[0])||0)+1);
-      if (u[2].length>=3){ const c = x.carry.get(u[0]) || {n:0,it:new Map()}; c.n++;
-        for (const it of u[2]) c.it.set(it,(c.it.get(it)||0)+1); x.carry.set(u[0],c); }
-    }
-  }
-  return [...g.values()].map(x=>({...x, media:x.soma/x.n, ajust:(x.soma+MEDIA*K)/(x.n+K)})).sort((a,b)=>a.ajust-b.ajust);
-}
-
+// ---------- desenho -----------------------------------------------------------
 function desenharBoard(){
   let h="", i=0;
-  for (let r=0;r<4;r++){ h+=`<div class="row">`;
-    for (let c=0;c<7;c++,i++){ const s=sel[i];
-      h+= s ? `<button class="hx on" data-i="${i}" aria-label="${esc(nomeU(D.u[s.u]))} ${s.s} estrelas"><span class="st">${"★".repeat(s.s)}</span>${esc(nomeU(D.u[s.u]))}</button>`
-            : `<span class="hx" aria-hidden="true"></span>`; }
+  for(let r=0;r<4;r++){ h+=`<div class="row">`;
+    for(let c=0;c<7;c++,i++){ const s=sel[i];
+      h+= s ? `<button class="hx on" data-i="${i}" aria-label="${esc(s.n)} ${s.s} estrelas"><span class="st">${"★".repeat(s.s)}</span>${esc(s.n)}</button>` : `<span class="hx" aria-hidden="true"></span>`; }
     h+=`</div>`; }
   $("#board").innerHTML=h;
-  $("#comps").innerHTML = COMP.map((c,i)=>`<button data-c="${i}" title="Clique para somar, clique com o botão direito para tirar">${esc(c[1])}${mao[i]?`<b>${mao[i]}</b>`:""}</button>`).join("");
-  $("#itens").innerHTML = feitos.map((it,k)=>`<span class="chip">${esc(nomeI(D.i[it]))}<button data-f="${k}" aria-label="Remover">×</button></span>`).join("")
-    + (mao.some(x=>x>0)?`<span class="chip">limpar componentes<button data-lc="1" aria-label="Limpar componentes">×</button></span>`:"");
-  const r=$("#minm"); r.max=Math.max(1,sel.length); minm=Math.min(Math.max(1,minm),Math.max(1,sel.length)); r.value=minm;
-  $("#minv").textContent = sel.length ? `${minm} de ${sel.length}` : "nenhuma unidade no board";
+  $("#comps").innerHTML=COMP.map((c,i)=>`<button data-c="${i}">${esc(c[1])}${mao[i]?`<b>${mao[i]}</b>`:""}</button>`).join("");
+  $("#itens").innerHTML=feitos.map((it,k)=>`<span class="chip">${esc(it)}<button data-f="${k}" aria-label="Remover">×</button></span>`).join("")
+    +(mao.some(x=>x>0)?`<span class="chip">limpar componentes<button data-lc="1" aria-label="Limpar componentes">×</button></span>`:"");
 }
 
-function desenharCaminhos(bs){
-  const gs = grupos(bs).filter(g=>g.n>=5).slice(0,6);
-  $("#nres").textContent = `${bs.length.toLocaleString("pt-BR")} boards parecidos`;
-  if (!gs.length){ $("#paths").innerHTML=`<p class="empty">Nenhum board parecido. Diminua as unidades em comum exigidas ou tire itens.</p>`; return; }
-  const tenho = new Set(sel.map(s=>s.u));
-  $("#paths").innerHTML = gs.map((g,k)=>{
-    const core = [...g.uc].filter(([,n])=>n/g.n>=0.5).sort((a,b)=>b[1]-a[1]).slice(0,9);
-    const cr = [...g.carry].sort((a,b)=>b[1].n-a[1].n)[0];
-    let carry = "";
-    if (cr){ const its=[...cr[1].it].sort((a,b)=>b[1]-a[1]).slice(0,3);
-      carry = `Carry: <b>${esc(nomeU(D.u[cr[0]]))}</b> com ${its.map(([it])=>`<span class="${compativel(it)||feitos.includes(it)?"fit":""}">${esc(nomeI(D.i[it]))}</span>`).join(", ")}`; }
-    return `<div class="path"><span class="rk">${k+1}</span><span class="nm">${esc(g.key)}<br><span class="mut">${g.n} boards · top 4 em ${Math.round(100*g.top4/g.n)}% · em média ${Math.round(g.nt/g.n)} ${esc(g.key.split(" + ")[0])}</span></span>
-      <span class="avg">${g.media.toFixed(2).replace(".",",")}<small>colocação média</small></span>
-      <div class="units">${core.map(([u])=>`<span class="u ${tenho.has(u)?"":"miss"}">${esc(nomeU(D.u[u]))}</span>`).join("")}</div>
-      <div class="carry">${carry}</div></div>`;
-  }).join("");
+const itens = l=>l.map(i=>`<span class="${itemOk(i)?"fit":""}">${esc(i)}</span>`).join(", ");
+
+function desenharPro(){
+  const meus=tenho();
+  const r=PRO.map(p=>{
+    const comum=p.u.filter(u=>meus.has(norm(u.n))).length;
+    const todos=[...p.ci,...p.o.flatMap(o=>o.i)];
+    const fit=todos.filter(itemOk).length;
+    return {p,comum,fit};
+  }).filter(x=>!sel.length || x.comum>0)
+    .sort((a,b)=>b.comum-a.comum || ORD[a.p.t]-ORD[b.p.t] || b.fit-a.fit).slice(0,8);
+  $("#nres").textContent = sel.length ? `${r.length} comps com unidades do seu board` : "Adicione unidades para filtrar";
+  $("#paths").innerHTML = r.length ? r.map(({p,comum,fit})=>`<div class="path">
+      <span class="nm"><a href="${p.url}">${esc(p.n)}</a> <span class="tier ${p.t}" title="TFTLab">${p.t}</span>${p.ac?` <span class="tier ${p.ac}" title="TFT Academy">${p.ac}</span>`:""}<br>
+        <span class="mut">${esc(p.e)}${sel.length?` · ${comum} de ${p.u.length} unidades em comum`:""}${fit?` · ${fit} item(ns) com seus componentes`:""}</span></span>
+      <span class="avg">${p.u.length}<small>unidades</small></span>
+      <div class="units">${p.u.map(u=>`<span class="u ${meus.has(norm(u.n))?"":"miss"}">${esc(u.n)}${u.s?" "+"★".repeat(u.s):""}</span>`).join("")}</div>
+      <div class="it">Carry <b>${esc(p.c)}</b>: ${itens(p.ci)}${p.o.length?"<br>"+p.o.map(o=>`<b>${esc(o.u)}</b>: ${itens(o.i)}`).join(" · "):""}</div>
+      ${p.d?`<div class="dica">${esc(p.d)}</div>`:""}</div>`).join("")
+    : `<p class="empty">Nenhuma comp dos pros usa essas unidades. Elas podem ser só de early game: veja os desbloqueios abaixo.</p>`;
+  $("#nota").innerHTML = `Comps e itens: <a href="https://tftlab.com.br/tier-list">TFTLab</a> (tiers S a B). Selo da TFT Academy quando a mesma comp aparece lá. Verde = item que dá para montar com o que você tem. Tracejado = unidade que falta.`;
 }
 
-function statsAug(bs, idx){
-  const m=new Map();
-  for (const b of bs){ const a=b.a[stage-1]; if (a===undefined || (idx && !idx.has(a))) continue;
-    const x=m.get(a)||{n:0,s:0,t4:0}; x.n++; x.s+=b.p; x.t4+=b.p<=4; m.set(a,x); }
-  return m;
+function desenharDados(bs){
+  if(!D){ $("#nres").textContent=""; $("#paths").innerHTML=`<p class="empty">Ainda não há partidas coletadas. Quando a coleta diária rodar, esta aba mostra para onde boards parecidos de Challenger/GM foram e como terminaram.</p>`; $("#nota").textContent=""; return; }
+  const g=new Map();
+  for(const b of bs){
+    const top=[...b.t].sort((x,y)=>y[1]-x[1]).slice(0,2);
+    const key=top.map(t=>nomeT(D.t[t[0]])).join(" + ")||"Sem trait ativa";
+    if(!g.has(key)) g.set(key,{key,n:0,soma:0,top4:0,uc:new Map(),carry:new Map()});
+    const x=g.get(key); x.n++; x.soma+=b.p; x.top4+=b.p<=4;
+    for(const u of b.us){ x.uc.set(u[0],(x.uc.get(u[0])||0)+1);
+      if(u[2].length>=3){ const c=x.carry.get(u[0])||{n:0,it:new Map()}; c.n++; for(const it of u[2]) c.it.set(it,(c.it.get(it)||0)+1); x.carry.set(u[0],c); } }
+  }
+  const gs=[...g.values()].filter(x=>x.n>=5).map(x=>({...x,media:x.soma/x.n,aj:(x.soma+MEDIA*K)/(x.n+K)})).sort((a,b)=>a.aj-b.aj).slice(0,6);
+  const meus=tenho();
+  $("#nres").textContent=`${bs.length.toLocaleString("pt-BR")} boards parecidos`;
+  $("#paths").innerHTML = gs.length ? gs.map(x=>{
+    const core=[...x.uc].filter(([,n])=>n/x.n>=0.5).sort((a,b)=>b[1]-a[1]).slice(0,9);
+    const cr=[...x.carry].sort((a,b)=>b[1].n-a[1].n)[0];
+    const its=cr?[...cr[1].it].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([it])=>nomeI(D.i[it])):[];
+    return `<div class="path"><span class="nm">${esc(x.key)}<br><span class="mut">${x.n} boards · top 4 em ${Math.round(100*x.top4/x.n)}%</span></span>
+      <span class="avg">${x.media.toFixed(2).replace(".",",")}<small>colocação média</small></span>
+      <div class="units">${core.map(([u])=>`<span class="u ${meus.has(D.un[u])?"":"miss"}">${esc(nomeUid(D.u[u]))}</span>`).join("")}</div>
+      ${cr?`<div class="it">Carry <b>${esc(nomeUid(D.u[cr[0]]))}</b>: ${itens(its)}</div>`:""}</div>`;
+  }).join("") : `<p class="empty">Nenhum board parecido. Tire uma unidade ou os itens.</p>`;
+  $("#nota").textContent="Ordenado pela colocação média ajustada à amostra (menor é melhor; a média do lobby é 4,5). Exige todas as suas unidades menos uma.";
 }
 
 function desenharAugs(bs){
-  const escolhidos = [...document.querySelectorAll(".ai")].map(e=>D.mapA[e.value.trim().toLowerCase()]).filter(x=>x!==undefined);
+  if(!D){ $("#augbox").innerHTML=`<p class="empty">Precisa das partidas coletadas: a API mostra que augment cada jogador escolheu e em que colocação terminou. Assim que a coleta diária rodar, você digita as 3 opções e vê qual rende mais no seu board.</p>`; $("#actx").textContent=""; return; }
+  const st=(lista,idx)=>{ const m=new Map(); for(const b of lista){ const a=b.a[stage-1]; if(a===undefined||(idx&&!idx.has(a))) continue; const x=m.get(a)||{n:0,s:0,t4:0}; x.n++; x.s+=b.p; x.t4+=b.p<=4; m.set(a,x);} return m; };
+  const esc3=[...document.querySelectorAll(".ai")].map(e=>D.mapA[e.value.trim().toLowerCase()]).filter(x=>x!==undefined);
   let linhas;
-  if (escolhidos.length){
-    const set=new Set(escolhidos), loc=statsAug(bs,set), ger=statsAug(B,set);
-    linhas = escolhidos.map(a=>{ const l=loc.get(a), g=ger.get(a); const x = l&&l.n>=10 ? l : g;
-      return x ? {a, n:x.n, m:(x.s+MEDIA*K)/(x.n+K), t4:x.t4/x.n, ctx: x===l?"no seu caminho":"geral (poucos dados no seu caminho)"} : {a,n:0}; });
-    $("#actx").textContent = "Comparando as suas opções";
+  if(esc3.length){ const set=new Set(esc3), loc=st(bs,set), ger=st(B,set);
+    linhas=esc3.map(a=>{ const l=loc.get(a), g=ger.get(a), x=l&&l.n>=10?l:g;
+      return x?{a,n:x.n,m:(x.s+MEDIA*K)/(x.n+K),t4:x.t4/x.n,ctx:x===l?"no seu caminho":"geral"}:{a,n:0}; });
+    $("#actx").textContent="Comparando as suas opções";
   } else {
-    const loc=statsAug(bs);
-    linhas = [...loc].filter(([,x])=>x.n>=10).map(([a,x])=>({a,n:x.n,m:(x.s+MEDIA*K)/(x.n+K),t4:x.t4/x.n,ctx:"no seu caminho"})).sort((p,q)=>p.m-q.m).slice(0,8);
-    $("#actx").textContent = "Melhores para o seu board";
+    linhas=[...st(bs)].filter(([,x])=>x.n>=10).map(([a,x])=>({a,n:x.n,m:(x.s+MEDIA*K)/(x.n+K),t4:x.t4/x.n,ctx:"no seu caminho"})).sort((p,q)=>p.m-q.m).slice(0,8);
+    $("#actx").textContent="Melhores para o seu board";
   }
-  const best = Math.min(...linhas.filter(l=>l.n).map(l=>l.m));
-  $("#bars").innerHTML = linhas.length ? linhas.map(l=> l.n ? `<div class="bar"><span class="lab">${esc(nomeA(D.a[l.a]))}<small>${l.n} jogos ${esc(l.ctx)} · top 4 em ${Math.round(100*l.t4)}%</small></span>
-      <span class="track"><i class="${l.m===best?"best":""}" style="width:${((l.m-1)/7*100).toFixed(1)}%"></i><s></s></span><span class="v">${l.m.toFixed(2).replace(".",",")}</span></div>`
-      : `<div class="bar"><span class="lab">${esc(nomeA(D.a[l.a]))}<small>sem jogos neste stage</small></span><span class="track"></span><span class="v">–</span></div>`).join("")
-    : `<p class="empty">Sem dados suficientes para este stage.</p>`;
+  const best=Math.min(...linhas.filter(l=>l.n).map(l=>l.m));
+  $("#bars").innerHTML=linhas.length?linhas.map(l=>l.n?`<div class="bar"><span class="lab">${esc(nomeA(D.a[l.a]))}<small>${l.n} jogos ${l.ctx} · top 4 em ${Math.round(100*l.t4)}%</small></span>
+    <span class="track"><i class="${l.m===best?"best":""}" style="width:${((l.m-1)/7*100).toFixed(1)}%"></i><s></s></span><span class="v">${l.m.toFixed(2).replace(".",",")}</span></div>`
+    :`<div class="bar"><span class="lab">${esc(nomeA(D.a[l.a]))}<small>sem jogos neste stage</small></span><span class="track"></span><span class="v">–</span></div>`).join(""):`<p class="empty">Sem dados suficientes para este stage.</p>`;
 }
 
-function tudo(){ desenharBoard(); const bs=filtrar(); desenharCaminhos(bs); desenharAugs(bs); salvar(); }
+const linhaUnl = (x,hot)=>`<div class="${hot?"hot":""}"><span class="c">${esc(x[0])}<small>${x[1]} de custo${x[3]?` · nível ${x[3]}`:""}</small></span><div><p>${esc(x[2])}</p><p class="tip">${esc(x[4])}</p></div></div>`;
+function desenharUnl(){
+  const meus=tenho();
+  const perto=UNL.filter(x=>x[5] && x[5].split(",").some(n=>meus.has(norm(n))) && !meus.has(norm(x[0].replace(/ \(.*\)/,""))));
+  $("#nunl").textContent=perto.length?`${perto.length} ao alcance do seu board`:"";
+  $("#perto").innerHTML=perto.length?perto.map(x=>linhaUnl(x,true)).join(""):`<p class="empty" style="padding:6px 0">Nenhum desbloqueio ligado às unidades do seu board.</p>`;
+  const q=norm($("#busca").value||"");
+  $("#todos").innerHTML=UNL.filter(x=>!q||norm(x.join(" ")).includes(q)).map(x=>linhaUnl(x,false)).join("");
+}
 
-// eventos
-$("#iu").addEventListener("change",e=>{ const u=D.mapU[e.target.value.trim().toLowerCase()];
-  if (u!==undefined && sel.length<28 && !sel.some(s=>s.u===u)){ sel.push({u,s:1}); minm=sel.length; } e.target.value=""; tudo(); });
-$("#ii").addEventListener("change",e=>{ const i=D.mapI[e.target.value.trim().toLowerCase()]; if (i!==undefined) feitos.push(i); e.target.value=""; tudo(); });
-$("#board").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; const s=sel[+b.dataset.i];
-  if (s.s<3) s.s++; else { sel.splice(+b.dataset.i,1); minm=Math.min(minm,sel.length); } tudo(); });
+function desenharAcad(){
+  $("#acad").innerHTML=Object.entries(ACAD).map(([t,l])=>`<div><span class="tier ${t}">${t}</span><span>${l.map(esc).join(" · ")}</span></div>`).join("");
+}
+
+function tudo(){
+  desenharBoard();
+  const bs=D?filtrarBoards():[];
+  vista==="pro"?desenharPro():desenharDados(bs);
+  desenharAugs(bs); desenharUnl(); salvar();
+}
+
+// ---------- eventos -----------------------------------------------------------
+$("#iu").addEventListener("change",e=>{ const k=norm(e.target.value); const n=NOMES.get(k);
+  if(n && sel.length<28 && !sel.some(s=>norm(s.n)===k)) sel.push({n,s:1}); e.target.value=""; tudo(); });
+$("#ii").addEventListener("change",e=>{ const v=e.target.value.trim(); const r=REC.find(x=>x.nome.toLowerCase()===v.toLowerCase()); if(r) feitos.push(r.nome); e.target.value=""; tudo(); });
+$("#board").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; const s=sel[+b.dataset.i]; if(s.s<3) s.s++; else sel.splice(+b.dataset.i,1); tudo(); });
 $("#comps").addEventListener("click",e=>{ const b=e.target.closest("[data-c]"); if(b){ mao[+b.dataset.c]++; tudo(); } });
 $("#comps").addEventListener("contextmenu",e=>{ const b=e.target.closest("[data-c]"); if(b){ e.preventDefault(); mao[+b.dataset.c]=Math.max(0,mao[+b.dataset.c]-1); tudo(); } });
-$("#itens").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
-  if (b.dataset.lc) mao.fill(0); else feitos.splice(+b.dataset.f,1); tudo(); });
-$("#limpar").addEventListener("click",()=>{ sel=[]; feitos=[]; mao.fill(0); minm=1; tudo(); });
-$("#minm").addEventListener("input",e=>{ minm=+e.target.value; tudo(); });
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{ stage=+b.dataset.s;
-  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
+$("#itens").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.lc) mao.fill(0); else feitos.splice(+b.dataset.f,1); tudo(); });
+$("#limpar").addEventListener("click",()=>{ sel=[]; feitos=[]; mao.fill(0); tudo(); });
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{ vista=b.dataset.v; document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{ stage=+b.dataset.s; document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
 document.querySelectorAll(".ai").forEach(e=>e.addEventListener("change",tudo));
+$("#busca").addEventListener("input",desenharUnl);
 
-// dados de exemplo (inventados) para a página abrir já em uso
-function exemplo(){
-  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const arq=[
-    {t:[["KDA",6],["Prodigy",2]],u:["Ahri","Akali","Evelynn","Seraphine","Kaisa","Lux","Galio","Sona"],c:"Ahri",it:["JeweledGauntlet","BlueBuff","RabadonsDeathcap"],m:3.6},
-    {t:[["Pentakill",5],["Bodyguard",2]],u:["Kayle","Yorick","Mordekaiser","Karthus","Olaf","Galio","Sona"],c:"Kayle",it:["GuinsoosRageblade","Deathblade","LastWhisper"],m:3.9},
-    {t:[["TrueDamage",4],["Renegade",2]],u:["Yone","Ekko","Qiyana","Senna","Samira","Wukong","Galio"],c:"Yone",it:["InfinityEdge","Bloodthirster","SteraksGage"],m:4.1},
-    {t:[["Hyperpop",6],["Juggernaut",2]],u:["Ziggs","Tristana","Kobuko","Lulu","Poppy","Wukong","Zac"],c:"Tristana",it:["GuinsoosRageblade","RapidFireCannon","InfinityEdge"],m:4.4},
-    {t:[["Heartsteel",5],["Classical",2]],u:["Alune","Sett","Kayn","Yasuo","Nasus","Syndra","Zac"],c:"Alune",it:["ArchangelsStaff","SpearOfShojin","JeweledGauntlet"],m:4.7},
-    {t:[["BeachPop",4],["Trickshot",2]],u:["Ashe","Jinx","Vayne","Aphelios","Zac","Pyke","Galio"],c:"Jinx",it:["RapidFireCannon","LastWhisper","InfinityEdge"],m:5.0}];
-  const augs=["AdvancedLoan","DoubleTrouble","Flexible","Verticality","Swordsmith","Staffsmith","BonusGifts","TraitLadder","SoulAwakening","BoxingLessons","HoldTheLine","GroupHug","Recombobulator","GoodForSomething","JeweledLotusII","PrismaticTicket","NewRecruitPlus","FlowingTears"];
-  const bonus=augs.map(()=>rnd()*1.4-0.7);
-  const U=[],I=[],A=augs.map(a=>"TFT19_Augment_"+a),T=[]; const ix=(arr,v)=>{let i=arr.indexOf(v); if(i<0){arr.push(v); i=arr.length-1;} return i;};
-  const b=[];
-  for (let g=0; g<300; g++){
-    const jog=[];
-    for (let p=0;p<8;p++){ const c=arq[Math.floor(rnd()*arq.length)]; const as=[0,1,2].map(()=>Math.floor(rnd()*augs.length));
-      const score=c.m+as.reduce((s,a)=>s+bonus[a],0)/2+(rnd()-0.5)*3; jog.push({c,as,score}); }
-    jog.sort((x,y)=>x.score-y.score).forEach((j,k)=>{
-      const us=j.c.u.filter(()=>rnd()>0.15).map(n=>[ix(U,"TFT19_"+n), rnd()>0.7?3:2, n===j.c.c? j.c.it.map(i=>ix(I,"TFT_Item_"+i)) : (rnd()>0.6?[ix(I,"TFT_Item_"+REC[Math.floor(rnd()*REC.length)].id.slice(9))]:[])]);
-      b.push([k+1, us, j.as, j.c.t.map(t=>[ix(T,"TFT19_"+t[0]), t[1]-(rnd()>0.7?1:0)])]); });
-  }
-  return {set:19, partidas:300, gerado:"exemplo", u:U, i:I, a:A, t:T, b};
+function iniciar(){
+  $("#lu").innerHTML=[...NOMES.values()].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join("");
+  $("#li").innerHTML=REC.map(r=>`<option value="${esc(r.nome)}">`).join("");
+  desenharAcad(); tudo();
 }
 fetch("dados.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject())
-  .then(raw=>{ if(!raw.b||!raw.b.length) throw 0; preparar(raw,"arquivo"); })
-  .catch(()=>preparar(exemplo(),"exemplo"));
+  .then(raw=>{ if(!raw.b||!raw.b.length) throw 0; prepararDados(raw); })
+  .catch(()=>{ $("#fonte").innerHTML=`Pros: TFTLab e TFT Academy (patch 19.1) · <b>Coleta Challenger/GM ainda não rodou</b>`; })
+  .finally(iniciar);
 }
 </script>
 </body>
