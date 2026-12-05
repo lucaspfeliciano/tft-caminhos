@@ -433,7 +433,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   </div>
 </section>
 <section class="band" id="s-rel" hidden style="padding-top:0"><div class="panel rep" id="s-relbox"></div></section>
-<section class="band" style="padding-top:0"><p class="nota">Odds do Set 19 pela <a href="https://www.metatft.com/tables">MetaTFT</a>: loja e pool, loot do stage 1 (Base e High), orbs, encounters e raridade do 2-1. Renda (2/2/3/4 gold no 1-2, 1-3, 1-4 e 2-1), juros e XP por nível pelo <a href="https://op.gg/pt/tft/game-guide/gold-xp">OP.GG</a>: nível 2 no 1-2, nível 3 no 1-3 e 4/6 de XP no 2-1. Os 7 adversários compram unidades de 1 custo aleatórias para gastar o pool. As rodadas PvE são sempre vencidas.</p></section>
+<section class="band" style="padding-top:0"><p class="nota">Odds do Set 19 pela <a href="https://www.metatft.com/tables">MetaTFT</a>: loja e pool, loot do stage 1 (Base e High), orbs, encounters e raridade do 2-1. Ouro: 0 no 1-2 (só posicionamento), +2 no 1-3, +2 no 1-4, +3 no 2-1, com juros. XP por nível pelo <a href="https://op.gg/pt/tft/game-guide/gold-xp">OP.GG</a>: nível 2 no 1-2, nível 3 no 1-3 e 4/6 de XP no 2-1. Os 7 adversários compram unidades de 1 custo aleatórias para gastar o pool. As rodadas PvE são sempre vencidas.</p></section>
 </div>
 
 <datalist id="lu"></datalist><datalist id="li"></datalist><datalist id="la"></datalist>
@@ -841,7 +841,7 @@ function iniciar(){
 const imgs = carregarImagens();
 // =================== SIMULADOR DE STAGE 1 ===================
 const S_ROUNDS=["1-1","1-2","1-3","1-4","2-1"];
-const S_RENDA={1:2,2:2,3:3,4:4};            // gold ao começar 1-2, 1-3, 1-4, 2-1
+const S_RENDA={1:0,2:2,3:2,4:3};            // gold ao começar 1-2, 1-3, 1-4, 2-1 (1-2 sem ouro)
 const S_XPNIVEL={1:2,2:2,3:6,4:10};          // XP para passar do nível n
 const S_COPIAS={1:30,2:25,3:18};
 const S_BLOQ=new Set(["Kobuko","Ashe","Lulu","Samira","Seraphine","Tristana","Evelynn","Tibbers"]);
@@ -917,7 +917,7 @@ function sAvancar(){
   sGanharXP(2);
   // adversários compram
   for(let i=0;i<7;i++){ const q=1+Math.floor(SM.r()*2); for(let k=0;k<q;k++) sTirarPool(sAleatoria(1)); }
-  if(r<=3){ if(!SM.lock) sRolar(); sFeed(`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
+  if(r<=3){ if(!SM.lock) sRolar(); sFeed(r===1?"Rodada 1-2: sem ouro ainda. Posicione a unidade inicial e lute.":`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
   if(r===4){ sColetarTudo(); sFeed(`Rodada 2-1: +${renda} gold${juros?` +${juros} de juros`:""}. Hora do augment.`); sAbrirAug(); }
 }
 
@@ -943,6 +943,7 @@ function sJuntar(){
 }
 
 function sComprar(i){
+  if(SM.ri===1) return;
   const n=SM.shop[i]; if(!n) return; const c=custoDe(n);
   if(SM.gold<c){ return; }
   const virariaUp = sTodas().filter(u=>u.n===n&&u.s===1).length>=2;
@@ -960,12 +961,13 @@ function sVender(u){
   sLog("venda",{n:u.n,s:u.s,valor}); sRender();
 }
 function sReroll(){
+  if(SM.ri===1) return;
   if(SM.free>0) SM.free--; else { if(SM.gold<2) return; SM.gold-=2; }
   SM.rerolls++; sLog("reroll",{goldDepois:SM.gold}); sRolar();
   if(SM.rerolls===4 && !SM.unl.has("Seraphine")){ SM.unl.add("Seraphine"); SM.forcar.push("Seraphine"); sFeed(`4 rerolls no stage 1: <b>Seraphine</b> desbloqueada.`,"loot"); sLog("unlock",{n:"Seraphine"}); }
   sRender();
 }
-function sXP(){ if(SM.gold<4) return; SM.gold-=4; const l=SM.lvl; sGanharXP(4); sLog("xp",{nivel:SM.lvl,subiu:SM.lvl>l,goldDepois:SM.gold}); sRender(); }
+function sXP(){ if(SM.ri===1) return; if(SM.gold<4) return; SM.gold-=4; const l=SM.lvl; sGanharXP(4); sLog("xp",{nivel:SM.lvl,subiu:SM.lvl>l,goldDepois:SM.gold}); sRender(); }
 
 function sEquipar(u){
   if(emLuta()&&SM.board.includes(u)){ SM.itemSel=null; sFeed("Durante o combate, itens só vão para unidades do banco."); sRender(); return; }
@@ -1172,12 +1174,12 @@ function sRenderResto(){
   $("#s-players").innerHTML=BOT.map((n,i)=>`<div class="pl ${i?"":"eu"}"><span>${esc(n)}</span><b>100</b><span class="hp"><i style="width:100%"></i></span></div>`).join("");
   $("#s-feed").innerHTML=SM.feed.slice(0,30).map(f=>`<div class="${f.c?"fl":""}"><b>${f.r}</b> · ${f.t}</div>`).join("");
   // loja
-  const naLoja=SM.ri>=1&&SM.ri<=3&&!SM.fim;
+  const naLoja=SM.ri>=1&&SM.ri<=3&&!SM.fim; const semAcao=SM.ri===1;
   $("#s-shop").innerHTML=SM.shop.map((n,i)=>{ if(!n||!naLoja) return `<button class="card vazio" disabled></button>`; const c=custoDe(n), url=IMG.u[norm(n)]?.url, par=sCopias(n)>0;
-    return `<button class="card c${c} ${par?"par":""}" data-buy="${i}" ${SM.gold<c?"disabled":""} aria-label="Comprar ${esc(n)} por ${c}">${url?`<span class="pic" style="background-image:url('${url}')"></span>`:`<span class="ini">${esc(n.slice(0,2))}</span>`}
+    return `<button class="card c${c} ${par?"par":""}" data-buy="${i}" ${SM.gold<c||semAcao?"disabled":""} aria-label="Comprar ${esc(n)} por ${c}">${url?`<span class="pic" style="background-image:url('${url}')"></span>`:`<span class="ini">${esc(n.slice(0,2))}</span>`}
       <span class="rod"><span>${esc(n)}</span><span><i style="width:10px;height:10px;border-radius:50%;background:#e0a526;display:inline-block"></i>${c}</span></span></button>`; }).join("");
   $("#s-rrtxt").textContent=SM.free?`Reroll grátis (${SM.free})`:"Reroll · 2";
-  $("#s-reroll").disabled=!naLoja||(!SM.free&&SM.gold<2); $("#s-xp").disabled=!naLoja||SM.gold<4;
+  $("#s-reroll").disabled=!naLoja||semAcao||(!SM.free&&SM.gold<2); $("#s-xp").disabled=!naLoja||semAcao||SM.gold<4;
   $("#s-lock").setAttribute("aria-pressed",SM.lock?"true":"false"); $("#s-lock").textContent=SM.lock?"Loja travada":"Travar loja";
   $("#s-lutar").disabled=!naLoja; $("#s-lutar").textContent=!naLoja?(SM.fim?"Fim do stage 1":"—"):emLuta()?"Pular combate":`Lutar o PvE ${S_ROUNDS[SM.ri]}`;
   // augment
