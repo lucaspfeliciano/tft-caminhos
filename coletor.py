@@ -57,6 +57,7 @@ def get(host, caminho, chave):
             if e.code in (401, 403):
                 corpo = e.read()[:300].decode("utf-8", "replace")
                 print(f"  Riot respondeu {e.code} em {host}{caminho}: {corpo}", flush=True)
+                print(f"::error::Riot respondeu {e.code} em {host}{caminho.split('?')[0]}: {corpo.replace(chr(10),' ')}", flush=True)
                 raise ChaveInvalida()
             if e.code == 404:
                 return None
