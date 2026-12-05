@@ -60,6 +60,9 @@ a{color:inherit}
 .hx.on{background:var(--hexon);color:#fff}
 .hx .st{color:#ffd76a;font-size:11px;letter-spacing:1px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.top-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:10px}
+.top-pick .add{flex:1 1 320px;max-width:560px}
+.top-pick .mut{margin-left:auto}
 .comps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
 .comps button{position:relative;font-size:13px;padding:4px;line-height:1.15;min-height:48px}
 .comps button b{position:absolute;top:-6px;right:-6px;background:var(--acc);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
@@ -106,6 +109,9 @@ a{color:inherit}
 .ia{width:34px;height:34px;border-radius:6px;float:left;margin:0 10px 0 0}
 .hx.img{background-size:cover;background-position:center 20%}
 .hx .hn{background:rgba(0,0,0,.6);border-radius:3px;padding:0 3px;font-size:11px}
+.hx .hs{border:0;background:none;color:inherit;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;font:inherit;cursor:pointer}
+.hx .hxx{border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;min-height:0;width:22px;height:18px;padding:0;font-size:14px;line-height:18px;margin-top:2px}
+.hx .hxx:hover{background:var(--acc)}
 .comps button img{display:block;margin:0 auto 2px;width:24px;height:24px;border-radius:4px}
 #igrid{display:grid;gap:10px;margin-top:8px;max-height:360px;overflow:auto;padding-right:4px}
 #grid{display:grid;gap:6px}
@@ -128,7 +134,9 @@ a{color:inherit}
 </style>
 <section class="band" aria-label="Campeões" style="padding-top:0;padding-bottom:16px">
   <div class="panel">
-    <div class="res-head"><h2 style="margin-bottom:8px">Campeões</h2><span class="mut">Clique para pôr ou tirar do board</span></div>
+    <div class="top-pick"><h2>Campeões</h2>
+      <div class="add"><input list="lu" id="iu" placeholder="Buscar e adicionar (ex.: Ahri)" autocomplete="off"><button id="limpar">Limpar board</button></div>
+      <span class="mut">Clique para pôr ou tirar do board</span></div>
     <div id="grid"></div>
   </div>
 </section>
@@ -138,11 +146,7 @@ a{color:inherit}
     <div class="fase"><span class="mut">Stage atual</span><div class="seg" id="fase" role="group" aria-label="Stage atual">
       <button data-f="1">1</button><button data-f="2">2</button><button data-f="3">3</button><button data-f="4">4</button><button data-f="5">5+</button></div></div>
     <div class="board" id="board"></div>
-    <div class="add">
-      <input list="lu" id="iu" placeholder="Adicionar unidade (ex.: Ahri)" autocomplete="off">
-      <button id="limpar">Limpar</button>
-    </div>
-    <p class="mut" style="margin:8px 0 0">Toque num hexágono para trocar as estrelas. Toque em 3★ para remover.</p>
+    <p class="mut" style="margin:0">Toque no campeão para trocar as estrelas. O × tira do board.</p>
     <div class="sec">
       <h3>Componentes na mão</h3>
       <p class="mut" style="margin:0">Clique soma, botão direito tira.</p>
@@ -474,7 +478,7 @@ function desenharBoard(){
   let h="", i=0;
   for(let r=0;r<4;r++){ h+=`<div class="row">`;
     for(let c=0;c<7;c++,i++){ const s=sel[i];
-      const mt=s&&P.unMt?.[s.n]; const im=s&&IMG.u[norm(s.n)]; h+= s ? `<button class="hx on ${im?"img":""}" data-i="${i}" ${im?`style="background-image:url('${im.url}')"`:""} title="${esc(s.n)}${mt?` · MetaTFT: tier ${mt[0]}, média ${mt[1]}`:""}" aria-label="${esc(s.n)} ${s.s} estrelas"><span class="st">${"★".repeat(s.s)}</span><span class="${im?"hn":""}">${esc(s.n.replace(/ \(.*\)/,""))}</span></button>` : `<span class="hx" aria-hidden="true"></span>`; }
+      const mt=s&&P.unMt?.[s.n]; const im=s&&IMG.u[norm(s.n)]; h+= s ? `<div class="hx on ${im?"img":""}" ${im?`style="background-image:url('${im.url}')"`:""} title="${esc(s.n)}${mt?` · MetaTFT: tier ${mt[0]}, média ${mt[1]}`:""}"><button class="hs" data-i="${i}" aria-label="${esc(s.n)}, ${s.s} estrelas: trocar estrelas"><span class="st">${"★".repeat(s.s)}</span><span class="${im?"hn":""}">${esc(s.n.replace(/ \(.*\)/,""))}</span></button><button class="hxx" data-x="${i}" aria-label="Tirar ${esc(s.n)} do board">×</button></div>` : `<span class="hx" aria-hidden="true"></span>`; }
     h+=`</div>`; }
   $("#board").innerHTML=h;
   $("#comps").innerHTML=COMP.map((c,i)=>`<button data-c="${i}">${IMG.i[norm(COMPLONGO[i])]?`<img src="${IMG.i[norm(COMPLONGO[i])]}" alt="">`:""}${esc(c[1])}${mao[i]?`<b>${mao[i]}</b>`:""}</button>`).join("");
@@ -614,7 +618,9 @@ function tudo(){
 $("#iu").addEventListener("change",e=>{ const k=norm(e.target.value); const n=NOMES.get(k);
   if(n && sel.length<28 && !sel.some(s=>norm(s.n)===k)) sel.push({n,s:1}); e.target.value=""; tudo(); });
 $("#ii").addEventListener("change",e=>{ const v=norm(e.target.value); const n=[...REC.map(r=>r.nome),...Object.values(ITEMCAT).flat()].find(x=>norm(x)===v); if(n) feitos.push(n); e.target.value=""; tudo(); });
-$("#board").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; const s=sel[+b.dataset.i]; if(s.s<3) s.s++; else sel.splice(+b.dataset.i,1); tudo(); });
+$("#board").addEventListener("click",e=>{ const x=e.target.closest("[data-x]"); if(x){ sel.splice(+x.dataset.x,1); tudo(); return; }
+  const b=e.target.closest("[data-i]"); if(!b) return; const s=sel[+b.dataset.i]; s.s=s.s>=3?1:s.s+1; tudo(); });
+$("#board").addEventListener("contextmenu",e=>{ const b=e.target.closest("[data-i],[data-x]"); if(!b) return; e.preventDefault(); sel.splice(+(b.dataset.i??b.dataset.x),1); tudo(); });
 $("#comps").addEventListener("click",e=>{ const b=e.target.closest("[data-c]"); if(b){ mao[+b.dataset.c]++; tudo(); } });
 $("#comps").addEventListener("contextmenu",e=>{ const b=e.target.closest("[data-c]"); if(b){ e.preventDefault(); mao[+b.dataset.c]=Math.max(0,mao[+b.dataset.c]-1); tudo(); } });
 $("#itens").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.lc) mao.fill(0); else feitos.splice(+b.dataset.f,1); tudo(); });
