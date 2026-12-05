@@ -43,6 +43,7 @@ a{color:inherit}
 </style>
 <header class="band top">
   <div>
+    <nav class="nav" aria-label="Seções" style="margin-bottom:12px"><a href="#caminhos">Caminhos do board</a><a href="#simulador">Simulador de stage 1</a></nav>
     <h1>Caminhos do board</h1>
     <p class="mut" style="margin:6px 0 0">Monte o board e os itens que você tem. A página cruza com as comps dos pros e, quando houver coleta, com boards reais de Challenger/GM.</p>
   </div>
@@ -132,6 +133,7 @@ a{color:inherit}
 #igrid .g button img{width:40px;height:40px;border-radius:6px;object-fit:cover}
 
 </style>
+<div id="v-cam">
 <section class="band" aria-label="Campeões" style="padding-top:0;padding-bottom:16px">
   <div class="panel">
     <div class="top-pick"><h2>Campeões</h2>
@@ -239,6 +241,110 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     <p class="src">Pro player, top 10 no Worlds do Set 14. Via <a href="https://www.metatft.com/pro-comps">MetaTFT</a>, patch 19.1b.</p>
   </div>
 </section>
+
+</div>
+<style>
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:600;background:var(--card)}
+.nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.rounds{display:flex;gap:4px}
+.rounds span{font:700 14px "Chakra Petch",Inter,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mut)}
+.rounds span.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rounds span.ok{color:var(--ok);border-color:var(--ok)}
+.stat{font:700 22px "Chakra Petch",Inter,sans-serif}
+.stat small{font:500 12px Inter,sans-serif;color:var(--mut);margin-left:4px}
+.enc{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:8px 12px;font-size:14px;max-width:520px}
+.enc b{display:block}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding-top:0}
+@media(max-width:1000px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:76px}
+.uc{position:relative;width:86px;min-height:76px;border-radius:10px;border:1px solid var(--line);border-top:4px solid #8a8f94;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;font-size:12px;cursor:pointer;text-align:center;line-height:1.1}
+.uc.empty{border-style:dashed;border-top-width:1px;cursor:default;color:var(--mut)}
+.uc img.p{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.uc .st{color:#e0a526;font-size:11px;letter-spacing:1px}
+.uc .its{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;font-size:10px;color:var(--mut)}
+.uc .x{position:absolute;top:2px;right:2px;border:0;background:none;min-height:0;padding:0 4px;color:var(--mut);font-size:15px}
+.uc.c1{border-top-color:#8a8f94}.uc.c2{border-top-color:#2e9e5b}.uc.c3{border-top-color:#2f7fd1}
+.uc.sel{outline:2px solid var(--acc)}
+.shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.shop button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-top:4px solid #8a8f94;font-size:14px}
+.shop button img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.shop button.c2{border-top-color:#2e9e5b}.shop button.c3{border-top-color:#2f7fd1}
+.shop button.vazio{opacity:.35;cursor:default}
+.shop button .g{font-size:12px;color:var(--mut)}
+.shop button.par{outline:2px solid #e0a526}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{min-height:44px;font-weight:600}
+.acts .go{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ibar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;min-height:40px}
+.ibar button{min-height:36px;font-size:13px}
+.ibar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.feed{font-size:14px;display:grid;gap:4px;max-height:220px;overflow:auto}
+.feed div{border-left:3px solid var(--line);padding-left:8px}
+.feed div.loot{border-left-color:#e0a526}
+.augs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.augs{grid-template-columns:minmax(0,1fr)}.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.augc{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.augc img{width:56px;height:56px;border-radius:10px}
+.augc b{font-size:16px}
+.rep{display:grid;gap:16px}
+.rep h3{margin:0 0 6px;font:700 18px "Chakra Petch",Inter,sans-serif}
+.dec{display:grid;grid-template-columns:auto 4em minmax(0,1fr);gap:4px 10px;font-size:14px;align-items:start}
+.dec .v{font-weight:700;text-align:center;border-radius:6px;padding:1px 0}
+.dec .v.bom{color:var(--ok);border:1px solid var(--ok)}.dec .v.ruim{color:light-dark(#a82a1e,#ff7b6e);border:1px solid currentColor}.dec .v.neutro{color:var(--mut);border:1px solid var(--line)}
+.dec .r{color:var(--mut);font:700 13px "Chakra Petch",Inter,sans-serif;padding-top:2px}
+.linha{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
+.pct{height:10px;border-radius:99px;background:var(--hex);overflow:hidden}.pct i{display:block;height:100%;background:var(--acc)}
+.nota{font-size:13px;color:var(--mut)}
+</style>
+<div id="v-sim" hidden>
+<section class="band" style="padding-top:0">
+  <div class="panel">
+    <div class="sbar">
+      <div class="rounds" id="s-rounds"></div>
+      <div class="stat" id="s-gold"></div>
+      <div class="stat" id="s-lvl"></div>
+      <div class="enc" id="s-enc"></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <span class="mut" id="s-seed"></span>
+        <button id="s-novo">Nova simulação</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band sgrid" id="s-jogo">
+  <div class="panel">
+    <div class="res-head"><h2>Board</h2><span class="mut" id="s-boardn"></span></div>
+    <div class="slots" id="s-board"></div>
+    <h2 style="margin-top:16px">Banco</h2>
+    <div class="slots" id="s-bench"></div>
+    <div class="res-head" style="margin-top:16px"><h2>Itens</h2><span class="mut">Clique num item e depois numa unidade para equipar</span></div>
+    <div class="ibar" id="s-itens"></div>
+    <p class="nota" style="margin:10px 0 0">Clique numa unidade para mover entre banco e board. O × vende.</p>
+  </div>
+  <div class="panel" id="s-direita">
+    <div id="s-loja-box">
+      <div class="res-head"><h2>Loja</h2><span class="mut" id="s-lojainfo"></span></div>
+      <div class="shop" id="s-shop"></div>
+      <div class="acts">
+        <button id="s-reroll">Reroll (2)</button>
+        <button id="s-xp">Comprar XP (4)</button>
+        <button id="s-lutar" class="go">Lutar</button>
+      </div>
+    </div>
+    <div id="s-aug-box" hidden>
+      <div class="res-head"><h2>Augment do 2-1</h2><span class="mut" id="s-augrar"></span></div>
+      <div class="augs" id="s-augs"></div>
+      <p class="nota">Os tiers ficam escondidos durante a escolha. O relatório mostra depois.</p>
+    </div>
+    <h3 style="margin:16px 0 6px;font-size:15px">O que aconteceu</h3>
+    <div class="feed" id="s-feed"></div>
+  </div>
+</section>
+<section class="band" id="s-rel" hidden style="padding-top:0"><div class="panel rep" id="s-relbox"></div></section>
+<section class="band" style="padding-top:0"><p class="nota">Odds do Set 19 pela <a href="https://www.metatft.com/tables">MetaTFT</a>: loja e pool, loot do stage 1 (Base e High), orbs, encounters e raridade do 2-1. Renda do stage 1 de 2/2/3/4 gold e XP passivo de 2 por rodada são as regras gerais do jogo. Os 7 adversários compram unidades de 1 custo aleatórias para gastar o pool. As rodadas PvE são sempre vencidas.</p></section>
+</div>
 
 <datalist id="lu"></datalist><datalist id="li"></datalist><datalist id="la"></datalist>
 
@@ -640,9 +746,332 @@ function iniciar(){
   $("#li").innerHTML=[...REC.map(r=>r.nome),...Object.values(ITEMCAT).flat()].map(n=>`<option value="${esc(n)}">`).join("");
   montarItens();
   $("#la").innerHTML=Object.values(AUG).map(a=>a.n).sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join("");
-  desenharAcad(); tudo();
+  desenharAcad(); tudo(); rota();
 }
 const imgs = carregarImagens();
+// =================== SIMULADOR DE STAGE 1 ===================
+const S_ROUNDS=["1-1","1-2","1-3","1-4","2-1"];
+const S_RENDA={1:2,2:2,3:3,4:4};            // gold ao começar 1-2, 1-3, 1-4, 2-1
+const S_XPNIVEL={1:2,2:2,3:6,4:10};          // XP para passar do nível n
+const S_COPIAS={1:30,2:25,3:18};
+const S_BLOQ=new Set(["Kobuko","Ashe","Lulu","Samira","Seraphine","Tristana","Evelynn","Tibbers"]);
+const S_ENC=["2 Cost Start","3 Cost Start","Augment Crescendo","Beat Drop","Cheaper Levels","Completed Item Anvil","Component Anvils","Emblem Ensemble","Gold Subscription","Golden Finale","Golden Gala","Golden Prelude","Gwen's Gifts","Item Forge","Lucky Treasure","Prismatic Finale","Prismatic Opener","Prismatic Party","Prismatic Tour","Reroll Subscription","Scouting Party","Scuttle Party","Star Attraction","Superstar","Upgraded Start"];
+const S_ENCTXT={"2 Cost Start":"Começa com uma unidade aleatória de 2 custo.","3 Cost Start":"Começa com uma unidade aleatória de 3 custo.","Augment Crescendo":"Augments prata, ouro e prismático, nessa ordem.","Beat Drop":"Orb de loot forte ao chegar a 40 de vida.","Cheaper Levels":"Cada nível custa 2 XP a menos.","Completed Item Anvil":"Começa com uma bigorna de item completo.","Component Anvils":"Começa com 2 bigornas de componente.","Emblem Ensemble":"Começa com 3 emblemas aleatórios.","Gold Subscription":"Gold aleatório a cada stage.","Golden Finale":"O último augment é ouro.","Golden Gala":"Todos os augments são ouro.","Golden Prelude":"O primeiro augment é ouro.","Gwen's Gifts":"Componente e tesoura depois dos 2 primeiros carrosséis.","Item Forge":"Itens completos e reforjadores no 3-3.","Lucky Treasure":"Radiant Lucky Item Chest no 3-5.","Prismatic Finale":"O último augment é prismático.","Prismatic Opener":"O primeiro augment é prismático.","Prismatic Party":"Todos os augments são prismáticos.","Prismatic Tour":"Todos os augments prismáticos + 3 unidades 1-custo.","Reroll Subscription":"Rerolls grátis no começo de cada stage.","Scouting Party":"+1 reroll de augment.","Scuttle Party":"PvE vira caranguejos com loot extra.","Star Attraction":"Um 5-custo com item, só em campo a partir do 4-6.","Superstar":"Cópia extra da unidade inicial a cada 2 combates.","Upgraded Start":"Começa com uma unidade 2★."};
+const S_LOOTBASE=[[36,3,0,3],[36,0,1,3],[14,3,1,2],[14,0,2,2]];   // %, silver, blue, componentes
+const S_LOOTHIGH=[[25,3,0,5],[25,0,1,5],[20,0,1,4],[20,0,2,3],[10,5,0,3]];
+const S_PHIGH=0.1135;
+
+function mulberry(a){ return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+let SM=null;
+const custoDe=n=>+Object.keys(CUSTOS).find(c=>CUSTOS[c].includes(n));
+const pesoSorteio=(lista,r)=>{ let t=lista.reduce((s,x)=>s+x[0],0), v=r()*t; for(const x of lista){ v-=x[0]; if(v<=0) return x; } return lista[lista.length-1]; };
+
+function sNovo(seed){
+  seed = seed ?? Math.floor(Math.random()*1e9);
+  const r=mulberry(seed);
+  const pool={}; for(const c of [1,2,3]) for(const n of CUSTOS[c]) pool[n]=S_COPIAS[c];
+  SM={seed,r,ri:0,gold:0,lvl:1,xp:0,board:[],bench:[],itens:[],consum:[],unl:new Set(),pool,shop:[],log:[],feed:[],
+      rerolls:0,free:0,itemSel:null,aug:null,augRerolls:3,fim:false,forcar:[],cheap:false};
+  SM.enc=S_ENC[Math.floor(r()*S_ENC.length)];
+  // adversários pegam a unidade inicial
+  for(let i=0;i<7;i++) sTirarPool(sAleatoria(1));
+  // unidade inicial
+  const cIni = SM.enc==="2 Cost Start"?2 : SM.enc==="3 Cost Start"?3 : 1;
+  const ini=sAleatoria(cIni); sTirarPool(ini, SM.enc==="Upgraded Start"?3:1);
+  SM.board.push({n:ini,s:SM.enc==="Upgraded Start"?2:1,it:[]});
+  if(SM.enc==="Component Anvils") for(let i=0;i<2;i++) SM.itens.push(Math.floor(r()*8));
+  if(SM.enc==="Completed Item Anvil") SM.itens.push(REC[Math.floor(r()*REC.length)].nome);
+  if(SM.enc==="Emblem Ensemble") for(let i=0;i<3;i++){ const e=ITEMCAT.Emblemas; SM.itens.push(e[Math.floor(r()*e.length)]); }
+  if(SM.enc==="Prismatic Tour") for(let i=0;i<3;i++){ const n=sAleatoria(1); sTirarPool(n); SM.bench.push({n,s:1,it:[]}); }
+  if(SM.enc==="Reroll Subscription") SM.free=2;
+  if(SM.enc==="Scouting Party") SM.augRerolls=4;
+  if(SM.enc==="Cheaper Levels") SM.cheap=true;
+  // loot do stage 1 sorteado já no começo, dividido entre 1-2, 1-3 e 1-4
+  SM.high = r()<S_PHIGH;
+  const pac=pesoSorteio(SM.high?S_LOOTHIGH:S_LOOTBASE, r);
+  const drops=[...Array(pac[1]).fill("S"),...Array(pac[2]).fill("B"),...Array(pac[3]).fill("C")];
+  for(let i=drops.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [drops[i],drops[j]]=[drops[j],drops[i]]; }
+  SM.loot=[[],[],[]]; drops.forEach((d,i)=>SM.loot[i%3].push(d));
+  SM.pac=pac;
+  sFeed(`Encounter: <b>${esc(SM.enc)}</b>. Unidade inicial: <b>${esc(ini)}</b>${SM.enc==="Upgraded Start"?" 2★":""}.`);
+  sLog("inicio",{n:ini});
+  sAvancar();   // vai para o 1-2
+}
+
+function sAleatoria(c){ const ns=CUSTOS[c].filter(n=>!S_BLOQ.has(n)||SM.unl.has(n)); const lista=ns.map(n=>[SM.pool[n]||0,n]).filter(x=>x[0]>0); return pesoSorteio(lista,SM.r)[1]; }
+function sTirarPool(n,q=1){ SM.pool[n]=Math.max(0,(SM.pool[n]||0)-q); }
+function sFeed(t,c=""){ SM.feed.unshift({t,c,r:S_ROUNDS[SM.ri]}); }
+function sLog(tipo,d){ SM.log.push({tipo,r:S_ROUNDS[SM.ri],gold:SM.gold,ri:SM.ri,...d}); }
+function sNivelMax(){ return SM.lvl; }
+function sTodas(){ return [...SM.board,...SM.bench]; }
+function sCopias(n){ return sTodas().filter(u=>u.n===n).reduce((s,u)=>s+(u.s===1?1:u.s===2?3:9),0); }
+
+function sRolar(){
+  const odds = SM.lvl<=2?[1,0,0] : SM.lvl===3?[.75,.25,0] : [.55,.30,.15];
+  SM.shop=[0,1,2,3,4].map(()=>{ const v=SM.r(); const c=v<odds[0]?1:v<odds[0]+odds[1]?2:3; return sAleatoria(c); });
+  if(SM.forcar.length){ SM.shop[4]=SM.forcar.shift(); }
+}
+
+function sAvancar(){
+  SM.ri++;
+  const r=SM.ri;
+  // renda e juros (juros calculados antes da renda)
+  const juros=Math.min(5,Math.floor(SM.gold/10)); const renda=S_RENDA[r]||0;
+  SM.gold+=renda+juros;
+  // XP passivo
+  sGanharXP(2);
+  // adversários compram
+  for(let i=0;i<7;i++){ const q=1+Math.floor(SM.r()*2); for(let k=0;k<q;k++) sTirarPool(sAleatoria(1)); }
+  if(r<=3){ sRolar(); sFeed(`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
+  if(r===4){ sFeed(`Rodada 2-1: +${renda} gold${juros?` +${juros} de juros`:""}. Hora do augment.`); sAbrirAug(); }
+}
+
+function sGanharXP(q){ SM.xp+=q; let need=()=>Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap?2:0)); while(SM.xp>=need()){ SM.xp-=need(); SM.lvl++; } }
+
+function sJuntar(){
+  let mudou=true;
+  while(mudou){ mudou=false;
+    for(const st of [1,2]){
+      const grupos={}; sTodas().forEach(u=>{ if(u.s===st) (grupos[u.n]=grupos[u.n]||[]).push(u); });
+      for(const [n,us] of Object.entries(grupos)) if(us.length>=3){
+        const tres=us.slice(0,3); const its=tres.flatMap(u=>u.it).slice(0,3);
+        const noBoard=tres.some(u=>SM.board.includes(u));
+        SM.board=SM.board.filter(u=>!tres.includes(u)); SM.bench=SM.bench.filter(u=>!tres.includes(u));
+        const novo={n,s:st+1,it:its}; (noBoard?SM.board:SM.bench).push(novo);
+        sFeed(`<b>${esc(n)}</b> virou ${st+1}★.`); sLog("upgrade",{n,s:st+1}); mudou=true; break;
+      }
+      if(mudou) break;
+    }
+  }
+}
+
+function sComprar(i){
+  const n=SM.shop[i]; if(!n) return; const c=custoDe(n);
+  if(SM.gold<c){ return; }
+  const virariaUp = sTodas().filter(u=>u.n===n&&u.s===1).length>=2;
+  if(SM.bench.length>=9 && !virariaUp) return;
+  const antes=sCopias(n);
+  SM.gold-=c; SM.shop[i]=null; sTirarPool(n);
+  SM.bench.push({n,s:1,it:[]}); sLog("compra",{n,c,copiasAntes:antes,goldDepois:SM.gold}); sJuntar(); sRender();
+}
+function sVender(u){
+  const c=custoDe(u.n); const valor=u.s===1?c:u.s===2?3*c-1:9*c-1;
+  SM.board=SM.board.filter(x=>x!==u); SM.bench=SM.bench.filter(x=>x!==u);
+  SM.gold+=valor; SM.pool[u.n]=(SM.pool[u.n]||0)+(u.s===1?1:u.s===2?3:9);
+  u.it.forEach(it=>SM.itens.push(it));
+  sLog("venda",{n:u.n,s:u.s,valor}); sRender();
+}
+function sReroll(){
+  if(SM.free>0) SM.free--; else { if(SM.gold<2) return; SM.gold-=2; }
+  SM.rerolls++; sLog("reroll",{goldDepois:SM.gold}); sRolar();
+  if(SM.rerolls===4 && !SM.unl.has("Seraphine")){ SM.unl.add("Seraphine"); SM.forcar.push("Seraphine"); sFeed(`4 rerolls no stage 1: <b>Seraphine</b> desbloqueada.`,"loot"); sLog("unlock",{n:"Seraphine"}); }
+  sRender();
+}
+function sXP(){ if(SM.gold<4) return; SM.gold-=4; const l=SM.lvl; sGanharXP(4); sLog("xp",{nivel:SM.lvl,subiu:SM.lvl>l,goldDepois:SM.gold}); sRender(); }
+
+function sMover(u){
+  if(SM.itemSel!==null){ sEquipar(u); return; }
+  if(SM.board.includes(u)){ if(SM.bench.length<9){ SM.board=SM.board.filter(x=>x!==u); SM.bench.push(u); } }
+  else if(SM.board.length<SM.lvl){ SM.bench=SM.bench.filter(x=>x!==u); SM.board.push(u); }
+  sRender();
+}
+function sEquipar(u){
+  const idx=SM.itemSel; const it=SM.itens[idx]; SM.itemSel=null;
+  if(it===undefined){ sRender(); return; }
+  const comp=typeof it==="number";
+  const meio=u.it.findIndex(x=>typeof x==="number");
+  if(comp && meio>=0){ // dois componentes viram item completo
+    const a=u.it[meio], b=it; const rec=REC.find(r=>(r.c[0]===a&&r.c[1]===b)||(r.c[0]===b&&r.c[1]===a));
+    u.it[meio]=rec?rec.nome:`${COMP[a][1]} + ${COMP[b][1]}`;
+    SM.itens.splice(idx,1); sLog("item",{n:u.n,item:u.it[meio]}); sFeed(`<b>${esc(u.n)}</b> montou ${esc(u.it[meio])}.`);
+  } else if(u.it.length<3){ u.it.push(it); SM.itens.splice(idx,1); sLog("equipar",{n:u.n,item:comp?COMP[it][1]:it}); }
+  sRender();
+}
+
+function sAbrirOrb(tipo){
+  const r=SM.r, out=[];
+  const addU=(c,q=1)=>{ for(let i=0;i<q;i++){ const n=sAleatoria(c); sTirarPool(n); if(SM.bench.length<9) { SM.bench.push({n,s:1,it:[]}); out.push(n); } else { SM.gold+=c; out.push(`${n} (vendido, banco cheio)`); } } };
+  if(tipo==="S"){ const x=pesoSorteio([[48,"a"],[47,"b"],[1,"c"],[3,"d"],[1,"e"]],r)[1];
+    if(x==="a") addU(1,2); else if(x==="b") addU(2); else if(x==="c"){ SM.gold+=2; SM.consum.push("Remover"); out.push("2 gold + Remover"); } else if(x==="d"){ SM.gold+=2; SM.consum.push("Reforger"); out.push("2 gold + Reforger"); } else { SM.consum.push("Lesser Duplicator"); out.push("Lesser Duplicator"); } }
+  else { const x=pesoSorteio([[31,"a"],[33,"b"],[31,"c"],[2,"d"],[1,"e"],[2,"f"]],r)[1];
+    if(x==="a"){ addU(3); SM.gold+=3; out.push("3 gold"); } else if(x==="b") addU(3,2); else if(x==="c") addU(2,3); else if(x==="d"){ addU(2,2); SM.consum.push("Lesser Duplicator"); out.push("Lesser Duplicator"); } else if(x==="e"){ addU(3); SM.consum.push("Champion Duplicator"); out.push("Champion Duplicator"); } else { SM.gold+=6; SM.consum.push("Reforger"); out.push("6 gold + Reforger"); } }
+  return out;
+}
+
+function sLutar(){
+  if(SM.ri<1||SM.ri>3) return;
+  // checar desbloqueios em combate
+  for(const u of SM.board){
+    if(u.n==="Ziggs"&&u.s>=2&&u.it.length&&!SM.unl.has("Kobuko")){ SM.unl.add("Kobuko"); SM.forcar.push("Kobuko"); sFeed("Ziggs 2★ com item em combate: <b>Kobuko</b> desbloqueado.","loot"); sLog("unlock",{n:"Kobuko"}); }
+    if(u.n==="Annie"&&u.s>=2&&u.it.length&&!SM.unl.has("Tibbers")){ SM.unl.add("Tibbers"); SM.forcar.push("Tibbers"); sFeed("Annie 2★ com item em combate: <b>Tibbers</b> desbloqueado.","loot"); sLog("unlock",{n:"Tibbers"}); }
+    if(["Taric","Zoe"].includes(u.n)&&u.it.length>=2&&!SM.unl.has("Ashe")){ SM.unl.add("Ashe"); SM.forcar.push("Ashe"); sFeed("Beach Pop com 2 itens: <b>Ashe</b> desbloqueada.","loot"); sLog("unlock",{n:"Ashe"}); }
+  }
+  sLog("lutar",{board:SM.board.map(u=>u.n+u.s),vazio:SM.lvl-SM.board.length,gold:SM.gold});
+  const drops=SM.loot[SM.ri-1]; const txt=[];
+  for(const d of drops){
+    if(d==="C"){ const k=Math.floor(SM.r()*8); SM.itens.push(k); txt.push(COMP[k][1]); }
+    else { const o=sAbrirOrb(d); txt.push(`${d==="S"?"Orb prata":"Orb azul"}: ${o.join(", ")}`); }
+  }
+  sFeed(`PvE ${S_ROUNDS[SM.ri]} vencido. Drop: ${txt.map(esc).join(" · ")||"nada"}.`,"loot");
+  sJuntar(); sAvancar(); sRender();
+}
+
+// ---------- augment ----------
+function sAbrirAug(){
+  let rar = {"Golden Prelude":"Gold","Golden Gala":"Gold","Prismatic Opener":"Prismatic","Prismatic Party":"Prismatic","Prismatic Tour":"Prismatic","Augment Crescendo":"Silver"}[SM.enc];
+  if(!rar){ const v=SM.r(); rar=v<.26?"Silver":v<.91?"Gold":"Prismatic"; }
+  const lista=Object.values((P.augAc||{})[rar]||{}).flat();
+  const opts=[]; while(opts.length<3 && lista.length){ const n=lista[Math.floor(SM.r()*lista.length)]; if(!opts.includes(n)) opts.push(n); }
+  SM.aug={rar,lista,opts,rer:[1,1,1],vistos:[...opts]};
+}
+function sRerollAug(i){ const a=SM.aug; if(!a.rer[i]||SM.augRerolls<=0) return; a.rer[i]=0; SM.augRerolls--;
+  let n; do{ n=a.lista[Math.floor(SM.r()*a.lista.length)]; } while(a.opts.includes(n) && a.lista.length>3);
+  a.vistos.push(n); a.opts[i]=n; sRender(); }
+function sEscolherAug(i){ const a=SM.aug; a.pick=a.opts[i]; sLog("aug",{n:a.pick,opts:[...a.opts]}); SM.fim=true; sRender(); sRelatorio(); }
+
+// ---------- avaliação ----------
+function tierAug(n){ const a=AUG[ak(n)]; if(!a) return {v:-1,t:"?"}; const v=(VAL[a.ta]??0)+(a.tm?VAL[a.tm]*0.5:0); return {v,t:`Academy ${a.ta||"?"}${a.tm?` · MetaTFT ${a.tm}`:""}`}; }
+function sLinhas(){
+  const units=sTodas().map(u=>({n:u.n,s:u.s}));
+  const comps=Array(COMP.length).fill(0); SM.itens.forEach(it=>{ if(typeof it==="number") comps[it]++; });
+  const itensFeitos=sTodas().flatMap(u=>u.it).concat(SM.itens).filter(x=>typeof x==="string");
+  const guardaSel=sel, guardaMao=mao, guardaFase=fase, guardaFeitos=feitos;
+  sel=units; mao=comps; fase=2; feitos=itensFeitos;
+  const augTxt=norm(SM.aug?.pick||"");
+  const r=COMPS_ALL.map(p=>{
+    const nomes=new Set(units.map(u=>norm(u.n)));
+    const b=p.u.filter(u=>nomes.has(norm(u.n))).length, e=p.early.filter(u=>nomes.has(norm(u[0]))).length;
+    const estrelas=units.filter(u=>u.s>=2&&(p.u.some(x=>norm(x.n)===norm(u.n))||p.early.some(x=>norm(x[0])===norm(u.n)))).length;
+    const it=[...p.ci,...p.o.flatMap(o=>o.i)].filter(itemOk).length;
+    const pf=p.prio.filter(k=>mao[k]>0).length;
+    const traitAug = augTxt && (norm(p.n).split(/\s/).some(w=>w.length>3&&augTxt.includes(w)) || p.u.some(u=>augTxt.includes(norm(u.n))));
+    const rq=requisitos(p); const morta=rq.some(x=>x.st==="late");
+    const tierB = 3-Math.min(ORD[p.tl]??5,ORD[p.ta]??5)*0.5;
+    const score=(b+e*1.5+estrelas*1.5+it*0.5+pf*0.5+(traitAug?2:0)+tierB*0.4)*(morta?0.3:1);
+    return {p,b,e,estrelas,it,pf,traitAug,rq,morta,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  sel=guardaSel; mao=guardaMao; fase=guardaFase; feitos=guardaFeitos;
+  const tot=r.reduce((s,x)=>s+x.score,0)||1; r.forEach(x=>x.pct=Math.round(100*x.score/tot));
+  return r;
+}
+
+function sAvaliar(linhas){
+  const top=new Set(linhas.flatMap(l=>[...l.p.u.map(u=>norm(u.n)),...l.p.early.map(u=>norm(u[0]))]));
+  const out=[];
+  for(const d of SM.log){
+    if(d.tipo==="compra"){
+      if(d.copiasAntes>=1) out.push({r:d.r,v:"bom",t:`Comprou ${d.n}: formou par/upgrade.`});
+      else if(top.has(norm(d.n))) out.push({r:d.r,v:"bom",t:`Comprou ${d.n}: unidade da linha que você acabou seguindo.`});
+      else if(d.ri>=3 && Math.floor(d.goldDepois/10)<Math.floor((d.goldDepois+d.c)/10)) out.push({r:d.r,v:"ruim",t:`Comprou ${d.n} sem par e caiu de ${Math.floor((d.goldDepois+d.c)/10)*10} gold, perdendo juros.`});
+      else out.push({r:d.r,v:"neutro",t:`Comprou ${d.n} sem par: ok no stage 1 para ter força, mas não aponta para nenhuma linha.`});
+    }
+    if(d.tipo==="reroll"){
+      const ser=SM.unl.has("Seraphine"); const usaSer=linhas.some(l=>l.p.u.some(u=>u.n==="Seraphine"));
+      out.push(ser&&usaSer?{r:d.r,v:"bom",t:"Reroll no stage 1 para desbloquear Seraphine, que entra na sua linha."}
+        : ser?{r:d.r,v:"neutro",t:"Reroll no stage 1: desbloqueou Seraphine, mas ela não está na linha mais provável."}
+        : {r:d.r,v:"ruim",t:`Reroll no stage 1 sem completar os 4 para Seraphine: ${d.goldDepois+2>=10&&d.goldDepois<10?"e ainda perdeu juros":"2 gold com pouco retorno"}.`});
+    }
+    if(d.tipo==="xp") out.push({r:d.r,v:d.subiu&&d.ri>=3?"neutro":"ruim",t:d.subiu?`Comprou XP e subiu para o nível ${d.nivel}: só vale se o slot extra tiver unidade forte.`:"Comprou XP no stage 1 sem subir de nível: gold quase perdido."});
+    if(d.tipo==="item"){ const bis=sTodas().some(u=>(P.bis?.[u.n]||[]).includes(d.item)); const ta=P.itens?.ac?.[d.item];
+      out.push({r:d.r,v:(bis||ta==="S")?"bom":"neutro",t:`Montou ${d.item} em ${d.n}${ta?` (Academy ${ta})`:""}${bis?": BIS de uma unidade sua":""}.`}); }
+    if(d.tipo==="lutar" && d.vazio>0 && d.ri>=1) out.push({r:d.r,v:"ruim",t:`Lutou com ${d.vazio} espaço(s) vazio(s) no board.`});
+    if(d.tipo==="venda") out.push({r:d.r,v:"neutro",t:`Vendeu ${d.n}${d.s>1?` ${d.s}★`:""} por ${d.valor}.`});
+  }
+  // oportunidades de desbloqueio
+  const zig=sTodas().find(u=>u.n==="Ziggs"&&u.s>=2); if(zig && !SM.unl.has("Kobuko")) out.push({r:"1-4",v:"ruim",t:"Tinha Ziggs 2★ mas não lutou com item nele: perdeu o desbloqueio do Kobuko."});
+  const ann=sTodas().find(u=>u.n==="Annie"&&u.s>=2); if(ann && !SM.unl.has("Tibbers")) out.push({r:"1-4",v:"ruim",t:"Tinha Annie 2★ mas não lutou com item nela: perdeu o desbloqueio do Tibbers."});
+  if(SM.rerolls>0&&SM.rerolls<4) out.push({r:"1-4",v:"ruim",t:`Fez ${SM.rerolls} reroll(s): faltaram ${4-SM.rerolls} para desbloquear Seraphine.`});
+  // augment
+  const a=SM.aug; if(a?.pick){ const ts=a.vistos.map(n=>({n,...tierAug(n)})); const melhor=ts.reduce((m,x)=>x.v>m.v?x:m,ts[0]); const meu=ts.find(x=>x.n===a.pick);
+    const doTraco=linhas[0]&&norm(a.pick).includes(norm(linhas[0].p.n.split(" ")[0]));
+    out.push(meu.v>=melhor.v||doTraco?{r:"2-1",v:"bom",t:`Augment ${a.pick} (${meu.t})${doTraco?": combina com a sua linha":": o melhor tier entre os que você viu"}.`}
+      :{r:"2-1",v:"ruim",t:`Augment ${a.pick} (${meu.t}). Melhor opção vista: ${melhor.n} (${melhor.t}).`}); }
+  // economia final
+  const g=SM.gold; out.push({r:"2-1",v:g>=10?"bom":g>=6?"neutro":"ruim",t:`Chegou ao 2-1 com ${g} gold${g>=10?" e já rendendo juros":g>=6?": perto dos 10 de juros":": economia fraca para o stage 2"}.`});
+  return out;
+}
+
+function sRelatorio(){
+  const linhas=sLinhas(); const dec=sAvaliar(linhas);
+  const nb=dec.filter(d=>d.v==="bom").length, nr=dec.filter(d=>d.v==="ruim").length;
+  const a=SM.aug;
+  const unidades=sTodas().map(u=>`${iU(u.n)}${esc(u.n)}${u.s>1?" "+"★".repeat(u.s):""}`).join(", ");
+  $("#s-relbox").innerHTML=`
+   <div><h3>Relatório do stage 1</h3>
+    <p style="margin:0">Encounter <b>${esc(SM.enc)}</b> · loot ${SM.high?"<b>High</b> (11% dos jogos)":"Base"}: ${SM.pac[1]} orb(s) prata, ${SM.pac[2]} azul(is), ${SM.pac[3]} componente(s) · ${SM.gold} gold no 2-1 · nível ${SM.lvl}.</p>
+    <p class="nota" style="margin:4px 0 0">Unidades: ${unidades||"nenhuma"}. ${SM.unl.size?`Desbloqueios: ${[...SM.unl].map(esc).join(", ")}.`:""}</p></div>
+   <div><h3>Linha mais provável</h3><div style="display:grid;gap:10px">${linhas.map(l=>`<div class="linha">
+      <div class="res-head"><span class="nm"><a href="${l.p.url}">${esc(l.p.n)}</a>${l.p.tl?` <span class="tier ${l.p.tl}">Lab ${l.p.tl}</span>`:""}${l.p.ta?` <span class="tier ${l.p.ta}">Acad ${l.p.ta}</span>`:""}</span><b>${l.pct}%</b></div>
+      <div class="pct"><i style="width:${l.pct}%"></i></div>
+      <span class="nota">${l.b} no board final · ${l.e} no começo · ${l.estrelas} upgrade(s) ligados · ${l.it} item(ns) que servem${l.traitAug?" · augment combina":""}${l.morta?" · tem requisito que já passou":""}</span>
+      ${l.rq.length?`<div class="reqs">${l.rq.map(r=>`<span class="rq ${r.st==="info"?"":r.st}">${r.ok?"✓ ":r.st==="pend"?`até ${r.ate} · `:r.st==="late"?"✗ ":""}${esc(r.t)}</span>`).join("")}</div>`:""}
+      <span class="nota">Próximo passo: ${l.p.u.filter(u=>!sTodas().some(x=>norm(x.n)===norm(u.n))).slice(0,4).map(u=>esc(u.n)).join(", ")||"já tem as peças"}${l.p.prio.length?` · componentes: ${l.p.prio.map(k=>esc(COMP[k][1])).join(" > ")}`:""}.</span></div>`).join("")||"<p class='nota'>Nenhuma comp dos pros ligada ao que você tem.</p>"}</div></div>
+   <div><h3>Decisões: ${nb} boas, ${nr} ruins</h3><div class="dec">${dec.map(d=>`<span class="r">${esc(d.r)}</span><span class="v ${d.v}">${d.v==="bom"?"certo":d.v==="ruim"?"errado":"ok"}</span><span>${esc(d.t)}</span>`).join("")}</div></div>
+   ${a?`<div><h3>Augments que você viu</h3><p style="margin:0">${a.vistos.map(n=>{ const t=tierAug(n); return `${iA(n)}<b>${esc(n)}</b> <span class="nota">${esc(t.t)}</span>`; }).join("<br>")}</p></div>`:""}
+   <p class="nota" style="margin:0">Como é avaliado: par ou unidade da linha final = certo; reroll e XP no stage 1 só valem com objetivo claro (Seraphine, slot extra forte); perder um limiar de 10 gold no 1-4 = errado; augment comparado pelo tier da TFT Academy e, no 2-1, da MetaTFT. A linha usa as mesmas comps e requisitos da aba Caminhos.</p>`;
+  $("#s-rel").hidden=false;
+  $("#s-rel").scrollIntoView({behavior:"smooth"});
+}
+
+// ---------- render ----------
+const sCard=(u,onde,i)=>{ const c=custoDe(u.n); const url=IMG.u[norm(u.n)]?.url;
+  return `<div class="uc c${c}" data-u="${onde}:${i}" title="${esc(u.n)}">${url?`<img class="p" src="${url}" alt="">`:""}<span class="st">${"★".repeat(u.s)}</span><b>${esc(u.n)}</b>
+    ${u.it.length?`<span class="its">${u.it.map(it=>typeof it==="number"?esc(COMP[it][1]):esc(it)).join(" · ")}</span>`:""}
+    ${SM.fim?"":`<button class="x" data-vend="${onde}:${i}" aria-label="Vender ${esc(u.n)}">×</button>`}</div>`; };
+function sRender(){
+  if(!SM) return;
+  $("#s-rounds").innerHTML=S_ROUNDS.map((r,i)=>`<span class="${i===SM.ri?"on":i<SM.ri?"ok":""}">${r}</span>`).join("");
+  $("#s-gold").innerHTML=`${SM.gold}<small>gold</small>`;
+  const need=Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap?2:0));
+  $("#s-lvl").innerHTML=`Nv ${SM.lvl}<small>${SM.xp}/${need} XP</small>`;
+  $("#s-enc").innerHTML=`<b>${esc(SM.enc)}</b>${esc(S_ENCTXT[SM.enc]||"")}`;
+  $("#s-seed").textContent=`seed ${SM.seed}`;
+  $("#s-boardn").textContent=`${SM.board.length}/${SM.lvl}`;
+  $("#s-board").innerHTML=SM.board.map((u,i)=>sCard(u,"b",i)).join("")+Array(Math.max(0,SM.lvl-SM.board.length)).fill(`<div class="uc empty">vazio</div>`).join("");
+  $("#s-bench").innerHTML=SM.bench.map((u,i)=>sCard(u,"n",i)).join("")||`<span class="nota">Banco vazio</span>`;
+  $("#s-itens").innerHTML=SM.itens.map((it,i)=>{ const nome=typeof it==="number"?COMP[it][1]:it; const url=IMG.i[norm(typeof it==="number"?COMPLONGO[it]:it)];
+    return `<button data-it="${i}" class="${SM.itemSel===i?"on":""}">${url?`<img class="ii" src="${url}" alt="">`:""}${esc(nome)}</button>`; }).join("")
+    + SM.consum.map(c=>`<span class="chip" style="padding-right:10px">${esc(c)}</span>`).join("") || `<span class="nota">Sem itens</span>`;
+  const naLoja=SM.ri>=1&&SM.ri<=3&&!SM.fim;
+  $("#s-loja-box").hidden=!naLoja; $("#s-aug-box").hidden=!(SM.ri===4);
+  if(naLoja){
+    $("#s-lojainfo").textContent=`Nível ${SM.lvl}: ${SM.lvl<=2?"100% 1-custo":"75% 1 · 25% 2"}${SM.free?` · ${SM.free} reroll(s) grátis`:""} · ${SM.rerolls} reroll(s) feitos`;
+    $("#s-shop").innerHTML=SM.shop.map((n,i)=>{ if(!n) return `<button class="vazio" disabled>—</button>`; const c=custoDe(n); const url=IMG.u[norm(n)]?.url; const par=sCopias(n)>0;
+      return `<button class="c${c} ${par?"par":""}" data-buy="${i}" ${SM.gold<c?"disabled":""}>${url?`<img src="${url}" alt="">`:""}${esc(n)}<span class="g">${c} gold${par?" · par":""}</span></button>`; }).join("");
+    $("#s-reroll").textContent=SM.free?`Reroll grátis (${SM.free})`:"Reroll (2)";
+    $("#s-reroll").disabled=!SM.free&&SM.gold<2; $("#s-xp").disabled=SM.gold<4;
+    $("#s-lutar").textContent=`Lutar o PvE ${S_ROUNDS[SM.ri]}`;
+  }
+  if(SM.ri===4&&SM.aug){
+    const a=SM.aug; $("#s-augrar").textContent=`${RAR[a.rar]||a.rar} · ${SM.augRerolls} reroll(s)`;
+    $("#s-augs").innerHTML=a.opts.map((n,i)=>`<div class="augc">${iA(n).replace('class="ia"','')}<b>${esc(n)}</b>
+      ${a.pick?(a.pick===n?`<span class="tier S">escolhido</span>`:""):`<button data-aug="${i}" class="go" style="background:var(--acc);color:#fff;border-color:var(--acc)">Escolher</button>${a.rer[i]&&SM.augRerolls>0?`<button data-augr="${i}">Reroll</button>`:""}`}</div>`).join("");
+  }
+  $("#s-feed").innerHTML=SM.feed.map(f=>`<div class="${f.c}"><b>${f.r}</b> · ${f.t}</div>`).join("");
+}
+
+// eventos do simulador
+$("#s-shop").addEventListener("click",e=>{ const b=e.target.closest("[data-buy]"); if(b) sComprar(+b.dataset.buy); });
+$("#s-reroll").addEventListener("click",sReroll);
+$("#s-xp").addEventListener("click",sXP);
+$("#s-lutar").addEventListener("click",sLutar);
+$("#s-novo").addEventListener("click",()=>{ sNovo(); $("#s-rel").hidden=true; sRender(); });
+$("#s-itens").addEventListener("click",e=>{ const b=e.target.closest("[data-it]"); if(!b) return; const i=+b.dataset.it; SM.itemSel=SM.itemSel===i?null:i; sRender(); });
+const sAchar=k=>{ const [o,i]=k.split(":"); return (o==="b"?SM.board:SM.bench)[+i]; };
+["#s-board","#s-bench"].forEach(id=>$(id).addEventListener("click",e=>{ if(SM.fim) return;
+  const v=e.target.closest("[data-vend]"); if(v){ e.stopPropagation(); sVender(sAchar(v.dataset.vend)); return; }
+  const c=e.target.closest("[data-u]"); if(c) sMover(sAchar(c.dataset.u)); }));
+$("#s-augs").addEventListener("click",e=>{ const p=e.target.closest("[data-aug]"); if(p){ sEscolherAug(+p.dataset.aug); return; } const r=e.target.closest("[data-augr]"); if(r) sRerollAug(+r.dataset.augr); });
+
+// ---------- abas ----------
+function rota(){ const sim=location.hash==="#simulador";
+  $("header h1").textContent=sim?"Simulador de stage 1":"Caminhos do board";
+  $("header h1+p").textContent=sim?"Jogue do 1-1 ao augment do 2-1 com as odds reais do Set 19. No fim, o relatório avalia cada decisão e mostra a linha mais provável.":"Monte o board e os itens que você tem. A página cruza com as comps dos pros e, quando houver coleta, com boards reais de Challenger/GM.";
+  $("#v-cam").hidden=sim; $("#v-sim").hidden=!sim;
+  document.querySelectorAll(".nav a").forEach(a=>a.setAttribute("aria-current",(a.getAttribute("href")==="#simulador")===sim?"page":"false"));
+  if(sim){ if(!SM) sNovo(); sRender(); } }
+window.addEventListener("hashchange",rota);
+
 fetch("dados.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject())
   .then(raw=>{ if(!raw.b||!raw.b.length) throw 0; prepararDados(raw); })
   .catch(()=>{ $("#fonte").innerHTML=`Pros: TFTLab e TFT Academy (patch 19.1) · <b>Coleta Challenger/GM ainda não rodou</b>`; })
