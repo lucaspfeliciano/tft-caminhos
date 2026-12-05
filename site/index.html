@@ -91,6 +91,21 @@ a{color:inherit}
 .build{display:grid;gap:6px;margin-top:8px}
 .build div{display:flex;justify-content:space-between;gap:10px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .build small{color:var(--mut)}
+.iu{width:22px;height:22px;border-radius:5px;vertical-align:middle;margin:-2px 5px 0 -4px;object-fit:cover}
+.u.sm .iu{width:18px;height:18px}
+.it .iu{margin-left:2px}
+.ii{width:18px;height:18px;border-radius:3px;vertical-align:-4px;margin-right:3px}
+.ia{width:34px;height:34px;border-radius:6px;float:left;margin:0 10px 0 0}
+.hx.img{background-size:cover;background-position:center 20%}
+.hx .hn{background:rgba(0,0,0,.6);border-radius:3px;padding:0 3px;font-size:11px}
+.comps button img{display:block;margin:0 auto 2px;width:24px;height:24px;border-radius:4px}
+#grid{display:grid;gap:10px;margin-top:8px;max-height:420px;overflow:auto;padding-right:4px}
+#grid h4{margin:0;font-size:13px;color:var(--mut);font-weight:600}
+#grid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+#grid button{padding:4px 2px;min-height:44px;font-size:11px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px}
+#grid button img{width:40px;height:40px;border-radius:6px;object-fit:cover}
+#grid button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.cost1 img{outline:2px solid #8a8f94}.cost2 img{outline:2px solid #2e9e5b}.cost3 img{outline:2px solid #2f7fd1}.cost4 img{outline:2px solid #a23bd1}.cost5 img,.cost7 img{outline:2px solid #e0a526}
 </style>
 <main class="band main">
   <section class="panel" aria-label="Seu board">
@@ -101,6 +116,7 @@ a{color:inherit}
       <button id="limpar">Limpar</button>
     </div>
     <p class="mut" style="margin:8px 0 0">Toque num hexágono para trocar as estrelas. Toque em 3★ para remover.</p>
+    <details id="pick" open style="margin-top:6px"><summary>Escolher pelo ícone</summary><div id="grid"></div></details>
     <div class="sec">
       <h3>Componentes na mão</h3>
       <p class="mut" style="margin:0">Clique soma, botão direito tira.</p>
@@ -347,19 +363,54 @@ function filtrarBoards(){
 }
 
 // ---------- desenho -----------------------------------------------------------
+// ---------- imagens (Data Dragon oficial da Riot) ---------------------------------
+const IMG={u:{},i:{},a:{},lista:[],ok:false};
+async function carregarImagens(){
+  try{
+    const v=(await (await fetch("https://ddragon.leagueoflegends.com/api/versions.json")).json())[0];
+    const base=`https://ddragon.leagueoflegends.com/cdn/${v}`;
+    const get=f=>fetch(`${base}/data/en_US/${f}.json`).then(r=>r.json()).then(j=>j.data);
+    const [ch,it,au]=await Promise.all([get("tft-champion"),get("tft-item"),get("tft-augments")]);
+    const set19=Object.entries(ch).filter(([k])=>/19/.test(k));
+    const cont={}; set19.forEach(([,c])=>cont[c.name]=(cont[c.name]||0)+1);
+    for(const [k,c] of set19){
+      const url=`${base}/img/tft-champion/${c.image.icon||c.image.full}`;
+      const id=k.replace(/^DA_(19_)?/,"").replace(/19$/,"");
+      let n=c.name; if(cont[c.name]>1){ const suf=id.replace(new RegExp("^"+c.name.replace(/[^A-Za-z]/g,"")),"").replace(/^_/,""); n=`${c.name} (${suf==="KDA"?"K/DA":suf.replace(/([a-z])([A-Z])/g,"$1 $2")})`; }
+      const x={n,url,cost:c.cost}; IMG.lista.push(x);
+      IMG.u[norm(n)]=x; IMG.u[norm(id)]||=x; if(!IMG.u[norm(c.name)]) IMG.u[norm(c.name)]=x;
+      if(!NOMES.has(norm(n))) NOMES.set(norm(n),n);
+    }
+    for(const [k,x] of Object.entries(it)){ const url=`${base}/img/tft-item/${x.image.full}`; IMG.i[norm(x.name)]||=url; IMG.i[norm(k.replace(/^DA_(Component_)?/,""))]||=url; }
+    for(const [,x] of Object.entries(au)){ IMG.a[ak(x.name)]||=`${base}/img/tft-augment/${x.image.full}`; if(!AUG[ak(x.name)]) AUG[ak(x.name)]={n:x.name,rar:""}; }
+    IMG.ok=true;
+  }catch(e){}
+}
+const iU=n=>{ const x=IMG.u[norm(n)]; return x?`<img class="iu" src="${x.url}" alt="" loading="lazy">`:""; };
+const iI=n=>{ const u=IMG.i[norm(n)]; return u?`<img class="ii" src="${u}" alt="" loading="lazy">`:""; };
+const iA=n=>{ const u=IMG.a[ak(n)]; return u?`<img class="ia" src="${u}" alt="" loading="lazy">`:""; };
+const COMPLONGO=["B.F. Sword","Recurve Bow","Needlessly Large Rod","Tear of the Goddess","Chain Vest","Negatron Cloak","Giant's Belt","Sparring Gloves","Spatula","Frying Pan"];
+
+function montarGrid(){
+  const meus=tenho();
+  let lista=IMG.lista.length?IMG.lista:[...NOMES.values()].map(n=>({n,cost:0}));
+  const grupos={}; lista.forEach(x=>(grupos[x.cost]=grupos[x.cost]||[]).push(x));
+  $("#grid").innerHTML=Object.keys(grupos).sort((a,b)=>a-b).map(c=>`<div><h4>${+c?`${c} de custo`:"Todas as unidades"}</h4><div class="g">${grupos[c].sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<button class="cost${x.cost} ${meus.has(norm(x.n))?"on":""}" data-add="${esc(x.n)}" title="${esc(x.n)}">${x.url?`<img src="${x.url}" alt="" loading="lazy">`:""}${esc(x.n)}</button>`).join("")}</div></div>`).join("");
+}
+
 function desenharBoard(){
   let h="", i=0;
   for(let r=0;r<4;r++){ h+=`<div class="row">`;
     for(let c=0;c<7;c++,i++){ const s=sel[i];
-      const mt=s&&P.unMt?.[s.n]; h+= s ? `<button class="hx on" data-i="${i}" title="${mt?`MetaTFT: tier ${mt[0]}, média ${mt[1]}`:""}" aria-label="${esc(s.n)} ${s.s} estrelas"><span class="st">${"★".repeat(s.s)}</span>${esc(s.n)}</button>` : `<span class="hx" aria-hidden="true"></span>`; }
+      const mt=s&&P.unMt?.[s.n]; const im=s&&IMG.u[norm(s.n)]; h+= s ? `<button class="hx on ${im?"img":""}" data-i="${i}" ${im?`style="background-image:url('${im.url}')"`:""} title="${esc(s.n)}${mt?` · MetaTFT: tier ${mt[0]}, média ${mt[1]}`:""}" aria-label="${esc(s.n)} ${s.s} estrelas"><span class="st">${"★".repeat(s.s)}</span><span class="${im?"hn":""}">${esc(s.n.replace(/ \(.*\)/,""))}</span></button>` : `<span class="hx" aria-hidden="true"></span>`; }
     h+=`</div>`; }
   $("#board").innerHTML=h;
-  $("#comps").innerHTML=COMP.map((c,i)=>`<button data-c="${i}">${esc(c[1])}${mao[i]?`<b>${mao[i]}</b>`:""}</button>`).join("");
-  $("#itens").innerHTML=feitos.map((it,k)=>`<span class="chip">${esc(it)}<button data-f="${k}" aria-label="Remover">×</button></span>`).join("")
+  $("#comps").innerHTML=COMP.map((c,i)=>`<button data-c="${i}">${IMG.i[norm(COMPLONGO[i])]?`<img src="${IMG.i[norm(COMPLONGO[i])]}" alt="">`:""}${esc(c[1])}${mao[i]?`<b>${mao[i]}</b>`:""}</button>`).join("");
+  $("#itens").innerHTML=feitos.map((it,k)=>`<span class="chip">${iI(it)}${esc(it)}<button data-f="${k}" aria-label="Remover">×</button></span>`).join("")
     +(mao.some(x=>x>0)?`<span class="chip">limpar componentes<button data-lc="1" aria-label="Limpar componentes">×</button></span>`:"");
 }
 
-const itens = l=>l.map(i=>`<span class="${itemOk(i)?"fit":""}">${esc(i)}</span>`).join(", ");
+const itens = l=>l.map(i=>`<span class="${itemOk(i)?"fit":""}">${iI(i)}${esc(i)}</span>`).join(", ");
 
 function desenharPro(){
   const meus=tenho();
@@ -377,9 +428,9 @@ function desenharPro(){
       <span class="nm"><a href="${p.url}">${esc(p.n)}</a>${tierB(p.tl,"TFTLab")}${tierB(p.ta,"TFT Academy")}<br>
         <span class="mut">${esc(p.e||"")}${p.e&&sel.length?" · ":""}${sel.length?`${comum} de ${p.u.length} no board final${ec?` · ${ec} no começo`:""}`:""}${fit?` · ${fit} item(ns) com seus componentes`:""}</span></span>
       <span class="avg">${p.u.length}<small>unidades</small></span>
-      ${p.early.length?`<div class="early"><span>Começo:</span>${p.early.map(u=>`<span class="u sm ${meus.has(norm(u[0]))?"":"miss"}">${esc(u[0])}</span>${u[1].length?`<span class="mut">${itens(u[1])}</span>`:""}`).join("")}${p.prio.length?`<span class="mut" style="margin-left:6px">· componentes: ${p.prio.map(k=>`<span class="${mao[k]>0?"fit":""}">${esc(COMP[k][1])}</span>`).join(" > ")}</span>`:""}</div>`:""}
-      <div class="units">${p.u.map(u=>`<span class="u ${meus.has(norm(u.n))?"":"miss"}">${esc(u.n)}${u.s?" "+"★".repeat(u.s):""}</span>`).join("")}</div>
-      <div class="it">Carry <b>${esc(p.c)}</b>: ${itens(p.ci)}${p.o.length?"<br>"+p.o.map(o=>`<b>${esc(o.u)}</b>: ${itens(o.i)}`).join(" · "):""}</div>
+      ${p.early.length?`<div class="early"><span>Começo:</span>${p.early.map(u=>`<span class="u sm ${meus.has(norm(u[0]))?"":"miss"}">${iU(u[0])}${esc(u[0])}</span>${u[1].length?`<span class="mut">${itens(u[1])}</span>`:""}`).join("")}${p.prio.length?`<span class="mut" style="margin-left:6px">· componentes: ${p.prio.map(k=>`<span class="${mao[k]>0?"fit":""}">${esc(COMP[k][1])}</span>`).join(" > ")}</span>`:""}</div>`:""}
+      <div class="units">${p.u.map(u=>`<span class="u ${meus.has(norm(u.n))?"":"miss"}">${iU(u.n)}${esc(u.n)}${u.s?" "+"★".repeat(u.s):""}</span>`).join("")}</div>
+      <div class="it">Carry ${iU(p.c)}<b>${esc(p.c)}</b>: ${itens(p.ci)}${p.o.length?"<br>"+p.o.map(o=>`<b>${esc(o.u)}</b>: ${itens(o.i)}`).join(" · "):""}</div>
       ${p.d?`<div class="dica">${esc(p.d)}</div>`:""}</div>`).join("")
     : `<p class="empty">Nenhuma comp dos pros usa essas unidades. Elas podem ser só de early game: veja os desbloqueios abaixo.</p>`;
   $("#nota").innerHTML = `Comps: <a href="https://tftlab.com.br/tier-list">TFTLab</a> e <a href="https://tftacademy.com/tierlist/comps">TFT Academy</a> (19.1b). "Começo" e prioridade de componentes vêm da Academy. Verde = item ou componente que você tem. Tracejado = unidade que falta.`;
@@ -392,7 +443,7 @@ function desenharBuild(){
     const ta=P.itens?.ac?.[r.nome]||""; const mt=P.itens?.mt?.[r.nome];
     return {r,quem,ta,mt,score:(VAL[ta]||0)+quem.length*2};
   }).sort((a,b)=>b.score-a.score).slice(0,5);
-  $("#build").innerHTML = lista.length ? `<p class="mut" style="margin:6px 0 0">Dá para montar agora:</p>`+lista.map(x=>`<div><span><b>${esc(x.r.nome)}</b>${x.quem.length?` <small>· BIS de ${x.quem.map(esc).join(", ")}</small>`:""}</span><small>${x.ta?`Acad ${x.ta}`:""}${x.mt?` · média ${String(x.mt[1]).replace(".",",")}`:""}</small></div>`).join("") : "";
+  $("#build").innerHTML = lista.length ? `<p class="mut" style="margin:6px 0 0">Dá para montar agora:</p>`+lista.map(x=>`<div><span>${iI(x.r.nome)}<b>${esc(x.r.nome)}</b>${x.quem.length?` <small>· BIS de ${x.quem.map(esc).join(", ")}</small>`:""}</span><small>${x.ta?`Acad ${x.ta}`:""}${x.mt?` · média ${String(x.mt[1]).replace(".",",")}`:""}</small></div>`).join("") : "";
 }
 
 function desenharDados(bs){
@@ -415,7 +466,7 @@ function desenharDados(bs){
     const its=cr?[...cr[1].it].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([it])=>nomeI(D.i[it])):[];
     return `<div class="path"><span class="nm">${esc(x.key)}<br><span class="mut">${x.n} boards · top 4 em ${Math.round(100*x.top4/x.n)}%</span></span>
       <span class="avg">${x.media.toFixed(2).replace(".",",")}<small>colocação média</small></span>
-      <div class="units">${core.map(([u])=>`<span class="u ${meus.has(D.un[u])?"":"miss"}">${esc(nomeUid(D.u[u]))}</span>`).join("")}</div>
+      <div class="units">${core.map(([u])=>`<span class="u ${meus.has(D.un[u])?"":"miss"}">${iU(nomeUid(D.u[u]))}${esc(nomeUid(D.u[u]))}</span>`).join("")}</div>
       ${cr?`<div class="it">Carry <b>${esc(nomeUid(D.u[cr[0]]))}</b>: ${itens(its)}</div>`:""}</div>`;
   }).join("") : `<p class="empty">Nenhum board parecido. Tire uma unidade ou os itens.</p>`;
   $("#nota").textContent="Ordenado pela colocação média ajustada à amostra (menor é melhor; a média do lobby é 4,5). Exige todas as suas unidades menos uma.";
@@ -437,7 +488,7 @@ function desenharAugs(bs){
         if(x.length){ const sm=x.reduce((s,b)=>s+b.p,0); st={n:x.length,m:(sm+MEDIA*K)/(x.length+K),ctx:x===ls?"no seu caminho":"geral"}; } } }
       return {v,a,sc:st?10-st.m*2+sc*0.01:sc,st}; });
     const best=Math.max(...linhas.map(l=>l.sc));
-    $("#bars").innerHTML=linhas.map(l=>`<div class="bar"><span class="lab">${esc(l.a?.n||l.v)}${l.sc===best&&linhas.length>1?` <span class="tier S">pegar</span>`:""}<small>${l.a?`${esc(RAR[l.a.rar]||"")}${l.a.ta?` · Academy ${l.a.ta}`:""}${stage===1&&l.a.tm?` · MetaTFT ${l.a.tm}`:""}`:"não encontrado nas tier lists"}${l.st?` · ${l.st.n} jogos ${l.st.ctx}`:""}</small></span>
+    $("#bars").innerHTML=linhas.map(l=>`<div class="bar"><span class="lab">${iA(l.a?.n||l.v)}${esc(l.a?.n||l.v)}${l.sc===best&&linhas.length>1?` <span class="tier S">pegar</span>`:""}<small>${l.a?`${esc(RAR[l.a.rar]||"")}${l.a.ta?` · Academy ${l.a.ta}`:""}${stage===1&&l.a.tm?` · MetaTFT ${l.a.tm}`:""}`:"não encontrado nas tier lists"}${l.st?` · ${l.st.n} jogos ${l.st.ctx}`:""}</small></span>
       ${l.st?`<span class="track"><i class="${l.sc===best?"best":""}" style="width:${((l.st.m-1)/7*100).toFixed(1)}%"></i><s></s></span>`:"<span></span>"}<span class="v">${l.st?l.st.m.toFixed(2).replace(".",","):(l.a?.ta||"–")}</span></div>`).join("");
     $("#actx").textContent=D?"Tier list + partidas coletadas":"Pelas tier lists";
   }
@@ -446,7 +497,7 @@ function desenharAugs(bs){
   $("#augnota").textContent=nota.join(" ");
 }
 
-const linhaUnl = (x,hot)=>`<div class="${hot?"hot":""}"><span class="c">${esc(x[0])}<small>${x[1]} de custo${x[3]?` · nível ${x[3]}`:""}</small></span><div><p>${esc(x[2])}</p><p class="tip">${esc(x[4])}</p></div></div>`;
+const linhaUnl = (x,hot)=>`<div class="${hot?"hot":""}"><span class="c">${iU(x[0])}${esc(x[0])}<small>${x[1]} de custo${x[3]?` · nível ${x[3]}`:""}</small></span><div><p>${esc(x[2])}</p><p class="tip">${esc(x[4])}</p></div></div>`;
 function desenharUnl(){
   const meus=tenho();
   const perto=UNL.filter(x=>x[5] && x[5].split(",").some(n=>meus.has(norm(n))) && !meus.has(norm(x[0].replace(/ \(.*\)/,""))));
@@ -457,7 +508,7 @@ function desenharUnl(){
 }
 
 function desenharAcad(){
-  $("#acad").innerHTML=(P.solo||[]).map(x=>`<div><span class="tier ${x[0]}">${x[0]}</span><span><b>${esc(x[1])}</b> <span class="mut">${esc(x[3])} · ${esc(x[4])} · ${esc(x[2])}</span></span></div>`).join("");
+  $("#acad").innerHTML=(P.solo||[]).map(x=>`<div><span class="tier ${x[0]}">${x[0]}</span><span>${x[1].split(/ & | /).map(w=>IMG.u[norm(w)]?iU(w):"").join("")}<b>${esc(x[1])}</b> <span class="mut">${esc(x[3])} · ${esc(x[4])} · ${esc(x[2])}</span></span></div>`).join("");
 }
 
 function tudo(){
@@ -465,7 +516,7 @@ function tudo(){
   const bs=D?filtrarBoards():[];
   vista==="pro"?desenharPro():desenharDados(bs);
   desenharBuild();
-  desenharAugs(bs); desenharUnl(); salvar();
+  desenharAugs(bs); desenharUnl(); montarGrid(); salvar();
 }
 
 // ---------- eventos -----------------------------------------------------------
@@ -481,6 +532,8 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{ stage=+b.dataset.s; document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
 document.querySelectorAll(".ai").forEach(e=>e.addEventListener("change",tudo));
 $("#busca").addEventListener("input",desenharUnl);
+$("#grid").addEventListener("click",e=>{ const b=e.target.closest("[data-add]"); if(!b) return; const n=b.dataset.add, k=norm(n);
+  const i=sel.findIndex(s=>norm(s.n)===k); if(i>=0) sel.splice(i,1); else if(sel.length<28) sel.push({n,s:1}); tudo(); });
 
 function iniciar(){
   $("#lu").innerHTML=[...NOMES.values()].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join("");
@@ -488,10 +541,11 @@ function iniciar(){
   $("#la").innerHTML=Object.values(AUG).map(a=>a.n).sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join("");
   desenharAcad(); tudo();
 }
+const imgs = carregarImagens();
 fetch("dados.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject())
   .then(raw=>{ if(!raw.b||!raw.b.length) throw 0; prepararDados(raw); })
   .catch(()=>{ $("#fonte").innerHTML=`Pros: TFTLab e TFT Academy (patch 19.1) · <b>Coleta Challenger/GM ainda não rodou</b>`; })
-  .finally(iniciar);
+  .finally(()=>{ iniciar(); imgs.then(()=>{ if(IMG.ok) iniciar(); }); });
 }
 </script>
 </body>
