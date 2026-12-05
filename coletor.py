@@ -128,6 +128,8 @@ def coletar_grupo(rota, plataformas, chave, args, con, vistas, fim, erros):
             puuids = []
             for tier in TIERS:
                 liga = get(plat, f"/tft/league/v1/{tier}", chave) or {}
+                ent = liga.get("entries", []) if isinstance(liga, dict) else []
+                print(f"::notice::[{plat}] {tier}: resposta {type(liga).__name__} chaves={list(liga)[:8] if isinstance(liga, dict) else '-'} entries={len(ent)} exemplo={sorted(ent[0])[:12] if ent else '-'}", flush=True)
                 puuids += [e["puuid"] for e in liga.get("entries", []) if e.get("puuid")]
             print(f"::notice::[{plat}] {len(puuids)} jogadores Challenger/GM", flush=True)
             ids = set()
