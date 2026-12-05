@@ -60,7 +60,10 @@ def get(host, caminho, chave):
                 print(f"::error::Riot respondeu {e.code} em {host}{caminho.split('?')[0]}: {corpo.replace(chr(10),' ')}", flush=True)
                 raise ChaveInvalida()
             if e.code == 404:
+                if "/league/" in caminho:
+                    print(f"::warning::Riot respondeu 404 em {host}{caminho.split('?')[0]}", flush=True)
                 return None
+            print(f"::warning::Riot respondeu {e.code} em {host}{caminho.split('?')[0]}; tentando de novo", flush=True)
             time.sleep(5)
         except (urllib.error.URLError, TimeoutError):
             time.sleep(5)
@@ -126,14 +129,14 @@ def coletar_grupo(rota, plataformas, chave, args, con, vistas, fim, erros):
             for tier in TIERS:
                 liga = get(plat, f"/tft/league/v1/{tier}", chave) or {}
                 puuids += [e["puuid"] for e in liga.get("entries", []) if e.get("puuid")]
-            print(f"[{plat}] {len(puuids)} jogadores", flush=True)
+            print(f"::notice::[{plat}] {len(puuids)} jogadores Challenger/GM", flush=True)
             ids = set()
             for puuid in puuids:
                 if time.time() > fim:
                     break
                 ids.update(get(rota, f"/tft/match/v1/matches/by-puuid/{puuid}/ids?count={args.partidas}", chave) or [])
             novas = sorted(ids - vistas, reverse=True)  # mais recentes primeiro
-            print(f"[{plat}] {len(novas)} partidas novas", flush=True)
+            print(f"::notice::[{plat}] {len(ids)} partidas encontradas, {len(novas)} novas", flush=True)
             for i, mid in enumerate(novas, 1):
                 if time.time() > fim:
                     print(f"[{plat}] tempo esgotado; o resto fica para a próxima", flush=True)
@@ -149,6 +152,10 @@ def coletar_grupo(rota, plataformas, chave, args, con, vistas, fim, erros):
             with _lock:
                 con.commit()
     except ChaveInvalida:
+        erros.append(rota)
+    except Exception as e:
+        import traceback
+        print(f"::error::[{rota}] {type(e).__name__}: {e} | {traceback.format_exc().splitlines()[-3].strip()}", flush=True)
         erros.append(rota)
 
 
@@ -177,9 +184,9 @@ def main():
         t.join()
     con.commit()
     total = con.execute("SELECT COUNT(*) FROM partidas").fetchone()[0]
-    print(f"Banco com {total} partidas.")
+    print(f"::notice::Banco com {total} partidas.")
     if erros:
-        sys.exit("A Riot recusou a chave (401/403). Veja a mensagem acima com o código e a resposta da Riot.")
+        sys.exit("A coleta teve erro. Veja as anotações acima.")
 
 
 if __name__ == "__main__":
