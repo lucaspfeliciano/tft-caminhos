@@ -1,0 +1,95 @@
+fonte: https://tftacademy.com/tierlist/bis  patch 19.1b  lido 2026-12-04
+Elise: GargoyleStoneplate, WarmogsArmor, ProtectorsVow
+Gnar: GuinsoosRageblade, KrakensFury, GiantSlayer
+Katarina: JeweledGauntlet, HandOfJustice, EdgeOfNight
+Kayn: InfinityEdge, HandOfJustice, SteraksGage
+Kennen: GargoyleStoneplate, WarmogsArmor, SpiritVisage
+Kobuko: GargoyleStoneplate, GargoyleStoneplate, SpiritVisage
+Lillia: GargoyleStoneplate, WarmogsArmor, Crownguard
+Neeko: JeweledGauntlet, StrikersFlail, SpearOfShojin
+Olaf: GargoyleStoneplate, WarmogsArmor, SpiritVisage
+Sett: GargoyleStoneplate, WarmogsArmor, SpiritVisage
+Taric: GargoyleStoneplate, WarmogsArmor, Crownguard
+Varus: InfinityEdge, StrikersFlail, SpearOfShojin
+Yunara: GuinsoosRageblade, KrakensFury, HextechGunblade
+Ziggs: GuinsoosRageblade, JeweledGauntlet, StrikersFlail
+Zoe: JeweledGauntlet, StrikersFlail, SpearOfShojin
+Annie: GargoyleStoneplate, WarmogsArmor, Crownguard
+Ashe: KrakensFury, LastWhisper, InfinityEdge
+Camille: InfinityEdge, Bloodthirster, TitansResolve
+Ezreal: InfinityEdge, StrikersFlail, BlueBuff
+Gragas: GargoyleStoneplate, Crownguard, WarmogsArmor
+Illaoi: GargoyleStoneplate, ProtectorsVow, SpiritVisage
+Jax: Bloodthirster, SpearOfShojin, TitansResolve
+Karthus: JeweledGauntlet, StrikersFlail, SpearOfShojin
+Lucian: InfinityEdge, StrikersFlail, SpearOfShojin
+Lulu: BlueBuff, VoidStaff, Morellonomicon
+Lux: JeweledGauntlet, StrikersFlail, RabadonsDeathcap
+Nasus: Crownguard, SpiritVisage, TitansResolve
+Qiyana: HandOfJustice, EdgeOfNight, Deathblade
+Renata Glasc: ArchangelsStaff, BlueBuff, HextechGunblade
+Renekton: GargoyleStoneplate, WarmogsArmor, Crownguard
+Samira: InfinityEdge, LastWhisper, SpearOfShojin
+Seraphine: VoidStaff, Morellonomicon, SpearOfShojin
+Tristana: Deathblade, InfinityEdge, GiantSlayer
+Amumu: GargoyleStoneplate, SpiritVisage, ProtectorsVow
+Bard: JeweledGauntlet, NashorsTooth, StrikersFlail
+Braum: GargoyleStoneplate, Crownguard, WarmogsArmor
+Briar: SteraksGage, TitansResolve, Deathblade
+Draven: BlueBuff, InfinityEdge, StrikersFlail
+Ekko: Crownguard, GargoyleStoneplate, SpiritVisage
+Evelynn: JeweledGauntlet, HandOfJustice, StrikersFlail
+Galio: GargoyleStoneplate, SpiritVisage, WarmogsArmor
+K'Sante: GargoyleStoneplate, WarmogsArmor, Crownguard
+Kai'Sa: GuinsoosRageblade, InfinityEdge, Deathblade
+Malzahar: JeweledGauntlet, StrikersFlail, HextechGunblade
+Senna: BlueBuff, InfinityEdge, Deathblade
+Swain: GargoyleStoneplate, WarmogsArmor, ProtectorsVow
+Syndra: BlueBuff, RabadonsDeathcap, JeweledGauntlet
+Tibbers: Crownguard, GargoyleStoneplate, WarmogsArmor
+Viego: InfinityEdge, HandOfJustice, StrikersFlail
+Ahri: SpearOfShojin, JeweledGauntlet, StrikersFlail
+Alistar: ProtectorsVow, ProtectorsVow, ProtectorsVow
+Alune: Morellonomicon, VoidStaff, AdaptiveHelm
+Aurora: BlueBuff, RabadonsDeathcap, JeweledGauntlet
+Garen: Crownguard, GargoyleStoneplate, ProtectorsVow
+Graves: GiantSlayer, TitansResolve, Bloodthirster
+Jhin: InfinityEdge, LastWhisper, Deathblade
+Jinx: GuinsoosRageblade, InfinityEdge, StrikersFlail
+Kayle: GuinsoosRageblade, JeweledGauntlet, StrikersFlail
+Leona: ProtectorsVow, SteadfastHeart, AdaptiveHelm
+Locke: JeweledGauntlet, HandOfJustice, RabadonsDeathcap
+Mel: VoidStaff, Morellonomicon, AdaptiveHelm
+Shyvana: GargoyleStoneplate, SpiritVisage, Crownguard
+Thresh: GargoyleStoneplate, SpiritVisage, Crownguard
+Vayne: GuinsoosRageblade, KrakensFury, RedBuff
+Wukong: GargoyleStoneplate, SpiritVisage, Crownguard
+Xayah: BlueBuff, InfinityEdge, StrikersFlail
+Yasuo: EdgeOfNight, InfinityEdge, SpearOfShojin
+Yone: Bloodthirster, SteraksGage, TitansResolve
+Yorick: ProtectorsVow, GargoyleStoneplate, Crownguard
+Yuumi: JeweledGauntlet, BlueBuff, RabadonsDeathcap
+Zac: GargoyleStoneplate, SpiritVisage, Crownguard
+Akali (AD): RedBuff, Quicksilver, SteraksGage
+Akali (AP): VoidStaff, Morellonomicon, Bloodthirster
+Aphelios: GuinsoosRageblade, KrakensFury, GiantSlayer
+Dr. Mundo: GargoyleStoneplate, SpiritVisage, WarmogsArmor
+Gwen: JeweledGauntlet, HandOfJustice, VoidStaff
+Janna: AdaptiveHelm, Morellonomicon, VoidStaff
+Lee Sin: Bloodthirster, EdgeOfNight, SpearOfShojin
+Miss Fortune: BlueBuff, GiantSlayer, InfinityEdge
+Mordekaiser: EdgeOfNight, GuinsoosRageblade, Bloodthirster
+Nidalee: JeweledGauntlet, HandOfJustice, RabadonsDeathcap
+Nunu & Willump: VoidStaff, Morellonomicon, AdaptiveHelm
+Pyke: HandOfJustice, SteraksGage, EdgeOfNight
+Rell: GargoyleStoneplate, SpiritVisage, ProtectorsVow
+Taliyah: BlueBuff, JeweledGauntlet, RabadonsDeathcap
+Teemo: SpearOfShojin, JeweledGauntlet, StrikersFlail
+Twisted Fate: GuinsoosRageblade, VoidStaff, RabadonsDeathcap
+Vi: SteraksGage, EdgeOfNight, TitansResolve
+Vladimir: Morellonomicon, AdaptiveHelm, VoidStaff
+Zeri: SpearOfShojin, InfinityEdge, StrikersFlail
+Baron Nashor: InfinityEdge, HandOfJustice, StrikersFlail
+Rakan: ProtectorsVow, Morellonomicon, IonicSpark
+Smeech: Bloodthirster, EdgeOfNight, SteraksGage
+Sona: AdaptiveHelm, BlueBuff, RabadonsDeathcap

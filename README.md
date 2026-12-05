@@ -24,3 +24,7 @@ A chave de desenvolvedor da Riot expira em 24h. Para a coleta diária funcionar 
 No topo de `coletor.py`: `GRUPOS` (regiões), `TIERS` (adicione `"master"` para mais volume), `GUARDAR_DIAS`.
 
 `stats.py` gera CSVs de estudo (augments, itens por unidade, comps) se você rodar localmente com um `tft.db`.
+
+## Dados dos pros
+
+`dados_pros/` guarda o que foi lido das tier lists (TFTLab, TFT Academy, MetaTFT). Depois de atualizar algum arquivo (por exemplo, num patch novo), rode `python build_pros.py`: ele injeta os dados no `site/index.html`. As comps da TFTLab ficam direto no `index.html` (constante `PRO`).
