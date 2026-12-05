@@ -46,7 +46,7 @@ def get(host, caminho, chave):
         if espera > 0:
             time.sleep(espera)
         _ultima[host] = time.time()
-        req = urllib.request.Request(url, headers={"X-Riot-Token": chave})
+        req = urllib.request.Request(url, headers={"X-Riot-Token": chave, "User-Agent": "tft-caminhos/1.0 (+github.com/lucaspfeliciano/tft-caminhos)", "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=20) as r:
                 return json.load(r)
@@ -55,6 +55,8 @@ def get(host, caminho, chave):
                 time.sleep(int(e.headers.get("Retry-After", 10)))
                 continue
             if e.code in (401, 403):
+                corpo = e.read()[:300].decode("utf-8", "replace")
+                print(f"  Riot respondeu {e.code} em {host}{caminho}: {corpo}", flush=True)
                 raise ChaveInvalida()
             if e.code == 404:
                 return None
@@ -156,9 +158,10 @@ def main():
     ap.add_argument("--bruto", action="store_true", help="guardar o JSON completo de cada partida")
     args = ap.parse_args()
 
-    chave = os.environ.get("RIOT_API_KEY")
+    chave = (os.environ.get("RIOT_API_KEY") or "").strip()
     if not chave:
         sys.exit("Defina RIOT_API_KEY.")
+    print(f"Chave: {chave[:5]}…{chave[-4:]} ({len(chave)} caracteres)", flush=True)
 
     con = abrir_banco()
     limpar_antigas(con)
@@ -175,7 +178,7 @@ def main():
     total = con.execute("SELECT COUNT(*) FROM partidas").fetchone()[0]
     print(f"Banco com {total} partidas.")
     if erros:
-        sys.exit("Chave da Riot inválida ou expirada (401/403). Atualize o secret RIOT_API_KEY.")
+        sys.exit("A Riot recusou a chave (401/403). Veja a mensagem acima com o código e a resposta da Riot.")
 
 
 if __name__ == "__main__":
