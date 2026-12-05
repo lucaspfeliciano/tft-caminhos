@@ -343,6 +343,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .augc2 b{font-size:18px}
 .augc2 .pick{min-height:44px;width:100%;border-radius:10px;border:0;background:#c2307a;color:#fff;font-weight:700}
 .augc2 .rr{min-height:34px;border-radius:8px;border:1px solid #3b5c53;background:#18302a;font-size:13px}
+.augvolta{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);z-index:6;padding:0 22px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.augvolta[hidden]{display:none}
 .encchip{min-height:30px;border-radius:7px;border:1px solid #c2307a;background:rgba(194,48,122,.18);font:700 13px Inter,sans-serif;padding:0 10px}
 .encbox{max-width:620px;background:linear-gradient(#1b2f2a,#0f1c19);border:2px solid #c2307a;border-radius:18px;padding:26px}
 .luta[hidden]{display:none}
@@ -423,12 +425,14 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <button class="go2" id="s-encok" style="justify-self:center;padding:0 28px">Começar</button>
       </div>
     </div>
+    <button class="go2 augvolta" id="s-augvolta" hidden>Voltar aos augments</button>
     <div class="modal" id="s-augmodal" hidden>
       <div class="mbox">
         <h3>Escolha um augment</h3>
         <span style="color:#9fb3ad" id="s-augrar"></span>
         <div class="augs2" id="s-augs"></div>
         <span style="color:#9fb3ad;font-size:13px">Os tiers ficam escondidos durante a escolha. O relatório mostra depois.</span>
+        <button class="lock" id="s-augmin" style="justify-self:center;padding:0 18px">Ver tabuleiro e itens</button>
       </div>
     </div>
   </div>
@@ -1115,8 +1119,6 @@ function sAvaliar(linhas){
     const doTraco=linhas[0]&&norm(a.pick).includes(norm(linhas[0].p.n.split(" ")[0]));
     out.push(meu.v>=melhor.v||doTraco?{r:"2-1",v:"bom",t:`Augment ${a.pick} (${meu.t})${doTraco?": combina com a sua linha":": o melhor tier entre os que você viu"}.`}
       :{r:"2-1",v:"ruim",t:`Augment ${a.pick} (${meu.t}). Melhor opção vista: ${melhor.n} (${melhor.t}).`}); }
-  // economia final
-  const g=SM.gold; out.push({r:"2-1",v:g>=10?"bom":g>=6?"neutro":"ruim",t:`Chegou ao 2-1 com ${g} gold${g>=10?" e já rendendo juros":g>=6?": perto dos 10 de juros":": economia fraca para o stage 2"}.`});
   return out;
 }
 
@@ -1200,7 +1202,8 @@ function sRenderResto(){
   $("#s-lock").setAttribute("aria-pressed",SM.lock?"true":"false"); $("#s-lock").textContent=SM.lock?"Loja travada":"Travar loja";
   $("#s-lutar").disabled=!naLoja; $("#s-lutar").textContent=!naLoja?(SM.fim?"Fim do stage 1":"—"):emLuta()?"Pular combate":`Lutar o PvE ${S_ROUNDS[SM.ri]}`;
   // augment
-  const am=$("#s-augmodal"); am.hidden=!(SM.ri===4&&SM.aug&&!SM.aug.pick);
+  const augAberto=SM.ri===4&&SM.aug&&!SM.aug.pick;
+  const am=$("#s-augmodal"); am.hidden=!augAberto||SM.augMin; $("#s-augvolta").hidden=!(augAberto&&SM.augMin);
   if(!am.hidden){ const a=SM.aug; $("#s-augrar").textContent=`${RAR[a.rar]||a.rar} · ${SM.augRerolls} reroll(s)`;
     $("#s-augs").innerHTML=a.opts.map((n,i)=>{ const u=IMG.a[ak(n)]; const d=AUGD[ak(n)]; return `<div class="augc2 ${a.rar}">${u?`<img src="${u}" alt="">`:""}<b>${esc(d?d[0]:n)}</b>${d?`<span class="en">${esc(n)}</span><div class="ds">${fmtDesc(d[1])}</div>`:""}
       <div style="display:grid;gap:6px;width:100%"><button class="pick" data-aug="${i}">Escolher</button>${a.rer[i]&&SM.augRerolls>0?`<button class="rr" data-augr="${i}">Reroll</button>`:""}</div></div>`; }).join(""); }
@@ -1308,6 +1311,8 @@ $("#s-reroll").addEventListener("click",sReroll);
 $("#s-xp").addEventListener("click",sXP);
 $("#s-lutar").addEventListener("click",()=>{ if(emLuta()) sFimLuta(); else sLutar(); });
 $("#s-encok").addEventListener("click",()=>{ SM.intro=false; if(SM.ri===0){ sAvancar(); sLutar(); } else sRender(); });
+$("#s-augmin").addEventListener("click",()=>{ SM.augMin=true; sRender(); });
+$("#s-augvolta").addEventListener("click",()=>{ SM.augMin=false; sRender(); });
 $("#s-encchip").addEventListener("click",()=>{ SM.intro=true; sRender(); });
 $("#s-lock").addEventListener("click",()=>{ SM.lock=!SM.lock; sRender(); });
 $("#s-novo").addEventListener("click",()=>{ sNovo(); $("#s-rel").hidden=true; sRender(); });
