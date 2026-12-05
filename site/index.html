@@ -919,7 +919,7 @@ function sAvancar(){
   sGanharXP(2);
   // adversários compram
   for(let i=0;i<7;i++){ const q=1+Math.floor(SM.r()*2); for(let k=0;k<q;k++) sTirarPool(sAleatoria(1)); }
-  if(r<=3){ if(!SM.lock) sRolar(); sFeed(r===1?"Rodada 1-2: sem ouro ainda. Posicione a unidade inicial e lute.":`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
+  if(r<=3){ if(!SM.lock) sRolar(); sFeed(r===1?"Rodada 1-2: começa sem ouro. Venda o que cair do PvE para comprar da loja.":`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
   if(r===4){ sColetarTudo(); sFeed(`Rodada 2-1: +${renda} gold${juros?` +${juros} de juros`:""}. Hora do augment.`); sAbrirAug(); }
 }
 
@@ -945,7 +945,6 @@ function sJuntar(){
 }
 
 function sComprar(i){
-  if(SM.ri===1) return;
   const n=SM.shop[i]; if(!n) return; const c=custoDe(n);
   if(SM.gold<c){ return; }
   const virariaUp = sTodas().filter(u=>u.n===n&&u.s===1).length>=2;
@@ -963,13 +962,12 @@ function sVender(u){
   sLog("venda",{n:u.n,s:u.s,valor,luta:emLuta()}); sRender();
 }
 function sReroll(){
-  if(SM.ri===1) return;
   if(SM.free>0) SM.free--; else { if(SM.gold<2) return; SM.gold-=2; }
   SM.rerolls++; sLog("reroll",{goldDepois:SM.gold}); sRolar();
   if(SM.rerolls===4 && !SM.unl.has("Seraphine")){ SM.unl.add("Seraphine"); SM.forcar.push("Seraphine"); sFeed(`4 rerolls no stage 1: <b>Seraphine</b> desbloqueada.`,"loot"); sLog("unlock",{n:"Seraphine"}); }
   sRender();
 }
-function sXP(){ if(SM.ri===1) return; if(SM.gold<4) return; SM.gold-=4; const l=SM.lvl; sGanharXP(4); sLog("xp",{nivel:SM.lvl,subiu:SM.lvl>l,goldDepois:SM.gold}); sRender(); }
+function sXP(){ if(SM.gold<4) return; SM.gold-=4; const l=SM.lvl; sGanharXP(4); sLog("xp",{nivel:SM.lvl,subiu:SM.lvl>l,goldDepois:SM.gold}); sRender(); }
 
 function sEquipar(u){
   if(emLuta()&&SM.board.includes(u)){ SM.itemSel=null; sFeed("Durante o combate, itens só vão para unidades do banco."); sRender(); return; }
@@ -1193,7 +1191,7 @@ function sRenderResto(){
   $("#s-players").innerHTML=BOT.map((n,i)=>`<div class="pl ${i?"":"eu"}"><span>${esc(n)}</span><b>100</b><span class="hp"><i style="width:100%"></i></span></div>`).join("");
   $("#s-feed").innerHTML=SM.feed.slice(0,30).map(f=>`<div class="${f.c?"fl":""}"><b>${f.r}</b> · ${f.t}</div>`).join("");
   // loja
-  const naLoja=SM.ri>=1&&SM.ri<=3&&!SM.fim; const semAcao=SM.ri===1;
+  const naLoja=SM.ri>=1&&SM.ri<=3&&!SM.fim; const semAcao=false;
   $("#s-shop").innerHTML=SM.shop.map((n,i)=>{ if(!n||!naLoja) return `<button class="card vazio" disabled></button>`; const c=custoDe(n), url=IMG.u[norm(n)]?.url, par=sCopias(n)>0;
     return `<button class="card c${c} ${par?"par":""}" data-buy="${i}" ${SM.gold<c||semAcao?"disabled":""} aria-label="Comprar ${esc(n)} por ${c}">${url?`<span class="pic" style="background-image:url('${url}')"></span>`:`<span class="ini">${esc(n.slice(0,2))}</span>`}
       <span class="rod"><span>${esc(n)}</span><span><i style="width:10px;height:10px;border-radius:50%;background:#e0a526;display:inline-block"></i>${c}</span></span></button>`; }).join("");
