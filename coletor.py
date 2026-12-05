@@ -1,4 +1,4 @@
-"""Coletor de partidas ranqueadas de TFT (Challenger/GM) via API da Riot.
+"""Coletor de partidas ranqueadas de TFT (Challenger/GM/Mestre) via API da Riot.
 
 Roda no GitHub Actions todo dia (ver .github/workflows/coletar.yml), mas também funciona local:
     export RIOT_API_KEY=RGAPI-...
@@ -24,7 +24,7 @@ GRUPOS = {  # roteamento regional -> plataformas
     "asia": ["kr"],
     "europe": ["euw1"],
 }
-TIERS = ["challenger", "grandmaster"]
+TIERS = ["challenger", "grandmaster", "master"]  # TODO: tirar master quando a ladder encher
 FILA_RANQUEADA = 1100
 INTERVALO_POR_HOST = 1.3  # ~92 chamadas a cada 2 min por host (limite 100/2min)
 GUARDAR_DIAS = 30
@@ -131,7 +131,7 @@ def coletar_grupo(rota, plataformas, chave, args, con, vistas, fim, erros):
                 ent = liga.get("entries", []) if isinstance(liga, dict) else []
                 print(f"::notice::[{plat}] {tier}: resposta {type(liga).__name__} chaves={list(liga)[:8] if isinstance(liga, dict) else '-'} entries={len(ent)} exemplo={sorted(ent[0])[:12] if ent else '-'}", flush=True)
                 puuids += [e["puuid"] for e in liga.get("entries", []) if e.get("puuid")]
-            print(f"::notice::[{plat}] {len(puuids)} jogadores Challenger/GM", flush=True)
+            print(f"::notice::[{plat}] {len(puuids)} jogadores Challenger/GM/Mestre", flush=True)
             ids = set()
             for puuid in puuids:
                 if time.time() > fim:
