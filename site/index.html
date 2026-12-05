@@ -887,7 +887,7 @@ function sNovo(seed){
   SM.encGanho=[`${ini}${SM.enc==="Upgraded Start"?" 2★":""}`, ...SM.encGanho, ...SM.itens.map(it=>typeof it==="number"?COMP[it][1]:it), ...(SM.free?[`${SM.free} rerolls grátis por stage`]:[]), ...(SM.enc==="Scouting Party"?["+1 reroll de augment"]:[])];
   sFeed(`Encontro: <b>${esc(SM.enc)}</b>. Unidade inicial: <b>${esc(ini)}</b>${SM.enc==="Upgraded Start"?" 2★":""}.`);
   sLog("inicio",{n:ini});
-  sAvancar();   // vai para o 1-2
+  // fica no 1-1 (nível 1) até o jogador confirmar o encontro
 }
 
 function sAleatoria(c){ const ns=CUSTOS[c].filter(n=>!S_BLOQ.has(n)||SM.unl.has(n)); const lista=ns.map(n=>[SM.pool[n]||0,n]).filter(x=>x[0]>0); return pesoSorteio(lista,SM.r)[1]; }
@@ -923,7 +923,7 @@ function sAvancar(){
   if(r===4){ sColetarTudo(); sFeed(`Rodada 2-1: +${renda} gold${juros?` +${juros} de juros`:""}. Hora do augment.`); sAbrirAug(); }
 }
 
-function sGanharXP(q){ SM.xp+=q; let need=()=>Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap?2:0)); while(SM.xp>=need()){ SM.xp-=need(); SM.lvl++; } }
+function sGanharXP(q){ SM.xp+=q; let need=()=>Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap&&SM.lvl>=3?2:0)); while(SM.xp>=need()){ SM.xp-=need(); SM.lvl++; } }
 
 function sJuntar(){
   let mudou=true;
@@ -1003,6 +1003,8 @@ function sLutar(){
     if(u.n==="Annie"&&u.s>=2&&u.it.length&&!SM.unl.has("Tibbers")){ SM.unl.add("Tibbers"); SM.forcar.push("Tibbers"); sFeed("Annie 2★ com item em combate: <b>Tibbers</b> desbloqueado.","loot"); sLog("unlock",{n:"Tibbers"}); }
     if(["Taric","Zoe"].includes(u.n)&&u.it.length>=2&&!SM.unl.has("Ashe")){ SM.unl.add("Ashe"); SM.forcar.push("Ashe"); sFeed("Beach Pop com 2 itens: <b>Ashe</b> desbloqueada.","loot"); sLog("unlock",{n:"Ashe"}); }
   }
+  // como no jogo: espaço livre no campo puxa a unidade mais à esquerda do banco
+  while(SM.board.length<SM.lvl){ const i=SM.bench.findIndex(Boolean); if(i<0) break; const u=SM.bench[i]; const p=sLivre(); if(p<0) break; SM.bench[i]=null; u.pos=p; SM.board.push(u); sFeed(`<b>${esc(u.n)}</b> foi para o campo automaticamente (havia espaço livre).`); sLog("auto",{n:u.n}); }
   sLog("lutar",{board:SM.board.map(u=>u.n+u.s),vazio:SM.lvl-SM.board.length,gold:SM.gold});
   SM.fase="luta"; SM.lutaFim=Date.now()+10000; SM.itemSel=null;
   // os drops caem ao longo da luta, conforme os monstros morrem
@@ -1162,7 +1164,7 @@ function sRender(){
   $("#s-seed").textContent=`seed ${SM.seed}`;
   $("#s-enc").innerHTML=`<b>${esc(SM.enc)}</b><br>${esc(S_ENCTXT[SM.enc]||"")}`;
   $("#s-gold").textContent=SM.gold;
-  const need=Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap?2:0));
+  const need=Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap&&SM.lvl>=3?2:0));
   $("#s-nivel").textContent=`Nível ${SM.lvl}`; $("#s-xptxt").textContent=`${SM.xp}/${need} XP`;
   $("#s-xpbar").style.width=`${Math.min(100,100*SM.xp/need)}%`;
   const cap=$("#s-cap"); cap.textContent=`${SM.board.length}/${SM.lvl}`; cap.className=`a-cap ${SM.board.length>=SM.lvl?"cheio":"falta"}`;
@@ -1175,7 +1177,7 @@ function sRender(){
   const luta=emLuta(); $("#s-luta").hidden=!luta; $("#s-hex").classList.toggle("travado",luta);
   $("#s-encchip").textContent=`Encontro: ${SM.enc}`;
   const em=$("#s-encmodal"); em.hidden=!SM.intro;
-  if(SM.intro){ $("#s-encnome").textContent=SM.enc; $("#s-encdesc").textContent=S_ENCTXT[SM.enc]||""; $("#s-encganho").innerHTML=SM.encGanho.length?`Você começa com: <b>${SM.encGanho.map(esc).join(", ")}</b>`:""; $("#s-encok").textContent=SM.ri<=1&&!SM.lutas&&SM.fase==="plan"?"Começar (lutar o 1-2)":"Voltar"; }
+  if(SM.intro){ $("#s-encnome").textContent=SM.enc; $("#s-encdesc").textContent=S_ENCTXT[SM.enc]||""; $("#s-encganho").innerHTML=SM.encGanho.length?`Você começa com: <b>${SM.encGanho.map(esc).join(", ")}</b>`:""; $("#s-encok").textContent=SM.ri===0?"Começar (lutar o 1-2)":"Voltar"; }
   const toasts=(SM.lootAte>Date.now()?SM.ultimoLoot||[]:[]).map(t=>`<span class="toast">${esc(t)}</span>`).join("");
   const pend=SM.chao.filter(o=>o&&o.n).map((o,i)=>`<button class="toast pend" data-pend="${SM.chao.indexOf(o)}" ${bCheio()&&!sFariaUp(o.n)?"disabled":""}>Pegar ${esc(o.n)}${bCheio()&&!sFariaUp(o.n)?" · libere espaço no banco":""}</button>`).join("");
   $("#s-loot").innerHTML=toasts+pend;
@@ -1286,7 +1288,7 @@ $("#s-shop").addEventListener("click",e=>{ const b=e.target.closest("[data-buy]"
 $("#s-reroll").addEventListener("click",sReroll);
 $("#s-xp").addEventListener("click",sXP);
 $("#s-lutar").addEventListener("click",()=>{ if(emLuta()) sFimLuta(); else sLutar(); });
-$("#s-encok").addEventListener("click",()=>{ SM.intro=false; if(SM.ri===1&&SM.fase==="plan"&&!SM.lutas) sLutar(); else sRender(); });
+$("#s-encok").addEventListener("click",()=>{ SM.intro=false; if(SM.ri===0){ sAvancar(); sLutar(); } else sRender(); });
 $("#s-encchip").addEventListener("click",()=>{ SM.intro=true; sRender(); });
 $("#s-lock").addEventListener("click",()=>{ SM.lock=!SM.lock; sRender(); });
 $("#s-novo").addEventListener("click",()=>{ sNovo(); $("#s-rel").hidden=true; sRender(); });
