@@ -1175,7 +1175,7 @@ function sRender(){
   const luta=emLuta(); $("#s-luta").hidden=!luta; $("#s-hex").classList.toggle("travado",luta);
   $("#s-encchip").textContent=`Encontro: ${SM.enc}`;
   const em=$("#s-encmodal"); em.hidden=!SM.intro;
-  if(SM.intro){ $("#s-encnome").textContent=SM.enc; $("#s-encdesc").textContent=S_ENCTXT[SM.enc]||""; $("#s-encganho").innerHTML=SM.encGanho.length?`Você começa com: <b>${SM.encGanho.map(esc).join(", ")}</b>`:""; $("#s-encok").textContent=SM.ri<=1?"Começar o 1-2":"Voltar"; }
+  if(SM.intro){ $("#s-encnome").textContent=SM.enc; $("#s-encdesc").textContent=S_ENCTXT[SM.enc]||""; $("#s-encganho").innerHTML=SM.encGanho.length?`Você começa com: <b>${SM.encGanho.map(esc).join(", ")}</b>`:""; $("#s-encok").textContent=SM.ri<=1&&!SM.lutas&&SM.fase==="plan"?"Começar (lutar o 1-2)":"Voltar"; }
   const toasts=(SM.lootAte>Date.now()?SM.ultimoLoot||[]:[]).map(t=>`<span class="toast">${esc(t)}</span>`).join("");
   const pend=SM.chao.filter(o=>o&&o.n).map((o,i)=>`<button class="toast pend" data-pend="${SM.chao.indexOf(o)}" ${bCheio()&&!sFariaUp(o.n)?"disabled":""}>Pegar ${esc(o.n)}${bCheio()&&!sFariaUp(o.n)?" · libere espaço no banco":""}</button>`).join("");
   $("#s-loot").innerHTML=toasts+pend;
@@ -1286,7 +1286,7 @@ $("#s-shop").addEventListener("click",e=>{ const b=e.target.closest("[data-buy]"
 $("#s-reroll").addEventListener("click",sReroll);
 $("#s-xp").addEventListener("click",sXP);
 $("#s-lutar").addEventListener("click",()=>{ if(emLuta()) sFimLuta(); else sLutar(); });
-$("#s-encok").addEventListener("click",()=>{ SM.intro=false; sRender(); });
+$("#s-encok").addEventListener("click",()=>{ SM.intro=false; if(SM.ri===1&&SM.fase==="plan"&&!SM.lutas) sLutar(); else sRender(); });
 $("#s-encchip").addEventListener("click",()=>{ SM.intro=true; sRender(); });
 $("#s-lock").addEventListener("click",()=>{ SM.lock=!SM.lock; sRender(); });
 $("#s-novo").addEventListener("click",()=>{ sNovo(); $("#s-rel").hidden=true; sRender(); });
