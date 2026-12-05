@@ -52,7 +52,7 @@ a{color:inherit}
 <style>
 .main{display:grid;grid-template-columns:minmax(380px,4fr) minmax(0,9fr);gap:20px;padding-top:0}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
-.board{display:grid;gap:4px;margin:4px 0 14px}
+.board{display:grid;gap:3px;margin:4px 0 12px;max-width:430px}
 .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .row:nth-child(even){margin-left:calc(100% / 14)}
 .row:nth-child(odd){margin-right:calc(100% / 14)}
@@ -91,6 +91,14 @@ a{color:inherit}
 .build{display:grid;gap:6px;margin-top:8px}
 .build div{display:flex;justify-content:space-between;gap:10px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .build small{color:var(--mut)}
+.reqs{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.rq{border-radius:6px;padding:2px 8px;border:1px solid var(--line)}
+.rq.ok{border-color:var(--ok);color:var(--ok)}
+.rq.pend{border-color:#c98a12;color:light-dark(#8a5d00,#f0b43a)}
+.rq.late{border-color:#c0392b;color:light-dark(#a82a1e,#ff7b6e);text-decoration:line-through}
+.path.morta{opacity:.5}
+.path .alerta{grid-column:1/3;font-size:13px;font-weight:600;color:light-dark(#a82a1e,#ff7b6e)}
+.fase{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 8px}
 .iu{width:22px;height:22px;border-radius:5px;vertical-align:middle;margin:-2px 5px 0 -4px;object-fit:cover}
 .u.sm .iu{width:18px;height:18px}
 .it .iu{margin-left:2px}
@@ -99,27 +107,42 @@ a{color:inherit}
 .hx.img{background-size:cover;background-position:center 20%}
 .hx .hn{background:rgba(0,0,0,.6);border-radius:3px;padding:0 3px;font-size:11px}
 .comps button img{display:block;margin:0 auto 2px;width:24px;height:24px;border-radius:4px}
-#grid,#igrid{display:grid;gap:10px;margin-top:8px;max-height:460px;overflow:auto;padding-right:4px}
+#igrid{display:grid;gap:10px;margin-top:8px;max-height:360px;overflow:auto;padding-right:4px}
+#grid{display:grid;gap:6px}
+.crow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:start}
+.crow>b{font:700 13px "Chakra Petch",Inter,sans-serif;padding-top:7px;color:var(--mut)}
+.crow .g{display:flex;flex-wrap:wrap;gap:5px}
+#grid button{min-height:34px;padding:2px 10px 2px 4px;font-size:13px;display:inline-flex;align-items:center;gap:6px;border-left-width:4px}
+#grid button img{width:28px;height:28px;border-radius:5px;object-fit:cover}
+#grid button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card));font-weight:600}
+#grid .cost1{border-left-color:#8a8f94}#grid .cost2{border-left-color:#2e9e5b}#grid .cost3{border-left-color:#2f7fd1}#grid .cost4{border-left-color:#a23bd1}#grid .cost5,#grid .cost7{border-left-color:#e0a526}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr)}.crow>b{padding:0}}
 .itabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .itabs button{min-height:34px;font-size:13px}
 .itabs button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
-#grid h4,#igrid h4{margin:0;font-size:13px;color:var(--mut);font-weight:600}
-#grid .g,#igrid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
-#grid button,#igrid .g button{padding:4px 2px;min-height:44px;font-size:11px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px}
-#grid button img,#igrid .g button img{width:40px;height:40px;border-radius:6px;object-fit:cover}
-#grid button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
-.cost1 img{outline:2px solid #8a8f94}.cost2 img{outline:2px solid #2e9e5b}.cost3 img{outline:2px solid #2f7fd1}.cost4 img{outline:2px solid #a23bd1}.cost5 img,.cost7 img{outline:2px solid #e0a526}
+#igrid h4{margin:0;font-size:13px;color:var(--mut);font-weight:600}
+#igrid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+#igrid .g button{padding:4px 2px;min-height:44px;font-size:11px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px}
+#igrid .g button img{width:40px;height:40px;border-radius:6px;object-fit:cover}
+
 </style>
+<section class="band" aria-label="Campeões" style="padding-top:0;padding-bottom:16px">
+  <div class="panel">
+    <div class="res-head"><h2 style="margin-bottom:8px">Campeões</h2><span class="mut">Clique para pôr ou tirar do board</span></div>
+    <div id="grid"></div>
+  </div>
+</section>
 <main class="band main">
   <section class="panel" aria-label="Seu board">
     <h2>Seu board</h2>
+    <div class="fase"><span class="mut">Stage atual</span><div class="seg" id="fase" role="group" aria-label="Stage atual">
+      <button data-f="1">1</button><button data-f="2">2</button><button data-f="3">3</button><button data-f="4">4</button><button data-f="5">5+</button></div></div>
     <div class="board" id="board"></div>
     <div class="add">
       <input list="lu" id="iu" placeholder="Adicionar unidade (ex.: Ahri)" autocomplete="off">
       <button id="limpar">Limpar</button>
     </div>
     <p class="mut" style="margin:8px 0 0">Toque num hexágono para trocar as estrelas. Toque em 3★ para remover.</p>
-    <details id="pick" open style="margin-top:6px"><summary>Escolher pelo ícone</summary><div id="grid"></div></details>
     <div class="sec">
       <h3>Componentes na mão</h3>
       <p class="mut" style="margin:0">Clique soma, botão direito tira.</p>
@@ -284,6 +307,25 @@ const ITEMCAT = {
  "Suporte":["Chalice of Power","Randuin's Omen","Zeke's Herald","Zz'Rot Portal"],
  "Spatula/Pan":["Tactician's Cape","Tacticians Crown","Tacticians Shield"]};
 
+// requisitos: "u" = unidades que provam que foi cumprido (basta uma, com "s" estrelas), "c" = componentes; "ate" = último stage para cumprir
+const REQ_EXTRA = {
+ "Draven Viego RR":[{t:"Viego no começo, com itens, para fazer streak",u:["Viego"],ate:2}],
+ "Draven Viego":[{t:"Viego no começo, com itens, para fazer streak",u:["Viego"],ate:2}],
+ "Samira Qiyana":[{t:"Nasus ou Qiyana cedo",u:["Nasus","Qiyana"],ate:2}],
+ "Kai'Sa Eve RR":[{t:"Kai'Sa cedo para desbloquear Evelynn",u:["Kai'Sa","Evelynn"],ate:2}],
+ "Xayah":[{t:"Xayah cedo",u:["Xayah"],ate:3}],
+ "Ziggs Kobuko RR":[{t:"Ziggs 2★ até o 2-1 (libera Kobuko)",u:["Ziggs","Kobuko"],s:2,ate:2}],
+ "Hyperpop Reroll":[{t:"Ziggs 2★ até o 2-1 (libera Kobuko)",u:["Ziggs","Kobuko"],s:2,ate:2}],
+ "Jhin Jazz":[{t:"Classical no 2-1 (ex.: Samira, Renata Glasc)",u:["Samira","Renata Glasc"],ate:2}],
+ "Jinx Jazz":[{t:"Abrir com Ionic Spark",u:["Annie","Elise","Shyvana","Aurora","Gwen","Jinx"],ate:2}],
+ "Kayle Jazz":[{t:"Abrir com Pentakill ou Swiftstriker",u:["Ziggs","Bard","Olaf","Gnar"],ate:2}],
+ "Zeri Fast 9":[{t:"Itens de AD cedo para streak",c:[0,1,7],ate:2}],
+ "Sona Max Cap":[{t:"Collab cedo e streak (precisa de vida para chegar ao 10)",ate:2}]
+};
+// stage até quando cada desbloqueio precisa sair para a comp funcionar
+const UNL_ATE = {"Kobuko":2,"Seraphine":2,"Ashe":2,"Tibbers":2,"Samira":3,"Evelynn":3,"Lulu":3,"Tristana":3};
+const UNL_NIVEL_ATE = {"":3,"7":4,"8":5,"9":5,"10":5};
+
 // ---------- juntar TFTLab + TFT Academy ------------------------------------------
 const nrm = s=>s.normalize("NFD").replace(/[^A-Za-z]/g,"").toLowerCase();
 const COMPS_ALL = PRO.map(p=>({...p, tl:p.t, ta:"", early:[], prio:[], urlA:""}));
@@ -352,8 +394,9 @@ Object.values(CUSTOS).flat().forEach(n=>NOMES.set(norm(n),n));
 Object.keys(P.bis||{}).forEach(n=>{ const b=n.replace(/ \(.*\)/,""); if(!NOMES.has(norm(b))) NOMES.set(norm(b),b); });
 UNL.forEach(x=>NOMES.set(norm(x[0].replace(/ \(.*\)/,"")),x[0].replace(/ \(.*\)/,"")));
 
-function salvar(){ try{ localStorage.setItem("tftcam2", JSON.stringify({sel,feitos,mao})) }catch(e){} }
-try{ const st=JSON.parse(localStorage.getItem("tftcam2")); if(st){ sel=st.sel||[]; feitos=st.feitos||[]; if(st.mao) mao=st.mao; } }catch(e){}
+let fase=2;
+function salvar(){ try{ localStorage.setItem("tftcam2", JSON.stringify({sel,feitos,mao,fase})) }catch(e){} }
+try{ const st=JSON.parse(localStorage.getItem("tftcam2")); if(st){ sel=st.sel||[]; feitos=st.feitos||[]; if(st.mao) mao=st.mao; if(st.fase) fase=st.fase; } }catch(e){}
 
 const temComp = nome=>{ const r=RECNOME[nome]; return r && r.c.some(k=>mao[k]>0); };
 const baseItem = n=>n.replace(/^(Radiant|Prismatic) /,"");
@@ -416,7 +459,8 @@ const COMPLONGO=["B.F. Sword","Recurve Bow","Needlessly Large Rod","Tear of the 
 
 function montarGrid(){
   const meus=tenho();
-  $("#grid").innerHTML=Object.entries(CUSTOS).map(([c,ns])=>`<div><h4>${c} de custo</h4><div class="g">${ns.map(n=>({n,cost:c,url:IMG.u[norm(n)]?.url})).map(x=>`<button class="cost${x.cost} ${meus.has(norm(x.n))?"on":""}" data-add="${esc(x.n)}" title="${esc(x.n)}">${x.url?`<img src="${x.url}" alt="" loading="lazy">`:""}${esc(x.n)}</button>`).join("")}</div></div>`).join("");
+  $("#grid").innerHTML=Object.entries(CUSTOS).map(([c,ns])=>`<div class="crow"><b>Custo ${c}</b><div class="g">${ns.map(n=>{ const url=IMG.u[norm(n)]?.url;
+    return `<button class="cost${c} ${meus.has(norm(n))?"on":""}" data-add="${esc(n)}" title="${esc(n)}">${url?`<img src="${url}" alt="" loading="lazy">`:""}${esc(n)}</button>`; }).join("")}</div></div>`).join("");
 }
 
 let icat="Completos";
@@ -440,6 +484,21 @@ function desenharBoard(){
 
 const itens = l=>l.map(i=>`<span class="${itemOk(i)?"fit":""}">${iI(i)}${esc(i)}</span>`).join(", ");
 
+function requisitos(p){
+  const out=[...(REQ_EXTRA[p.n]||[])];
+  const chave=new Set([norm(p.c),...p.o.map(o=>norm(o.u))]);
+  for(const u of p.u){ if(!(chave.has(norm(u.n)) || u.s>=2)) continue;
+    const b=u.n.replace(/ \(.*\)/,""); const x=UNL.find(z=>z[0]===u.n||z[0]===b);
+    if(x && !out.some(r=>r.u&&r.u.includes(x[0]))) out.push({t:`Desbloquear ${x[0]}`,dica:`${x[2]}${x[3]?` (nível ${x[3]})`:""}. ${x[4]}`,u:[x[0]],ate:UNL_ATE[x[0]]??UNL_NIVEL_ATE[x[3]]??3}); }
+  return out.map(r=>{
+    let ok=null;
+    if(r.u) ok=sel.some(s=>r.u.some(n=>norm(n)===norm(s.n)) && s.s>=(r.s||1));
+    else if(r.c) ok=r.c.some(k=>mao[k]>0);
+    const st= ok?"ok" : (ok===null? (r.ate<fase?"info":"pend") : (r.ate<fase?"late":"pend"));
+    return {...r,ok,st};
+  });
+}
+
 function desenharPro(){
   const meus=tenho();
   const r=COMPS_ALL.map(p=>{
@@ -447,15 +506,19 @@ function desenharPro(){
     const ec=p.early.filter(u=>meus.has(norm(u[0]))).length;
     const fit=[...p.ci,...p.o.flatMap(o=>o.i)].filter(itemOk).length;
     const pf=p.prio.filter(k=>mao[k]>0).length;
-    return {p,comum,ec,fit,pf,score:comum+ec*1.5};
+    const rq=requisitos(p); const morta=rq.some(r=>r.st==="late");
+    return {p,comum,ec,fit,pf,rq,morta,score:comum+ec*1.5};
   }).filter(x=>!sel.length || x.score>0)
-    .sort((a,b)=>b.score-a.score || melhorTier(a.p)-melhorTier(b.p) || (b.fit+b.pf)-(a.fit+a.pf)).slice(0,8);
+    .sort((a,b)=>(a.morta-b.morta) || b.score-a.score || melhorTier(a.p)-melhorTier(b.p) || (b.fit+b.pf)-(a.fit+a.pf)).slice(0,10);
   $("#nres").textContent = sel.length ? `${r.length} comps ligadas ao seu board` : "Adicione unidades para filtrar";
   const tierB=(t,src)=>t?` <span class="tier ${t}" title="${src}">${src==="TFTLab"?"Lab ":"Acad "}${t}</span>`:"";
-  $("#paths").innerHTML = r.length ? r.map(({p,comum,ec,fit,pf})=>`<div class="path">
+  const rqTxt=r=>`<span class="rq ${r.st==="info"?"":r.st}" title="${esc((r.dica?r.dica+" ":"")+(r.st==="late"?"Passou do stage em que precisava estar feito.":r.st==="pend"?`Precisa estar feito até o stage ${r.ate}.`:""))}">${r.ok?"✓ ":r.st==="late"?"✗ ":r.st==="pend"?`até ${r.ate} · `:""}${esc(r.t)}</span>`;
+  $("#paths").innerHTML = r.length ? r.map(({p,comum,ec,fit,pf,rq,morta})=>`<div class="path ${morta?"morta":""}">
       <span class="nm"><a href="${p.url}">${esc(p.n)}</a>${tierB(p.tl,"TFTLab")}${tierB(p.ta,"TFT Academy")}<br>
         <span class="mut">${esc(p.e||"")}${p.e&&sel.length?" · ":""}${sel.length?`${comum} de ${p.u.length} no board final${ec?` · ${ec} no começo`:""}`:""}${fit?` · ${fit} item(ns) com seus componentes`:""}</span></span>
       <span class="avg">${p.u.length}<small>unidades</small></span>
+      ${morta?`<div class="alerta">Fora do tempo: um requisito obrigatório já passou.</div>`:""}
+      ${rq.length?`<div class="reqs">${rq.map(rqTxt).join("")}</div>`:""}
       ${p.early.length?`<div class="early"><span>Começo:</span>${p.early.map(u=>`<span class="u sm ${meus.has(norm(u[0]))?"":"miss"}">${iU(u[0])}${esc(u[0])}</span>${u[1].length?`<span class="mut">${itens(u[1])}</span>`:""}`).join("")}${p.prio.length?`<span class="mut" style="margin-left:6px">· componentes: ${p.prio.map(k=>`<span class="${mao[k]>0?"fit":""}">${esc(COMP[k][1])}</span>`).join(" > ")}</span>`:""}</div>`:""}
       <div class="units">${p.u.map(u=>`<span class="u ${meus.has(norm(u.n))?"":"miss"}">${iU(u.n)}${esc(u.n)}${u.s?" "+"★".repeat(u.s):""}</span>`).join("")}</div>
       <div class="it">Carry ${iU(p.c)}<b>${esc(p.c)}</b>: ${itens(p.ci)}${p.o.length?"<br>"+p.o.map(o=>`<b>${esc(o.u)}</b>: ${itens(o.i)}`).join(" · "):""}</div>
@@ -544,7 +607,7 @@ function tudo(){
   const bs=D?filtrarBoards():[];
   vista==="pro"?desenharPro():desenharDados(bs);
   desenharBuild();
-  desenharAugs(bs); desenharUnl(); montarGrid(); salvar();
+  desenharAugs(bs); desenharUnl(); montarGrid(); document.querySelectorAll("#fase button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.f===fase)); salvar();
 }
 
 // ---------- eventos -----------------------------------------------------------
@@ -557,9 +620,10 @@ $("#comps").addEventListener("contextmenu",e=>{ const b=e.target.closest("[data-
 $("#itens").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.lc) mao.fill(0); else feitos.splice(+b.dataset.f,1); tudo(); });
 $("#limpar").addEventListener("click",()=>{ sel=[]; feitos=[]; mao.fill(0); tudo(); });
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{ vista=b.dataset.v; document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{ stage=+b.dataset.s; document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
+document.querySelectorAll(".aug-in .seg button").forEach(b=>b.addEventListener("click",()=>{ stage=+b.dataset.s; document.querySelectorAll(".aug-in .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
 document.querySelectorAll(".ai").forEach(e=>e.addEventListener("change",tudo));
 $("#busca").addEventListener("input",desenharUnl);
+document.querySelectorAll("#fase button").forEach(b=>b.addEventListener("click",()=>{ fase=+b.dataset.f; tudo(); }));
 $("#itabs").addEventListener("click",e=>{ const b=e.target.closest("[data-cat]"); if(b){ icat=b.dataset.cat; montarItens(); } });
 $("#igrid").addEventListener("click",e=>{ const b=e.target.closest("[data-item]"); if(b){ feitos.push(b.dataset.item); tudo(); } });
 $("#grid").addEventListener("click",e=>{ const b=e.target.closest("[data-add]"); if(!b) return; const n=b.dataset.add, k=norm(n);
