@@ -18,7 +18,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
 h2{font-size:20px;margin-bottom:12px}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+.band{padding:clamp(20px,2.5vw,36px) max(2.5vw,14px);max-width:1880px;margin:0 auto}
 button,input{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:40px;padding:0 12px}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -50,7 +50,7 @@ a{color:inherit}
 </header>
 
 <style>
-.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding-top:0}
+.main{display:grid;grid-template-columns:minmax(380px,4fr) minmax(0,9fr);gap:20px;padding-top:0}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 .board{display:grid;gap:4px;margin:4px 0 14px}
 .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -71,8 +71,8 @@ a{color:inherit}
 .tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:6px}
 .tabs button{border:0;border-radius:0}
 .tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
-.path{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
-.path:first-child{border-top:0}
+#paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px}
+.path{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-content:start}
 .nm{font-weight:600;font-size:17px}
 .nm a{text-decoration:none}.nm a:hover{text-decoration:underline}
 .avg{font-family:"Chakra Petch",Inter,sans-serif;font-size:26px;text-align:right;white-space:nowrap}
@@ -84,7 +84,7 @@ a{color:inherit}
 .it b{color:var(--ink);font-weight:600}
 .fit{color:var(--ok);font-weight:600}
 .dica{grid-column:1/3;font-size:14px;border-left:3px solid var(--acc);padding-left:10px}
-.empty{padding:20px 0;color:var(--mut)}
+.empty{padding:20px 0;color:var(--mut);grid-column:1/-1}
 .early{grid-column:1/3;font-size:14px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .early>span:first-child{color:var(--mut);margin-right:2px}
 .u.sm{font-size:12px;padding:1px 6px}
@@ -99,11 +99,14 @@ a{color:inherit}
 .hx.img{background-size:cover;background-position:center 20%}
 .hx .hn{background:rgba(0,0,0,.6);border-radius:3px;padding:0 3px;font-size:11px}
 .comps button img{display:block;margin:0 auto 2px;width:24px;height:24px;border-radius:4px}
-#grid{display:grid;gap:10px;margin-top:8px;max-height:420px;overflow:auto;padding-right:4px}
-#grid h4{margin:0;font-size:13px;color:var(--mut);font-weight:600}
-#grid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
-#grid button{padding:4px 2px;min-height:44px;font-size:11px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px}
-#grid button img{width:40px;height:40px;border-radius:6px;object-fit:cover}
+#grid,#igrid{display:grid;gap:10px;margin-top:8px;max-height:460px;overflow:auto;padding-right:4px}
+.itabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.itabs button{min-height:34px;font-size:13px}
+.itabs button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+#grid h4,#igrid h4{margin:0;font-size:13px;color:var(--mut);font-weight:600}
+#grid .g,#igrid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+#grid button,#igrid .g button{padding:4px 2px;min-height:44px;font-size:11px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px}
+#grid button img,#igrid .g button img{width:40px;height:40px;border-radius:6px;object-fit:cover}
 #grid button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 .cost1 img{outline:2px solid #8a8f94}.cost2 img{outline:2px solid #2e9e5b}.cost3 img{outline:2px solid #2f7fd1}.cost4 img{outline:2px solid #a23bd1}.cost5 img,.cost7 img{outline:2px solid #e0a526}
 </style>
@@ -125,8 +128,10 @@ a{color:inherit}
     </div>
     <div class="sec">
       <h3>Itens completos</h3>
-      <input list="li" id="ii" placeholder="Adicionar item completo" autocomplete="off">
+      <input list="li" id="ii" placeholder="Adicionar item (completo, radiante, emblema, artefato…)" autocomplete="off">
       <div class="chips" id="itens"></div>
+      <details style="margin-top:6px"><summary>Escolher item pelo ícone</summary>
+        <div class="itabs" id="itabs"></div><div id="igrid"></div></details>
     </div>
   </section>
 
@@ -176,7 +181,7 @@ a{color:inherit}
 </section>
 
 <style>
-.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;padding-top:0}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding-top:0}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .ul{display:grid;gap:0}
 .ul>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
@@ -263,6 +268,22 @@ const PRO = [
 ].map(p=>({n:p[0],t:p[1],ac:p[2],e:p[3],u:p[4].split(",").map(x=>{const [n,s]=x.split("*");return {n,s:+s||0};}),c:p[5],ci:p[6].split("|"),
   o:p[7].map(x=>{const [u,i]=x.split(":");return {u,i:i.split("|")};}),d:p[8],url:L+p[9]}));
 
+// unidades do Set 19 por custo (ordem do BIS da TFT Academy)
+const CUSTOS = {
+ 1:["Elise","Gnar","Katarina","Kayn","Kennen","Kobuko","Lillia","Neeko","Olaf","Sett","Taric","Varus","Yunara","Ziggs","Zoe"],
+ 2:["Annie","Ashe","Camille","Ezreal","Gragas","Illaoi","Jax","Karthus","Lucian","Lulu","Lux","Nasus","Qiyana","Renata Glasc","Renekton","Samira","Seraphine","Tristana"],
+ 3:["Amumu","Bard","Braum","Briar","Draven","Ekko","Evelynn","Galio","K'Sante","Kai'Sa","Malzahar","Senna","Swain","Syndra","Tibbers","Viego"],
+ 4:["Ahri","Alistar","Alune","Aurora","Garen","Graves","Jhin","Jinx","Kayle","Leona","Locke","Mel","Shyvana","Thresh","Vayne","Wukong","Xayah","Yasuo","Yone","Yorick","Yuumi","Zac"],
+ 5:["Akali (K/DA)","Akali (True Damage)","Aphelios","Dr. Mundo","Gwen","Janna","Lee Sin","Miss Fortune","Mordekaiser","Nidalee","Nunu & Willump","Pyke","Rell","Taliyah","Teemo","Twisted Fate","Vi","Vladimir","Zeri"],
+ 7:["Baron Nashor","Rakan","Smeech","Sona"]};
+// itens além dos 36 completos (Data Dragon, patch 19.1)
+const ITEMCAT = {
+ "Radiantes":["Adaptive Helm","Archangel's Staff","Bloodthirster","Blue Buff","Bramble Vest","Crownguard","Deathblade","Dragon's Claw","Edge of Night","Evenshroud","Gargoyle Stoneplate","Giant Slayer","Guinsoo's Rageblade","Hand of Justice","Hextech Gunblade","Infinity Edge","Ionic Spark","Jeweled Gauntlet","Kraken's Fury","Last Whisper","Morellonomicon","Nashor's Tooth","Protector's Vow","Quicksilver","Rabadon's Deathcap","Red Buff","Spear of Shojin","Spirit Visage","Steadfast Heart","Sterak's Gage","Striker's Flail","Sunfire Cape","Thief's Gloves","Titan's Resolve","Void Staff","Warmog's Armor"].map(n=>(n==="Crownguard"?"Prismatic ":"Radiant ")+n),
+ "Emblemas":["Arcanist","Bodyguard","Choreographer","Rock","Frontman","Heartsteel","Hitmaker","IllBeats","Ionic Spark","Jazz","Juggernaut","K/DA","Manager","Slayer","Beach Pop","Pentakill","Renegade","Swiftstriker","True Damage","Classical","Prodigy"].map(n=>n+" Emblem"),
+ "Artefatos":["Aegis of Dawn","Aegis of Dusk","Blighting Jewel","Cappa Juice","Dawncore","Death's Defiance","Eternal Pact","Fishbones","Flickerblades","Forbidden Idol","Gambler's Blade","Gold Collector","Hellfire Hatchet","Horizon Focus","Hullcrusher","Infinity Force","Lich Bane","Lightshield Crest","Luden's Tempest","Manazane","Mittens","Mogul's Mail","Rapid Firecannon","Seeker's Armguard","Silvermere Dawn","Statikk Shiv","Talisman of Ascension","The Indomitable","Titanic Hydra","Void Gauntlet","Wit's End","Zhonya's Paradox"],
+ "Suporte":["Chalice of Power","Randuin's Omen","Zeke's Herald","Zz'Rot Portal"],
+ "Spatula/Pan":["Tactician's Cape","Tacticians Crown","Tacticians Shield"]};
+
 // ---------- juntar TFTLab + TFT Academy ------------------------------------------
 const nrm = s=>s.normalize("NFD").replace(/[^A-Za-z]/g,"").toLowerCase();
 const COMPS_ALL = PRO.map(p=>({...p, tl:p.t, ta:"", early:[], prio:[], urlA:""}));
@@ -327,6 +348,7 @@ const nomeI = id=>RECID[id]?.nome || camel(id.replace(/^.*Item_/,"").replace(/^T
 let D=null, B=[], sel=[], mao=Array(COMP.length).fill(0), feitos=[], stage=1, vista="pro";
 const NOMES = new Map();   // norm -> nome de exibição
 COMPS_ALL.forEach(p=>{ p.u.forEach(u=>NOMES.set(norm(u.n),u.n)); p.early.forEach(u=>NOMES.set(norm(u[0]),u[0])); });
+Object.values(CUSTOS).flat().forEach(n=>NOMES.set(norm(n),n));
 Object.keys(P.bis||{}).forEach(n=>{ const b=n.replace(/ \(.*\)/,""); if(!NOMES.has(norm(b))) NOMES.set(norm(b),b); });
 UNL.forEach(x=>NOMES.set(norm(x[0].replace(/ \(.*\)/,"")),x[0].replace(/ \(.*\)/,"")));
 
@@ -334,7 +356,8 @@ function salvar(){ try{ localStorage.setItem("tftcam2", JSON.stringify({sel,feit
 try{ const st=JSON.parse(localStorage.getItem("tftcam2")); if(st){ sel=st.sel||[]; feitos=st.feitos||[]; if(st.mao) mao=st.mao; } }catch(e){}
 
 const temComp = nome=>{ const r=RECNOME[nome]; return r && r.c.some(k=>mao[k]>0); };
-const itemOk = nome=>feitos.includes(nome) || temComp(nome);
+const baseItem = n=>n.replace(/^(Radiant|Prismatic) /,"");
+const itemOk = nome=>feitos.some(f=>baseItem(f)===nome) || temComp(nome);
 const tenho = ()=>new Set(sel.map(s=>norm(s.n)));
 
 // ---------- dados coletados (opcional) ---------------------------------------
@@ -393,9 +416,14 @@ const COMPLONGO=["B.F. Sword","Recurve Bow","Needlessly Large Rod","Tear of the 
 
 function montarGrid(){
   const meus=tenho();
-  let lista=IMG.lista.length?IMG.lista:[...NOMES.values()].map(n=>({n,cost:0}));
-  const grupos={}; lista.forEach(x=>(grupos[x.cost]=grupos[x.cost]||[]).push(x));
-  $("#grid").innerHTML=Object.keys(grupos).sort((a,b)=>a-b).map(c=>`<div><h4>${+c?`${c} de custo`:"Todas as unidades"}</h4><div class="g">${grupos[c].sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<button class="cost${x.cost} ${meus.has(norm(x.n))?"on":""}" data-add="${esc(x.n)}" title="${esc(x.n)}">${x.url?`<img src="${x.url}" alt="" loading="lazy">`:""}${esc(x.n)}</button>`).join("")}</div></div>`).join("");
+  $("#grid").innerHTML=Object.entries(CUSTOS).map(([c,ns])=>`<div><h4>${c} de custo</h4><div class="g">${ns.map(n=>({n,cost:c,url:IMG.u[norm(n)]?.url})).map(x=>`<button class="cost${x.cost} ${meus.has(norm(x.n))?"on":""}" data-add="${esc(x.n)}" title="${esc(x.n)}">${x.url?`<img src="${x.url}" alt="" loading="lazy">`:""}${esc(x.n)}</button>`).join("")}</div></div>`).join("");
+}
+
+let icat="Completos";
+function montarItens(){
+  const cats={"Completos":REC.map(r=>r.nome),...ITEMCAT};
+  $("#itabs").innerHTML=Object.keys(cats).map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===icat}">${esc(c)} <span class="mut">${cats[c].length}</span></button>`).join("");
+  $("#igrid").innerHTML=`<div class="g">${cats[icat].map(n=>{ const u=IMG.i[norm(n)]; const tA=P.itens?.ac?.[n]; return `<button data-item="${esc(n)}" title="${esc(n)}${tA?` · Academy ${tA}`:""}">${u?`<img src="${u}" alt="" loading="lazy">`:""}${esc(n)}</button>`; }).join("")}</div>`;
 }
 
 function desenharBoard(){
@@ -522,7 +550,7 @@ function tudo(){
 // ---------- eventos -----------------------------------------------------------
 $("#iu").addEventListener("change",e=>{ const k=norm(e.target.value); const n=NOMES.get(k);
   if(n && sel.length<28 && !sel.some(s=>norm(s.n)===k)) sel.push({n,s:1}); e.target.value=""; tudo(); });
-$("#ii").addEventListener("change",e=>{ const v=e.target.value.trim(); const r=REC.find(x=>x.nome.toLowerCase()===v.toLowerCase()); if(r) feitos.push(r.nome); e.target.value=""; tudo(); });
+$("#ii").addEventListener("change",e=>{ const v=norm(e.target.value); const n=[...REC.map(r=>r.nome),...Object.values(ITEMCAT).flat()].find(x=>norm(x)===v); if(n) feitos.push(n); e.target.value=""; tudo(); });
 $("#board").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; const s=sel[+b.dataset.i]; if(s.s<3) s.s++; else sel.splice(+b.dataset.i,1); tudo(); });
 $("#comps").addEventListener("click",e=>{ const b=e.target.closest("[data-c]"); if(b){ mao[+b.dataset.c]++; tudo(); } });
 $("#comps").addEventListener("contextmenu",e=>{ const b=e.target.closest("[data-c]"); if(b){ e.preventDefault(); mao[+b.dataset.c]=Math.max(0,mao[+b.dataset.c]-1); tudo(); } });
@@ -532,12 +560,15 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{ stage=+b.dataset.s; document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); tudo(); }));
 document.querySelectorAll(".ai").forEach(e=>e.addEventListener("change",tudo));
 $("#busca").addEventListener("input",desenharUnl);
+$("#itabs").addEventListener("click",e=>{ const b=e.target.closest("[data-cat]"); if(b){ icat=b.dataset.cat; montarItens(); } });
+$("#igrid").addEventListener("click",e=>{ const b=e.target.closest("[data-item]"); if(b){ feitos.push(b.dataset.item); tudo(); } });
 $("#grid").addEventListener("click",e=>{ const b=e.target.closest("[data-add]"); if(!b) return; const n=b.dataset.add, k=norm(n);
   const i=sel.findIndex(s=>norm(s.n)===k); if(i>=0) sel.splice(i,1); else if(sel.length<28) sel.push({n,s:1}); tudo(); });
 
 function iniciar(){
   $("#lu").innerHTML=[...NOMES.values()].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join("");
-  $("#li").innerHTML=REC.map(r=>`<option value="${esc(r.nome)}">`).join("");
+  $("#li").innerHTML=[...REC.map(r=>r.nome),...Object.values(ITEMCAT).flat()].map(n=>`<option value="${esc(n)}">`).join("");
+  montarItens();
   $("#la").innerHTML=Object.values(AUG).map(a=>a.n).sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join("");
   desenharAcad(); tudo();
 }
