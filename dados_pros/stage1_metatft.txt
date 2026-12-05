@@ -26,3 +26,9 @@ Scuttle Party, Star Attraction, Superstar, Upgraded Start
 
 Loja (Set 19): nível 2 100% 1-custo | nível 3 75/25 | nível 7 16/30/43/10/1 (confirma a dúvida do doc)
 Pool: 1-custo 30x15 | 2-custo 25x18 | 3-custo 18x16 | 4-custo 10x22 | 5-custo 9x23
+
+Gold e XP (https://op.gg/pt/tft/game-guide/gold-xp, lido 2026-12-04):
+Renda passiva: 1-2: 2 | 1-3: 2 | 1-4: 3 | 2-1: 4 | 2-2+: 5. Juros +1 por 10 (máx +5). Vitória PvP +1.
+Streak (vitória ou derrota): 2-4 = +1 | 5 = +2 | 6+ = +3. XP passivo: 2 por rodada.
+XP por nível: 2:0 | 3:2 | 4:6 | 5:10 | 6:20 | 7:36 | 8:60 | 9:68 | 10:68
+=> no simulador: nível 2 no 1-2, nível 3 no 1-3, 2/6 no 1-4, 4/6 no 2-1 (bate com "no 2-1 você está a 4 de XP do nível 4").
