@@ -251,7 +251,6 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 /* ---------- arena ---------- */
 .arena{--h:clamp(44px,4.6vw,70px);position:relative;border-radius:18px;overflow:hidden;color:#e8efe9;
   background:radial-gradient(120% 80% at 50% 35%,#1c3b34 0%,#10201d 55%,#0a1412 100%);border:1px solid #23413a;user-select:none;-webkit-user-select:none}
-.arena *{color:inherit}
 .a-top{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;background:rgba(0,0,0,.35);border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
 .a-rounds{display:flex;gap:6px;align-items:center}
 .a-rounds span{display:grid;place-items:center;min-width:46px;height:30px;padding:0 6px;border-radius:7px;font:700 13px "Chakra Petch",Inter,sans-serif;background:rgba(255,255,255,.06);color:#9fb3ad}
@@ -270,7 +269,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .a-it img{width:100%;height:100%;border-radius:6px;object-fit:cover;pointer-events:none}
 .a-it.on{outline:2px solid #f0b43a}
 .a-cons{font-size:11px;color:#9fb3ad}
-.a-field{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+.a-field{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;contain:layout paint}
+.a-side,.a-hud{contain:layout paint}
 .a-cap{font:700 14px "Chakra Petch",Inter,sans-serif;background:rgba(0,0,0,.45);padding:3px 12px;border-radius:99px}
 .a-cap.cheio{color:#5fd39a}.a-cap.falta{color:#f0b43a}
 .hexb{display:grid;gap:4px}
@@ -357,7 +357,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .augc2 .ds{font-size:14px;line-height:1.4;color:#dfe8e5;text-align:left}
 .augc2 .ds .rul{display:block;margin-top:6px;color:#9fb3ad;font-style:italic;font-size:12.5px}
 .augc2 .ds .kw{color:#f0b43a;font-weight:700}
-.ghost{position:fixed;pointer-events:none;z-index:50;width:64px;height:64px;border-radius:12px;opacity:.9;transform:translate(-50%,-50%);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:50;width:64px;height:64px;border-radius:12px;opacity:.92;will-change:transform;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;background-size:cover;background-position:center 20%;color:#fff;font:700 11px Inter,sans-serif}
 /* relatório */
 .rep{display:grid;gap:16px}
 .rep h3{margin:0 0 6px;font:700 18px "Chakra Petch",Inter,sans-serif}
@@ -916,7 +916,7 @@ function sAvancar(){
   const juros=Math.min(5,Math.floor(SM.gold/10)); const renda=S_RENDA[r]||0;
   SM.gold+=renda+juros;
   // XP passivo
-  sGanharXP(2);
+  if(r>=2) sGanharXP(2);   // 1-2 nível 1, 1-3 nível 2, 1-4 nível 3
   // adversários compram
   for(let i=0;i<7;i++){ const q=1+Math.floor(SM.r()*2); for(let k=0;k<q;k++) sTirarPool(sAleatoria(1)); }
   if(r<=3){ if(!SM.lock) sRolar(); sFeed(r===1?"Rodada 1-2: começa sem ouro. Venda o que cair do PvE para comprar da loja.":`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
@@ -1237,41 +1237,62 @@ function sParaBanco(u,slot){
 }
 
 // ---------- arrastar e soltar (pointer events: mouse e toque) ----------
-let sDrag=null, sHover=null;
+let sDrag=null, sHover=null, sRaf=0;
 $("#arena").addEventListener("pointerdown",e=>{
-  if(!SM||SM.fim) return;
+  if(!SM||SM.fim||e.button>0) return;
   const u=e.target.closest("[data-u]"), it=e.target.closest("[data-it]");
   if(!u&&!it) return;
-  sDrag={tipo:u?"u":"it",key:u?u.dataset.u:it.dataset.it,x:e.clientX,y:e.clientY,moveu:false,el:(u||it),g:null};
+  sDrag={tipo:u?"u":"it",key:u?u.dataset.u:it.dataset.it,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,moveu:false,el:(u||it),g:null,zonas:null,alvo:null};
 });
+function sZonas(tipo){
+  // mede tudo uma vez só, no começo do arrasto; durante o movimento é só conta
+  if(tipo==="it") return [...document.querySelectorAll("#s-hex [data-u],#s-bench [data-u]")].map(el=>{ const r=el.getBoundingClientRect(); return {el,r,acao:"u:"+el.dataset.u}; });
+  const z=[...document.querySelectorAll("#s-hex [data-drop],#s-bench [data-drop]")].map(el=>({el,r:el.getBoundingClientRect(),acao:el.dataset.drop}));
+  const sh=$("#s-shopw"); z.push({el:sh,r:sh.getBoundingClientRect(),acao:"vender"});
+  return z;
+}
+function sAcharZona(x,y,zonas){
+  let melhor=null, dist=1e9;
+  for(const z of zonas){ const r=z.r; if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){ const cx=(r.left+r.right)/2, cy=(r.top+r.bottom)/2, d=(x-cx)**2+(y-cy)**2; if(d<dist){ dist=d; melhor=z; } } }
+  return melhor;
+}
+function sMoverFrame(){
+  sRaf=0; const d=sDrag; if(!d||!d.moveu) return;
+  d.g.style.transform=`translate3d(${d.px}px,${d.py}px,0) translate(-50%,-50%)`;
+  const z=sAcharZona(d.px,d.py,d.zonas);
+  if(z!==d.alvo){ if(d.alvo) d.alvo.el.classList.remove("alvo"); if(z&&z.acao!=="vender") z.el.classList.add("alvo"); d.alvo=z; }
+}
 window.addEventListener("pointermove",e=>{
-  if(!sDrag) return;
-  if(!sDrag.moveu && Math.hypot(e.clientX-sDrag.x,e.clientY-sDrag.y)>6){
-    sDrag.moveu=true; const g=sDrag.el.cloneNode(true); g.className+=" ghost"; g.removeAttribute("data-u"); g.removeAttribute("data-it"); document.body.appendChild(g); sDrag.g=g;
-    if(sDrag.tipo==="u") $("#s-shopw").classList.add("sell-zone");
+  const d=sDrag; if(!d) return;
+  d.px=e.clientX; d.py=e.clientY;
+  if(!d.moveu){
+    if(Math.hypot(d.px-d.x,d.py-d.y)<=6) return;
+    d.moveu=true; d.zonas=sZonas(d.tipo);
+    const g=document.createElement("div"); g.className="ghost "+d.el.className; g.innerHTML=d.el.innerHTML; g.style.backgroundImage=d.el.style.backgroundImage||"";
+    document.body.appendChild(g); d.g=g; d.el.style.opacity=".35";
+    if(d.tipo==="u") $("#s-shopw").classList.add("sell-zone");
   }
-  if(sDrag.moveu){ sDrag.g.style.left=e.clientX+"px"; sDrag.g.style.top=e.clientY+"px";
-    document.querySelectorAll(".alvo").forEach(x=>x.classList.remove("alvo"));
-    const t=document.elementFromPoint(e.clientX,e.clientY); const d=t&&(sDrag.tipo==="u"?t.closest("[data-drop]"):t.closest("[data-u]")); if(d) (d.closest("[data-drop]")||d).classList.add("alvo"); }
-});
+  if(!sRaf) sRaf=requestAnimationFrame(sMoverFrame);
+},{passive:true});
 window.addEventListener("pointerup",e=>{
-  if(!sDrag) return; const d=sDrag; sDrag=null;
-  document.querySelectorAll(".alvo").forEach(x=>x.classList.remove("alvo")); $("#s-shopw").classList.remove("sell-zone");
-  if(d.g) d.g.remove();
+  const d=sDrag; if(!d) return; sDrag=null; if(sRaf){ cancelAnimationFrame(sRaf); sRaf=0; }
+  $("#s-shopw").classList.remove("sell-zone");
+  if(d.g) d.g.remove(); if(d.el) d.el.style.opacity="";
+  if(d.alvo) d.alvo.el.classList.remove("alvo");
   if(!d.moveu){ // clique
     if(d.tipo==="it"){ const i=+d.key; SM.itemSel=SM.itemSel===i?null:i; sRender(); return; }
     const u=sAchar(d.key); if(!u) return;
     if(SM.itemSel!==null){ sEquipar(u); return; }
     if(SM.board.includes(u)) sParaBanco(u,null); else { const p=sLivre(); if(p>=0&&SM.board.length<SM.lvl) sParaHex(u,p); }
     return; }
-  const t=document.elementFromPoint(e.clientX,e.clientY); if(!t) return;
-  if(d.tipo==="it"){ const alvo=t.closest("[data-u]"); if(alvo){ SM.itemSel=+d.key; sEquipar(sAchar(alvo.dataset.u)); } return; }
+  const z=sAcharZona(e.clientX,e.clientY,d.zonas); if(!z) { sRender(); return; }
+  if(d.tipo==="it"){ SM.itemSel=+d.key; sEquipar(sAchar(z.acao.slice(2))); return; }
   const u=sAchar(d.key); if(!u) return;
-  if(t.closest("#s-shopw")){ sVender(u); return; }
-  const drop=t.closest("[data-drop]"); if(!drop) return;
-  const [tipo,v]=drop.dataset.drop.split(":");
+  if(z.acao==="vender"){ sVender(u); return; }
+  const [tipo,v]=z.acao.split(":");
   if(tipo==="hex") sParaHex(u,+v); else sParaBanco(u,+v);
 });
+window.addEventListener("pointercancel",()=>{ if(sDrag){ if(sDrag.g) sDrag.g.remove(); if(sDrag.el) sDrag.el.style.opacity=""; sDrag=null; $("#s-shopw").classList.remove("sell-zone"); } });
 $("#arena").addEventListener("pointerover",e=>{ const u=e.target.closest("[data-u]"); sHover=u?u.dataset.u:null; });
 document.addEventListener("keydown",e=>{
   if(location.hash!=="#simulador"||!SM||SM.fim||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
