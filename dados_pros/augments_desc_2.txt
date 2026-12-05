@@ -1,0 +1,115 @@
+Corrosion|Corrosão|Corrosion|Inimigos nas duas primeiras fileiras perdem 3 de Armadura e Resistência Mágica a cada 2s.
+CraftedCrafting|Criação Engenhosa|Crafted Crafting|Sempre que constrói um item completo, recebe 2 atualizações.
+CritQuintessence|Runa de Crítico+|Crit Rune+|Recebe 14 de ouro. Sua equipe recebe 1% de Chance de Acerto Crítico.
+CryMeARiver|Chora, me Liga|Cry Me A River|Recebe uma Lágrima da Deusa. Sua equipe recebe 1 de Regeneração de Mana. Após 12s em combate, aumenta esse valor para 3.
+CursedCrown|Coroa do Amaldiçoado|Cursed Crown|Recebe +2 de tamanho máximo da equipe, mas você sofre o dobro de dano de jogador ao perder um combate entre jogadores.
+CyberneticImplants_Gold|Implantes Cibernéticos|Cybernetic Implants|Seus Campeões com um item equipado recebem 100 de Vida e 15% de Dano de Ataque. Recebe uma Espada G.p.C.
+CyberneticUplink_Gold|Conexão Cibernética|Cybernetic Uplink|Seus Campeões com um item equipado recebem 100 de Vida e 2 de Regeneração de Mana. Recebe uma Lágrima da Deusa.
+DangerousDuet|Dueto Estranho|Strange Duet|Aliados que começam o combate isolados em duplas recebem 3% de Durabilidade e 5% de Amplificação de Dano.
+DangerousDuetII|Dueto Estranho II|Strange Duet II|Aliados que começam o combate isolados em duplas recebem 5% de Durabilidade e 8% de Amplificação de Dano.
+DangerousDuetIII|Dueto Estranho III|Strange Duet III|Aliados que começam o combate isolados em duplas recebem 8% de Durabilidade e 14% de Amplificação de Dano.
+DeadlierBlades|Lâminas Mais Mortais|Deadlier Blades|Recebe uma Lâmina Mortal. Lâminas Mortais recebem permanentemente 1% de Dano de Ataque sempre que o usuário consegue uma eliminação.
+DeadlierCaps|Capuzes Mais Mortais|Deadlier Caps|Recebe um Capuz da Morte de Rabadon. Capuzes da Morte de Rabadon concedem 1 de Regeneração de Mana e recebem permanentemente 1% de Poder de Habilidade sempre que o usuário consegue uma eliminação.
+DemonVision19_Deathbringer|Emissário da Morte|Deathbringer|A cada 2 eliminações realizadas por Campeões Rock ou pelo Ídolo Infernal, ele recebe permanentemente 15 de Vida e 2% de Dano de Ataque e Poder de Habilidade. Recebe um Varus, um Olaf e uma Camille.
+DemonVision19_RockAllNite|Rock Sem Parar|Rock All Nite|Campeões Rock recebem 10% de Dano de Ataque e de Poder de Habilidade. A cada 2s que o Ídolo Infernal viver, recebem 1% a mais. Recebe um Varus, um Olaf e uma Camille.
+DoubleTrouble|Encrenca em Dobro|Double Trouble|Quando você colocar em campo exatamente 2 cópias de um Campeão, ambas ganharão 30% de Dano de Ataque e Poder de Habilidade, além de 30 de Armadura e Resistência Mágica. Ao aprimorar para 3 Estrelas, recebe uma cópia de 2 Estrelas.
+Dummify|Transformação em Boneco|Dummify|Perde todos os Campeões no seu tabuleiro e na sua reserva. Recebe um Boneco de Treinamento com 60% da Vida combinada deles. O Boneco recebe 1150 de Vida por Estágio. Recebe um Campeão aleatório de custo 2 e 2 Estrelas (exceto Tanques).
+DuoQueue|Fila em Dupla|Duo Queue|Recebe 2 Campeões de custo 5 aleatórios e 2 cópias de um componente aleatório.
+DuplicatorDeal|Oferta de Duplicador|Duplicator Deal|Recebe 3 Duplicadores de Campeão. Não é mais possível aprimorar Campeões para 3 Estrelas.
+EarlyLearnings|Aprendizados Iniciais|Early Learnings|Sua equipe recebe 3% de Dano de Ataque e Poder de Habilidade. Aumenta em 1% após cada combate entre jogadores. Campeões de custo 1 recebem o dobro.
+ElectrochargeI|Carga Elétrica|Electrocharge|A cada 4 ataques sofridos por um aliado, ele causa 25 – 80 de Dano Mágico (com base no Estágio atual) aos inimigos próximos (1s de Tempo de Recarga).
+ElectrochargeII|Carga Elétrica II|Electrocharge II|A cada 4 ataques sofridos por um aliado, ele causa 55 - 110 de Dano Mágico (com base no Estágio atual) aos inimigos próximos (1s de Tempo de Recarga).
+Elise19_HeroAugment|Marcas de Picada|Bite Marks|Recebe uma Elise. Sua Elise mais forte se torna uma Assassina Mágica com uma picada que ela reconjura contra inimigos com Vida baixa ao abater.
+EpicRolldown|Atualização Épica|Epic Rolldown|Ao alcançar o nível 8, recebe 20 atualizações da Loja. <Rules>Campeonato Runeterra Reforjada, 2023</>
+Epoch|Época|Epoch|Agora e no início de todo Estágio, recebe 4 de EXP e 2 atualizações gratuitas.
+EpochPlus|Época+|Epoch+|Agora e no início de todo Estágio, recebe 8 de EXP e 2 atualizações gratuitas.
+ExclusiveCustomization|Personalização Exclusiva|Exclusive Customization|Recebe um Baú de Item da Sorte, um Removedor Magnético e 7 de ouro.
+ExpectedUnexpectedness|Esperando o Inesperado|Expected Unexpectedness|Joga 3 dados agora e no início dos próximos 2 Estágios. Recebe recompensas variadas com base no total.
+Expedition|Expedição|Expedition|No início de cada rodada, perde o Campeão no espaço mais à direita da sua reserva. Depois de perder o equivalente a 33 de ouro em Campeões dessa forma, recebe uma recompensa poderosa. Recebe um Campeão de custo 3 imediatamente.
+ExtraBuckles|Cintos Adicionais|Extra Buckles|Recebe um Cinto do Gigante. Depois que seus Campeões sofrerem 75000 de dano, receberá mais 2.
+FeelingLucky|Sorte em Alta+|Feeling Lucky+|Recebe 18 de ouro e joga uma moeda. Se der cara, ganha mais 6 de ouro.
+FighterApprentice|Aprendiz de Lutador|Fighter Apprentice|Recebe Luvas do Pugilista. Após 3 combates entre jogadores, recebe uma Cota de Malha.
+FighterFlight|Voo de Lutador|Fighter Flight|Seus Lutadores e Assassinos se movem mais rápido e recebem 10% de Velocidade de Ataque. Com menos de 50% de Vida, esses efeitos são dobrados.
+FighterFlightII|Voo de Lutador II|Fighter Flight II|Seus Lutadores e Assassinos se movem mais rápido e recebem 18% de Velocidade de Ataque. Com menos de 50% de Vida, esses efeitos são dobrados.
+FindYourCenter|Em Busca do Centro|Find Your Center|Seu Campeão que começar o combate no centro da fileira da frente receberá 15% de Amplificação de Dano e 25% de Vida máxima.
+Flexible|Flexível|Flexible|Recebe 1 Emblema aleatório. No início de todo Estágio, recebe um Emblema aleatório. Sua equipe recebe 18 de Vida para cada Emblema equipado.
+FlowingTears|Lágrimas Abundantes|Flowing Tears|Recebe uma Lágrima da Deusa. Depois que seus Campeões gastarem 7000 de Mana, receberá mais 2.
+FocusedFire|Fogo Concentrado|Focused Fire|Sua equipe recebe 10% de Dano de Ataque. A cada 5s, recebe mais 4%.
+ForgeAFriend|Forje uma Amizade|Forge A Friend|O próximo Campeão de custo 1 que você comprar terá 3 Estrela(s). Recebe 5 de ouro.
+ForgedInStrength|Forja na Força|Forged In Strength|Recebe 1 Artefato aleatório. Ao ficar com menos de 35 de Vida, recebe mais 1 Artefato(s) aleatório(s), 1 item(ns) completo(s) aleatório(s) e 3 componente(s) aleatório(s). <Rules>Campeonato Batalha Musical, 2023</>
+FourFourTime|Compasso 4/4|4/4 Time|Recebe 4 de ouro, 4 de Vida de jogador e 4 atualizações imediatamente e um Campeão de custo 4 aleatório daqui a 4 rodadas.
+FrontlineFoundation|Fundação da Linha de Frente|Frontline Foundation|Recebe um Campeão Tanque de custo 1 e 2 Estrelas e um Emblema correspondente à classe dele.
+FutureFocused|Foco no Futuro|Future Focused|Seu Estrategista perde 20 de Vida, mas, depois de 5 combates entre jogadores, recebe 3 Campeões de custo 4 e 5 de ouro.
+GainGold|Download de Conhecimento II|Knowledge Download II|Recebe 30 de EXP.
+GiantAndMighty|Gigante e Poderoso|Giant and Mighty|Sua equipe fica grande, recebendo 225 de Vida e 10% de Vida máxima.
+GildedSteel|Aço Áureo|Gilded Steel|Recebe 2 Campeões de custo 5. Se você colocar pelo menos um Campeão de custo 5 em campo, seus Campeões de custo 1 a 4 receberão 8% de Durabilidade. <Rules>Tactician's Crown do K.O. Coliseu, 2025</>
+GlassCannon_Gold|Canhão de Vidro II|Glass Cannon II|Aliados que começam o combate na fileira de trás começam com 80% de Vida, mas recebem 25% de Amplificação de Dano.
+GlassCannon_Silver|Canhão de Vidro|Glass Cannon|Aliados que começam o combate na fileira de trás começam com 80% de Vida, mas recebem 16% de Amplificação de Dano.
+Glitterbomb19_RerollExe|atualização.exe|reroll.exe|No início de cada Estágio, incluindo este, recebe 2 atualizações gratuitas + 1 para cada 250 de Hype do Hyperpop que você tiver. Recebe um Ziggs 2 Estrelas.
+GoldDestiny|Destino Dourado|Gold Destiny|Recebe um Aprimoramento Ouro aleatório e 3 de ouro.
+GoldDestinyPlus|Destino Dourado+|Gold Destiny+|Recebe um Aprimoramento Ouro aleatório e 5 de ouro.
+GoldenEgg|O Ovo Dourado|The Golden Egg|Recebe um ovo dourado que eclode em 11 rodadas e concede muitos espólios. Vencer um combate entre jogadores acelera o tempo de eclosão em uma rodada adicional.
+GoldenGamble|Aposta em Ouro|Golden Gamble|Recebe 2 de ouro e joga uma moeda. Se der cara, ganha um Baú de Item da Sorte Radiante. Se der coroa, ganha 2 Bigornas de Item Completo.
+GoldenGamblePlus|Aposta em Ouro+|Golden Gamble+|Recebe 3 de ouro e joga uma moeda. Se der cara, ganha um Baú de Item da Sorte Radiante. Se der coroa, ganha 2 Bigornas de Item Completo.
+GoldenGamblePlusPlus|Aposta em Ouro++|Golden Gamble++|Recebe 6 de ouro e joga uma moeda. Se der cara, ganha um Baú de Item da Sorte Radiante. Se der coroa, ganha 2 Bigornas de Item Completo.
+GoodForSomethingI|Serve para Algo|Good For Something|Campeões sem itens têm 45% de chance de conceder 1 de ouro quando morrem.
+GoodFOURtune|Fortuna em Dose Quádrupla|Good FOURtune|Abre uma Loja de Campeões de custo 4 e 2 Estrelas. Você só pode comprar 1. Recebe 16 de ouro.
+GroupHugI|Abraço em Grupo|Group Hug|Início do combate: aliados concedem 7 de Armadura e Resistência Mágica a outros aliados adjacentes. Esse efeito acumula.
+GroupHugII|Abraço Coletivo II|Group Hug II|Início do combate: aliados concedem 10 de Armadura e Resistência Mágica a outros aliados adjacentes. Esse efeito acumula.
+HardBargain|Barganha Acirrada|Hard Bargain|Não é possível escolher suas recompensas de carrossel. Recebe 6 de Vida de jogador adicional e 8 de ouro a cada rodada de carrossel. <Rules>Ao não escolher uma Recompensa de Carrossel, você recebe um Campeão não escolhido e o item que ele porta.</>
+HealingOrbsI|Orbes Curativos|Healing Orbs|Quando um inimigo morre, um aliado próximo se cura em 250 de Vida.
+HealingOrbsII|Orbes Curativos II|Healing Orbs II|Quando um inimigo morre, um aliado próximo se cura em 575 de Vida.
+HeartOfSteel|Coração de Aço|Heart of Steel|Recebe um Coração Inabalável. A cada 10s de combate a que o usuário sobrevive, Coração Inabalável recebe mais 18 de Vida máxima permanente.
+Heavenscale19_TheImmortalJourney|A Jornada Imortal|The Immortal Journey|Recebe uma Xayah, uma Lança de Shojin e 10 de ouro.
+HedgeFund|Fundo de Garantia|Hedge Fund|Recebe 22 de ouro. Seu valor de juros máximo aumenta para 10.
+HeroicGrabBag|Saco de Brindes Heroico|Heroic Grab Bag|Recebe 2 Duplicadores de Campeão Inferiores. Recebe 6 de ouro.
+HeroicGrabBagPlus|Saco de Brindes Heroico+|Heroic Grab Bag+|Recebe 2 Duplicadores de Campeão Inferiores. Recebe 8 de ouro.
+HeroicGrabBagPlusPlus|Saco de Brindes Heroico++|Heroic Grab Bag++|Recebe 2 Duplicadores de Campeão Inferiores. Recebe 14 de ouro.
+HoldTheLine|Posição Mantida|Hold the Line|Aliados nas suas 2 fileiras de trás recebem 11% de Poder de Habilidade e 11% de Dano de Ataque para cada aliado que começar o combate na primeira fileira.
+Hustler|Vigarista|Hustler|Você não ganha mais juros, mas recebe 3 de ouro no começo de cada rodada de combate entre jogadores. Recebe 3 de ouro imediatamente. <Rules>Juros são o ouro extra que você ganha para cada</> 10 <Rules>de ouro que economizar.</>
+InfinityProtection|Proteção do Infinito|Infinity Protection|Recebe 5 de ouro imediatamente. No Estágio 3-7, recebe uma Força do Infinito. Força do Infinito concede a aliados na mesma fileira um Escudo de 15% da Vida. <Rules>Campeonato Ataque dos Monstros, 2023</>
+InvestedPlus|Investimento+|Invested+|Recebe 26 de ouro. No início de cada rodada, recebe 1 atualização da Loja para cada 10 de ouro acima de 50 (máx.: 80 de ouro).
+InvestedPlusPlus|Investimento++|Invested++|Recebe 45 de ouro. No início de cada rodada, recebe 1 atualização da Loja para cada 10 de ouro acima de 50 (máx.: 80 de ouro).
+InvestmentStrategy|Estratégia de Investimento II|Investment Strategy II|Seus Campeões recebem 10 de Vida máxima permanente por juros obtidos. Seu máximo de juros aumenta em 2. Recebe 6 de ouro imediatamente.
+InvestmentStrategyI|Estratégia de Investimento|Investment Strategy|Seus Campeões recebem 8 de Vida máxima permanente por juros obtidos. Recebe 3 de ouro imediatamente.
+IonicSpark19_ForeverBurningBrighter|Sempre Brilhando Intensamente|Forever Burning Brighter|Seus Campeões Ionic Spark recebem 5% de Dano de Ataque e Poder de Habilidade, valor que aumenta permanentemente em 1% a cada 50 presentes recebidos de fãs. Recebe uma Elise, uma Yunara e uma Annie.
+IonicSpark19_LightUpTheSky|Ilumine o Céu|Light up the Sky|A cada 3s, os 3 inimigos com a Vida mais alta sofrem 5% da Vida máxima como Dano Mágico + 1% para cada Campeão Ionic Spark que você tiver em campo. Recebe 3 Campeões Ionic Spark.
+IonicSpark19_OurHeartsAligned|Nossos Corações se Alinharam|Our Hearts Aligned|Toda vez que Campeões Ionic Spark gastam coletivamente 650 de Mana, todos eles recebem um Escudo de 10% da Vida máxima por 6s. Recebe uma Elise, uma Yunara e uma Annie.
+IronAssets|Recursos de Ferro|Iron Assets|Recebe uma Bigorna de Componentes e 3 de ouro.
+ItemGrabBag|Saco de Brindes|Item Grab Bag|Recebe 1 item completo aleatório.
+ItsMeBaby|Sou Eu, Meu Bem!|It's Me, Baby|Recebe uma casa de campeonato no canto inferior direito. O Campeão nela recebe 15% de Amplificação de Dano e 15% de Velocidade de Ataque, além de conceder 1 de ouro a cada 5 eliminações. <Rules>Tactician's Crown de Lore & Legends, 2026</>
+Jazz19_DigOnThis|Se Liga|Dig on This|Seus Campeões Jazz recebem 150% a mais de Vida e Amplificação de Dano da característica Jazz. Recebe um Lucian e um Galio.
+JeweledLotus_I|Lótus Adornada|Jeweled Lotus|Sua equipe recebe 15% de Chance de Acerto Crítico e <Keyword>Precisão</>. <Rules>Precisão: o dano de habilidades pode causar Acerto Crítico. Precisão adicional concede 10% de Dano de Acerto Crítico.</>
+JeweledLotus_II|Lótus Adornada II|Jeweled Lotus II|Sua equipe recebe 25% de Chance de Acerto Crítico, 10% de Dano de Acerto Crítico e <Keyword>Precisão</>. <Rules>Precisão: o dano de habilidades pode causar Acerto Crítico. Precisão adicional concede 10% de Dano de Acerto Crítico.</>
+KDA19_RunningWild|O Caos em Minhas Veias|Running Wild|No início do combate, seus 2 Campeões K/DA mais fortes que não tenham 3 itens recebem um item recomendado temporário e 30 de Vida. Recebe uma Neeko e uma Lillia.
+KDA19_StarPower|Rainha dos Falsetes|Star Power|Ao aprimorar um Campeão K/DA para 2 Estrelas, recebe um Campeão K/DA gratuito. Recebe uma Lillia e uma Neeko.
+Kennen19_HeroAugment|Ele é Elétrico|He's Electric|Recebe um Kennen. O seu Kennen mais forte se torna um Assassino Mágico que adiciona Dano Verdadeiro permanente à própria habilidade a cada abate.
+KickStart|Início Rápido|Kick Start|Recebe um Campeão aleatório de custo 2 e 2 Estrela(s) e 1 de ouro.
+Kingslayer|Regicida|Kingslayer|Recebe 1 de ouro após vencer um combate entre jogadores. Se o inimigo tinha mais Vida que você, recebe 6 de ouro. Recebe 1 de ouro.
+KnowledgeDownload|Download de Conhecimento|Knowledge Download|Recebe 20 de EXP.
+LateGameScaling|Escalamento de Fim de Jogo|Late Game Scaling|Recebe 2 de EXP no início de cada rodada de combate entre jogadores. Seus Campeões de custo 5 recebem 12% de Vida e 12% de Velocidade de Ataque. <Rules>Tactician's Crown de Cidade Cibernética, 2025</>
+LateGameSpecialist|Especialista em Fim de Jogo|Late Game Specialist|Ao alcançar o nível 9, recebe 27 de ouro.
+LatentForge|Forja Latente|Latent Forge|Recebe uma Bigorna de Artefato depois de 8 combates entre jogadores.
+LegionOfThrees|Legião de Três|Legion Of Threes|Recebe um Emblema aleatório. Seus Campeões de custo 3 e todos os aliados equipados com um Emblema recebem 150 de Vida e 12% de Velocidade de Ataque. <Rules>Campeonato Contestação, 2021</>
+LevelUp|Novo Nível!|Level Up!|Ao comprar pontos de EXP, você recebe mais 2. Recebe 10 imediatamente.
+Lillia19_HeroAugment|Dançando e Saltitando|Dancin' n' Prancin'|Recebe uma Lillia. Sua Lillia mais forte se torna uma Lutadora Mágica que saltita pelo tabuleiro e causa Dano Mágico cumulativo ao longo do tempo.
+LivingForge|Forja Viva|Living Forge|Recebe uma Bigorna de Artefato imediatamente e a cada 10 combates entre jogadores.
+LuckyGloves|Luvas da Sorte|Lucky Gloves|As Luvas do Ladrão sempre darão itens ideais aos seus Campeões. Recebe 2 Luvas do Pugilista e 4 de ouro.
+LuckyGlovesPlus|Luvas da Sorte+|Lucky Gloves+|As Luvas do Ladrão sempre darão itens ideais aos seus Campeões. Recebe 2 unidade(s) de Luvas do Pugilista agora e mais uma depois de 4 combates entre jogadores.
+LuxurySubscription|Assinatura de Luxo|Luxury Subscription|Recebe um pacote com um Campeão de custo 5, um Campeão de custo 1 e 2 Estrelas e 5 de ouro. No início dos próximos 2 Estágios, recebe o pacote novamente.
+MadScience|Ciência Louca|Mad Science|Cada aliado fica enorme ou minúsculo aleatoriamente. Unidades enormes recebem 12% de Vida máxima e 20% de Dano de Ataque e Poder de Habilidade. Unidades minúsculas recebem 11% de Durabilidade e 20% de Velocidade de Ataque.
+MagicRoll|Jogada Mágica|Magic Roll|Joga 3 dados. Recebe recompensas com base no total rolado.
+MakeshiftArmorI|Armadura Improvisada|Makeshift Armor|Campeões sem itens equipados recebem 30 de Armadura e Resistência Mágica.
+MakeshiftArmorII|Armadura Improvisada II|Makeshift Armor II|Campeões sem itens equipados recebem 50 de Armadura e Resistência Mágica.
+MarksmanApprentice|Aprendiz de Atirador|Marksman Apprentice|Recebe um Arco Recurvo. Após 3 combates entre jogadores, recebe uma Espada G.p.C.
+MaxBuild|Composição Máxima|Max Build|Recebe 10 atualizações gratuitas da Loja. Ao alcançar o nível 9, recebe 3 atualizações gratuitas da Loja e um Duplicador de Campeão. <Rules>Campeonato Galáxias, 2020</>
+Min_Max|Otimização|Min-Max|Recebe um Removedor de Item Dourado, 4 componentes aleatórios e 4 de ouro.
+MissedConnections|Conexões Perdidas|Missed Connections|Recebe uma cópia de cada Campeão de custo 1.
+MoneyHungry_NotBroken|Sede de Riqueza|Money Hungry|Recebe 7 de ouro agora e, depois, 7 de ouro no início de cada Estágio. Coletar ouro aumenta o tamanho do seu Estrategista.
+MoneyHungryPlus|Sede de Riqueza+|Money Hungry+|Recebe 13 de ouro agora e, depois, 7 de ouro no início de cada Estágio. Coletar ouro aumenta o tamanho do seu Estrategista.
+MoneyMonsoon|Monção Monetária|Money Monsoon|Recebe 7 de ouro imediatamente e a cada rodada pelo resto da partida.
+NestingAnvils|Bigornas Agrupadas|Nesting Anvils|Recebe uma Bigorna de Artefato. Ao abri-la, recebe uma Bigorna de Componente. Ao abrir essa, recebe 6 de ouro.
+NestingAnvilsPlus|Bigornas Agrupadas+|Nesting Anvils+|Recebe uma Bigorna de Artefato. Ao abri-la, recebe uma Bigorna de Componente. Ao abrir essa, recebe 8 de ouro.
+NoScoutNoPivot|NÃO PIVOTO|NO SCOUT NO PIVOT|Campeões que entram em combate contra jogadores não podem ir para a reserva nem ser vendidos. Seus Campeões recebem 1% de Vida e 1% de Dano de Ataque e Poder de Habilidade após o combate entre jogadores.
+Oceansong19_EconAugment|Tesouro Desenterrado|Unearthed Treasure|Após o combate entre jogadores, cada Campeão Pop Praiano único fortalecido por um instrumento Pop Praiano tem chance de encontrar espólios! Recebe um Taric, uma Zoe e um Renekton.
+Olaf19_HeroAugment|Sequência de Machadão|Axe Crescendo|Recebe um Olaf. O seu Olaf mais forte se torna um Atirador de ataque à distância com uma habilidade de alvo único que fica mais forte a cada conjuração.

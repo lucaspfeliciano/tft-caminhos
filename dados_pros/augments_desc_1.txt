@@ -1,0 +1,120 @@
+18_FOURcing|Dose Quádrupla|FOURcing|Recebe um Campeão aleatório de custo 4. Para cada item equipado nesse Campeão, sua equipe recebe 100 de Vida.
+18_WeightTheWorth|O Peso em Valor|Weight The Worth|Na primeira vez que você aprimora um Campeão para 3 Estrelas, recebe uma cópia dele a cada rodada pelo resto da partida. Alcançar 3 Estrelas com o mesmo Campeão novamente concede cópias adicionais. Recebe um Duplicador de Campeão Inferior.
+19_AimHigh|Pense Grande|Aim High|Nas primeiras 2x que você comprar um Campeão de custo 5 habilitável único, receberá um item recomendado para ele.
+19_ArcanistCirclet|Tiara de Arcanista|Arcanist Circlet|Recebe um Emblema de Arcanista, uma Lágrima da Deusa e um Swain.
+19_ArcanistCrown|Coroa de Arcanista|Arcanist Crown|Recebe um Emblema de Arcanista, uma Manopla Adornada e um Swain.
+19_ChoreographerCirclet|Tiara de Coreógrafo|Choreographer Circlet|Recebe um Emblema de Coreógrafo, um Cinto do Gigante e um Garen.
+19_ChoreographerCrown|Coroa de Coreógrafo|Choreographer Crown|Recebe um Emblema de Coreógrafo, um Elmo Adaptativo e uma Syndra.
+19_DemonVisionCirclet|Tiara de Rock|Rock Circlet|Recebe um Emblema de Rock, um Bastão Desnecessariamente Grande e um Swain.
+19_DemonVisionCrown|Coroa de Rock|Rock Crown|Recebe um Emblema de Rock, uma Mão da Justiça e uma Camille.
+19_HeartsteelCirclet|Tiara do Heartsteel|Heartsteel Circlet|Recebe um Emblema do Heartsteel, Luvas do Pugilista e um K'Sante.
+19_HeartsteelCrown|Coroa do Heartsteel|Heartsteel Crown|Recebe um Emblema do Heartsteel, um Coração Inabalável e um K'Sante.
+19_HeartsteelPrismaticTour|Turnê Prismática do Heartsteel|Heartsteel Prismatic Tour|Recebe a Missão Prismática do Heartsteel, 3 Campeões Heartsteel, 1 Baú de Item da Sorte e 7 de ouro. <rules>Com Heartsteel (7) ativa, faça com que aliados Heartsteel causem dano, bloqueiem dano e curem Vida!</>
+19_HeartsteelPrismaticTourPlus|Turnê Prismática+ do Heartsteel|Heartsteel Prismatic Tour+|Recebe a Missão Prismática do Heartsteel, 3 Campeões Heartsteel, 3 componentes e 2 de ouro. <rules>Com Heartsteel (7) ativa, faça com que aliados Heartsteel causem dano, bloqueiem dano e curem Vida!</>
+19_HitmakerCirclet|Tiara de Hitmaker|Hitmaker Circlet|Recebe um Emblema de Hitmaker, uma Espada G.p.C. e uma Senna.
+19_HitmakerCrown|Coroa de Hitmaker|Hitmaker Crown|Recebe um Emblema de Hitmaker, um Gume do Infinito e uma Senna.
+19_IllBeatsCirclet|Tiara de Illbeats|Illbeats Circlet|Recebe um Emblema de Illbeats, uma Lágrima da Deusa e um Draven.
+19_IllBeatsCrown|Coroa de Illbeats|Illbeats Crown|Recebe um Emblema de Illbeats, uma Lança de Shojin e um Draven.
+19_IonicSparkCirclet|Tiara do Ionic Spark|Ionic Spark Circlet|Recebe um Emblema do Ionic Spark, um Bastão Desnecessariamente Grande e uma Briar.
+19_IonicSparkCrown|Coroa do Ionic Spark|Ionic Spark Crown|Recebe um Emblema do Ionic Spark, uma Capa Negatron e uma Elise.
+19_IonicSparkPrismaticTour|Turnê Prismática do Ionic Spark|Ionic Spark Prismatic Tour|Recebe a Missão Prismática do Ionic Spark, 3 Campeões Ionic Spark, 1 Baú de Item da Sorte e 7 de ouro. <rules>Com Ionic Spark (7) ativa, colete autógrafos no Álbum ao longo de 10 rodadas e, depois, coloque 10 unidades Ionic Spark em campo!</>
+19_IonicSparkPrismaticTourPlus|Turnê Prismática+ do Ionic Spark|Ionic Spark Prismatic Tour+|Recebe a Missão Prismática do Ionic Spark, 3 Campeãs Ionic Spark, 2 componentes e 10 de ouro. <rules>Com Ionic Spark (7) ativa, colete autógrafos no álbum ao longo de 10 rodadas e depois coloque 10 unidades Ionic Spark em campo!</>
+19_JazzCirclet|Tiara de Jazz|Jazz Circlet|Recebe um Emblema de Jazz, um Arco Recurvo e um Bardo.
+19_JazzCrown|Coroa de Jazz|Jazz Crown|Recebe um Emblema de Jazz, um Semblante Espiritual e um Galio.
+19_KDACirclet|Tiara do K/DA|K/DA Circlet|Recebe um Emblema do K/DA, um Bastão Desnecessariamente Grande e uma Kai'Sa.
+19_KDACrown|Coroa do K/DA|K/DA Crown|Recebe um Emblema do K/DA, um Bastão Desnecessariamente Grande e uma Neeko.
+19_KDAPrismaticTour|Turnê Prismática do K/DA|K/DA Prismatic Tour|Recebe a Missão Prismática do K/DA, 3 Campeões K/DA, 2 Duplicadores Pequenos, um Duplicador de Campeão Inferior e 10 de ouro. <rules>Chegue a </>21 <rules>níveis de Estrela de Campeões K/DA!</>
+19_KDAPrismaticTourPlus|Turnê Prismática+ do K/DA|K/DA Prismatic Tour+|Recebe a Missão Prismática do K/DA, 3 Campeões K/DA, 1 Duplicadores Pequenos, 1 Duplicadores de Campeão Inferiores e 6 atualizações grátis. <rules>Chegue a </>21 <rules>níveis de Estrela de Campeões K/DA!</>
+19_MosherCirclet|Tiara de Dizimador|Slayer Circlet|Recebe um Emblema de Dizimador, uma Cota de Malha e uma Briar.
+19_MosherCrown|Coroa de Dizimador|Slayer Crown|Recebe um Emblema de Dizimador, uma Determinação Titânica e uma Camille.
+19_OceanSongCirclet|Tiara de Pop Praiano|Beach Pop Circlet|Recebe um Emblema de Pop Praiano, Luvas do Pugilista e uma Syndra.
+19_OceanSongCrown|Coroa de Pop Praiano|Beach Pop Crown|Recebe um Emblema de Pop Praiano, um Efeito Azul e uma Syndra.
+19_PentakillCirclet|Tiara do Pentakill|Pentakill Circlet|Recebe um Emblema do Pentakill, uma Capa Negatron e um Viego.
+19_PentakillCrown|Coroa do Pentakill|Pentakill Crown|Recebe um Emblema do Pentakill, um Arco Recurvo e um Gnar.
+19_PentakillPrismaticTour|Turnê Prismática do Pentakill|Pentakill Prismatic Tour|Recebe a Missão Prismática do Pentakill, 3 Campeões Pentakill, um Baú de Item da Sorte e 7 de ouro. <rules>Com Pentakill (7) ativa, faça o Portador da Luz conseguir abates e alcance o nível 10!</>
+19_PentakillPrismaticTourPlus|Turnê Prismática+ do Pentakill|Pentakill Prismatic Tour+|Recebe a Missão Prismática do Pentakill, 3 Campeões Pentakill, 2 componentes e 10 de ouro. <rules>Com Pentakill (7) ativa, faça o Portador da Luz conseguir abates e alcance o nível 10!</>
+19_PyramidScheme|Esquema de Pirâmide|Pyramid Scheme|Após lutar contra um jogador que não está no Esquema de Pirâmide, rouba 3 de ouro dele e concede uma cópia mais fraca deste Aprimoramento a ele. Início da rodada: recebe 1 de ouro para cada jogador no Esquema ou 10 de ouro se todos os jogadores estiverem no Esquema.
+19_RareCollection|Coleção Rara|Rare Collection|Sua equipe recebe 40 de Vida e 3% de Velocidade de Ataque por Campeão habilitável único em campo.
+19_RenegadeCirclet|Tiara de Renegado|Renegade Circlet|Receba um Emblema de Renegado, Luvas do Pugilista e uma Qiyana de 2 estrelas.
+19_RenegadeCrown|Coroa do Renegado|Renegade Crown|Recebe um Emblema de Renegado, uma Mão da Justiça e uma Qiyana.
+19_SwiftstrikerCirclet|Tiara de Acelerado|Swiftstriker Circlet|Recebe um Emblema de Acelerado, um Arco Recurvo e um Bardo.
+19_SwiftstrikerCrown|Coroa de Acelerado|Swiftstriker Crown|Recebe um Emblema de Acelerado, um Capuz da Morte de Rabadon e um Bardo.
+19_TrueDamageCirclet|Tiara do True Damage|True Damage Circlet|Recebe um Emblema do True Damage, um Cinto do Gigante e um Ekko.
+19_TrueDamageCrown|Coroa do True Damage|True Damage Crown|Recebe um Emblema do True Damage, um Gume do Infinito e uma Senna.
+19_TrueDamagePrismaticTour|Turnê Prismática do True Damage|True Damage Prismatic Tour|Recebe a Missão Prismática do True Damage, 3 Campeões True Damage, 3 componentes e 2 de ouro. <rules>Obtenha a sequência certa de vitórias e derrotas com 5 True Damage ativos!</>
+19_VirtuososCirclet|Tiara de Música Clássica|Classical Circlet|Recebe um Emblema de Música Clássica, uma Lágrima da Deusa e uma Renata de 2 Estrelas.
+19_VirtuososCrown|Coroa de Música Clássica|Classical Crown|Recebe um Emblema de Música Clássica, uma Placa Gargolítica e um Nasus.
+AdvancedLoan|Empréstimo Avançado|Advanced Loan|Recebe 24 de ouro. Seu próximo Aprimoramento é um tier menor.
+AdvancedLoanPlus|Empréstimo Avançado+|Advanced Loan+|Recebe 33 de ouro. Seu próximo Aprimoramento será um tier menor.
+AllThatShimmers|Tudo que Brilha|All That Shimmers|Escolhe um Artefato que gera ouro. Recebe um Removedor Magnético.
+AllThatShimmers+|Tudo que Brilha+|All That Shimmers+|Escolhe um Artefato que gera ouro. Recebe um Removedor Magnético e 4 de ouro.
+Annie19_HeroAugment|Tibbers! Não Dá pra Ver o Palco|Tibbers! I Can't See the Stage|Recebe uma Annie e habilita o Tibbers. Sua Annie mais forte se torna uma Conjuradora Mágica que salta sobre o seu Tibbers mais forte no início do combate.
+ArcaneViktory|Viktória Arcana|Arcane Viktor-y|Após 8s de combate, atordoa a equipe inimiga por 1,5s. Isso se repete após 18s de combate. <Rules>TFT Macao Open, 2024</>
+ArmedAndGenerous|Armado e Generoso|Armed and Generous|Recebe uma Pistola Laminar Hextec. A cura a aliados de suas Pistolas Laminares agora é concedida a um segundo alvo com 75% da eficácia.
+ArmorStand|Mostruário de Armadura|Armor Stand|Recebe um Boneco de Treinamento com Luvas do Ladrão que sempre concedem itens de Tanque.
+Ascension|Ascensão|Ascension|Depois de 12s de combate, suas unidades recebem 35% de Amplificação de Dano.
+Augment19_Heartsteel_BigSolo|Grande Solo|Big Solo|Seus Biases do Heartsteel recebem 150% a mais de todos os efeitos do Heartsteel ativos. Recebe um Sett, um Kayn e um Ezreal.
+Augment19_Heartsteel_SmallSquad|Pequeno Esquadrão|Small Squad|Quando você colocar em campo 3 ou menos Campeões Heartsteel, os efeitos deles aumentarão em 125%. Recebe um Sett e um Ezreal.
+Augment19_Manager_ManagementTrack|Jornada Empresarial|Management Track|Recebe um Emblema de Empresário e uma Leona. Quando Campeões recebem bônus de Empresário, há 50% de chance de obter 1 de ouro. Após coletar 35 de ouro através da característica Empresário, recebe um Dr. Mundo e uma Armadura de Warmog.
+Augment19_Manager_ManagementTrackPlus|Jornada Empresarial+|Management Track+|Recebe um Emblema de Empresário e uma Leona. Quando Campeões recebem bônus de Empresário, há 50% de chance de obter 1 de ouro. Após coletar 25 de ouro através da característica Empresário, recebe um Dr. Mundo e uma Armadura de Warmog.
+Augment19_Manager_StakeholderMeeting|Gerenciamento de Investidores|Stakeholder Management|Recebe 2 casas de Empresário adicionais. Empresários posicionados em casas de Empresário recebem 10% de Vida máxima e 50% a mais de bônus de casas. Em 4 rodadas, recebe uma Leona e 2 Campeões Prodígio.
+Augment19_Manager_StakeholderMeetingLate|Gerenciamento de Investidores+|Stakeholder Management+|Recebe 2 casas de Empresário adicionais. Empresários posicionados em casas de Empresário recebem 10% de Vida máxima e 50% a mais de bônus de casas. Recebe uma Leona e 2 Campeões Prodígio.
+AugmentedPower|Poder Aprimorado|Augmented Power|Seu próximo Aprimoramento será um tier maior.
+BacklineBlueprint|Projeto da Retaguarda|Backline Blueprint|Recebe um Campeão de custo 3 (exceto Tanques) e um Emblema que corresponda à classe dele.
+BackupBows|Arcos Reserva|Backup Bows|Recebe um Arco Recurvo. Depois que seus Campeões atacarem 1000x, receberá mais 2.
+BandOfThieves|Bando de Ladrões|Band of Thieves|Recebe 1 Luvas do Ladrão.
+BandOfThievesII|Bando de Ladrões II|Band of Thieves II|Recebe 2 unidade(s) de Luvas do Ladrão. Depois de 5 combates entre jogadores, recebe mais uma.
+BandOfThievesIIPlus|Bando de Ladrões II+|Band of Thieves II+|Recebe 2 unidade(s) de Luvas do Ladrão. Depois de 5 combates entre jogadores, recebe mais uma.
+BandOfThievesIIPlusPlus|Bando de Ladrões II++|Band of Thieves II++|Recebe 2 unidade(s) de Luvas do Ladrão. Depois de 3 combates entre jogadores, recebe mais uma.
+BaronsLair|Covil do Barão|Baron's Lair|Recebe um item de Tanque aleatório. Depois de 8s de combate, sua equipe recebe 4% de Dano de Ataque e Poder de Habilidade adicionais por segundo pelo resto do combate. <Rules>TFT Paris Open, 2025</>
+BattleOfTheBands|Batalha das Bandas|Battle of the Bands|Se você tiver 2 ou mais Bandas ativas, sua equipe receberá 18% de Dano de Ataque e de Poder de Habilidade.
+BeltOverflow|Promoção de Cintos|Belt Overflow|Recebe 4 Cintos do Gigante. Seus Cintos do Gigante concedem +85 de Vida adicional.
+BeltSmith1|Fabricante de Cintos|Beltsmith|Recebe 1 item completo aleatório criado a partir do Cinto do Gigante.
+BeltSmith2|Fabricante de Cintos II|Beltsmith II|Recebe 1 item completo aleatório criado a partir do Cinto do Gigante imediatamente e mais um daqui a 1 rodada.
+BigGrabBag|Saco de Brindes Recheado|Big Grab Bag|Recebe 3 componentes aleatórios, 2 de ouro e 1 Reforjador.
+BirthdayPresent|Presente de Aniversário|Birthday Present|Recebe um Campeão de 2 Estrelas e 1 de ouro sempre que sobe de nível. O custo do Campeão é seu nível menos 4 (máximo: custo 5).
+BirthdayReunion|Festa de Aniversário|Birthday Reunion|Recebe um Campeão aleatório de custo 2 e 2 Estrela(s). No nível 6, recebe um componente de item aleatório. No nível 9, recebe um Campeão aleatório de custo 5 e 2 Estrela(s). <Rules>Tactician's Crown de Fábulas em Tinta, 2024</>
+BodyguardTraining|Treinamento de Guarda-costas|Bodyguard Training|Aliados recebem 15 de Armadura e Resistência Mágica, valor que aumenta em 2 por nível de jogador. <Rules>Campeonato Bugigangas e Engenhocas, 2022</>
+BonusGift|Presentes Adicionais|Bonus Gifts|Sempre que você abre um orbe de espólios, tem 35% de chance de receber um orbe de espólio cinza. Recebe 1 orbes de espólio cinza.
+BonusGiftPlus|Presentes Adicionais+|Bonus Gifts+|Sempre que você abre um orbe de espólios, tem 35% de chance de receber um orbe de espólio cinza. Recebe 2 orbes de espólio cinza.
+BoosterBox|Caixa de Impulso|Booster Box|Agora e no início dos próximos 2 Estágios, recebe um pacote de Campeões (pelo menos um holográfico garantido!).
+BoosterPack|Pacote de Reforço|Booster Pack|Recebe o equivalente a 12 de ouro em Campeões aleatórios. (Pelo menos um de custo 3 garantido!)
+BoosterPackPlus|Pacote de Reforço+|Booster Pack+|Recebe o equivalente a 18 de ouro em Campeões aleatórios. (Pelo menos um de custo 4 garantido!)
+BoosterPackPlusPlus|Pacote de Reforço++|Booster Pack++|Recebe o equivalente a 26 de ouro em Campeões aleatórios. (Pelo menos um de custo 5 garantido!)
+BoxingLessons|Aulas de Boxe|Boxing Lessons|Sua equipe recebe 30 de Vida para cada aliado que começar o combate na fileira da frente.
+BranchingOut|Quebrando Galhos|Branching Out|Recebe um Emblema aleatório.
+BranchingOutPlus|Quebrando Galhos+|Branching Out+|Recebe um Emblema aleatório e um Reforjador.
+BuildABud|Monte um Amigo|Build A Bud|Recebe um Campeão aleatório de custo 1 e 3 Estrela(s). Recebe 9 de ouro.
+BundleOShrooms|Pacote de Cogumelos II|Bundle o' Shrooms II|Recebe 11 cogumelos que concedem 1 atualização, 2 de EXP ou 3 de Vida de Estrategista. <rules>Cogumelos têm uma pequena chance de serem GIGANTES e concederem o dobro de espólios.</>
+BuriedTreasuresIII|Tesouros Enterrados III|Buried Treasures III|Agora e no início das próximas 6 rodadas, recebe um componente aleatório de item.
+CalculatedLoss|Derrota Planejada|Calculated Loss|Após perder um combate, recebe 2 de ouro e uma atualização gratuita da Loja.
+CalledShot|Jogada Anunciada|Called Shot|Ajusta seu Combo de Vitórias para +4. Recebe 4 de ouro.
+CallToChaos|Chamado ao Caos|Call To Chaos|Recebe uma recompensa poderosa e aleatória.
+CapitalGainsI|Ganhos de Capital|Capital Gains|Armazena ouro equivalente aos juros recebidos. Em 3-3, recebe ouro equivalente a 100% do ouro armazenado. Recebe 1 de ouro imediatamente.
+CapitalGainsII|Ganhos de Capital II|Capital Gains II|Armazena ouro equivalente aos juros recebidos. Em 3-3, recebe ouro equivalente a 125% do ouro armazenado. Recebe 3 de ouro imediatamente.
+CaretakersAlly|Aliado do Protetor|Caretaker's Ally|Recebe um Campeão aleatório de custo 2 imediatamente. Recebe o mesmo Campeão novamente sempre que sobe de nível.
+CaretakersFavor|Sorte do Protetor|Caretaker's Favor|Recebe uma Bigorna de Componente ao alcançar os níveis 5, 6, 7 e 8. <Rules>Bigornas de Componente oferecem 4 escolhas.</>
+CarveAPath|Abra o Caminho|Carve a Path|Recebe uma Espada G.p.C. Depois que seus Campeões causarem 65000 de Dano Físico, receberá mais 2.
+CasterApprentice|Aprendiz de Conjurador|Caster Apprentice|Recebe uma Lágrima da Deusa. Após 3 combates entre jogadores, recebe um Bastão Desnecessariamente Grande.
+CelestialBlessingI|Bênção Celestial|Celestial Blessing|Sua equipe recebe 12% de Vampirismo Universal. A cura excedente é convertida em um Escudo (máximo de 200 de Vida).
+CelestialBlessingII|Bênção Celestial II|Celestial Blessing II|Sua equipe recebe 18% de Vampirismo Universal. A cura excedente é convertida em um Escudo (máximo de 400 de Vida).
+CelestialBlessingIII|Bênção Celestial III|Celestial Blessing III|Sua equipe recebe 25% de Vampirismo Universal. A cura excedente é convertida em um Escudo (máximo de 1000 de Vida).
+ChaliceOfPowerAugment|Cálice do Poder|Chalice of Power|Recebe um Cálice do Poder, um item que concede 25% de Poder de Habilidade e 1 de Regeneração de Mana para o usuário e para aliados em até 2 casas na mesma fileira.
+ChampDelivery|Entrega de Campeão|Champ Delivery|Recebe 3 Campeões de custo 2. Após 6 rodadas, recebe mais 3.
+ChampDeliveryPlus|Entrega de Campeão+|Champ Delivery+|Recebe 3 Campeões de custo 3. Após 6 rodadas, recebe mais 3.
+ChampDeliveryPlusPlus|Entrega de Campeão++|Champ Delivery++|Recebe 3 Campeões de custo 4. Após 6 rodadas, recebe mais 3.
+ChampionAirdrop|Entrega Aérea de Campeão|Champion Airdrop|Recebe 3 Campeões de custo 2 agora e mais 3 depois de 5 rodadas. A cada entrega aérea, aumenta o intervalo entre rodadas e o número de Campeões em 1.
+CheatCode|Código de Trapaça|Cheat Code|Agora e no início de cada estágio, recebe um novo código de trapaça. Você receberá uma recompensa na primeira vez que executar a sequência exata de ações do código.
+CheatCodeGold|Código de Trapaça II|Cheat Code II|Agora e no início de cada estágio, recebe um novo código de trapaça. Você receberá uma recompensa na primeira vez que executar a sequência exata de ações do código.
+CheatCodePrismatic|Código de Trapaça III|Cheat Code III|Agora e no início de cada estágio, recebe um novo código de trapaça. Você receberá uma recompensa na primeira vez em que executar a sequência exata de ações do código.
+Choreographer19_DanceParty|Pista de Dança|Dance Party|Ao vencer um combate, cada Campeão sobrevivente tem 5% de chance de conceder 1 de ouro. A chance aumenta em 15% para cada Coreógrafo que você tem em campo. Recebe 2 Coreógrafos.
+Classical19_CombatAugment|Imortalizados no Teatro|Immortalized in Theater|Os primeiros 3 aliados a morrer em cada combate viram estátuas. Quando as estátuas morrem, elas Cativam inimigos adjacentes por 4s. Recebe uma Katarina e uma Renata Glasc.
+ClearMind|Mente Vazia|Clear Mind|Caso não existam Campeões na sua reserva no fim do combate entre jogadores, você receberá 3 de EXP.
+Cloning|Clonagem|Cloning|Após cada combate entre jogadores, recebe uma cópia de um Campeão aleatório em seu tabuleiro. <rules>Se você tiver menos de</> 3 <rules>Campeões únicos, poderá receber ouro em vez disso.</>
+ClutteredMind|Confusão Mental|Cluttered Mind|Recebe 4 Campeões de custo 1 imediatamente. Se sua reserva estiver cheia ao fim de um combate entre jogadores, você receberá 3 de EXP.
+CognitiveOverload|Sobrecarga Cognitiva|Cognitive Overload|Recebe 7 de ouro, 1 Campeão de custo 1 e 2 Estrela(s), 1 Campeão de custo 2, 2 Campeões de custo 3, 1 de EXP e 1 atualização(ões) da Loja.
+ComebackStory|Reviravolta|Comeback Story|Sua equipe recebe 4 de Vida e 0,4% de Velocidade de Ataque por ponto de Vida de jogador perdido.
+CommerceCore|Núcleo de Negócios|Commerce Core|Recebe 16 atualizações gratuitas da Loja imediatamente e 3 a cada rodada pelo resto da partida.
+ComponentQuest|Missão de Componente|Component Quest|Recebe um componente aleatório e 1 de ouro. Nas próximas 7x que você vencer um combate entre jogadores, receberá um componente aleatório diferente. Depois disso, receberá 1 de ouro.
+ConstructACompanion|Construção de Companheiro|Construct a Companion|O próximo Campeão de custo 1 que você comprar terá 3 Estrela(s). Recebe 2 de ouro.
+CookingPot|Panelinha|Cooking Pot|No início de cada rodada, todos os aliados equipados com um item de Frigideira ou Espátula concedem 70 de Vida permanente ao Campeão mais próximo. Recebe uma Frigideira.

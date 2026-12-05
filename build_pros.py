@@ -130,6 +130,19 @@ def unidades_mt():
     return {n.strip(): [t, float(a)] for n, t, a in re.findall(r"([^;]+?) ([SABCD]) (\d\.\d\d) [\d.]+", txt)}
 
 
+def aug_desc():
+    out = {}
+    for f in sorted(os.listdir(DP)):
+        if not f.startswith("augments_desc_"):
+            continue
+        for linha in open(os.path.join(DP, f), encoding="utf-8"):
+            partes = linha.rstrip("\n").split("|", 3)
+            if len(partes) == 4:
+                id_, pt, en, desc = partes
+                out[en] = [pt, desc, id_]
+    return out
+
+
 dados = {
     "academy": academy(),
     "augAc": tiers("augments_academy.txt"),
@@ -138,6 +151,7 @@ dados = {
     "itens": itens_tier(),
     "solo": sologesang(),
     "unMt": unidades_mt(),
+    "augDesc": aug_desc(),
 }
 html_path = os.path.join(PASTA, "site", "index.html")
 html = open(html_path, encoding="utf-8").read()
