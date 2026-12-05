@@ -283,6 +283,23 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .unit .st{color:#ffd76a;font-size:11px;letter-spacing:1px;text-shadow:0 1px 2px #000}
 .unit .nm2{background:rgba(0,0,0,.6);padding:1px 4px;border-radius:4px;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .unit .its{display:flex;gap:2px;margin-top:2px}
+.unit .trs{position:absolute;top:10%;left:0;right:0;display:flex;justify-content:center;gap:1px;pointer-events:none}
+.unit .trs img,.unit .trs em{width:13px;height:13px;border-radius:50%;background:rgba(0,0,0,.75);padding:1px;box-sizing:border-box;display:block}
+.unit .trs em{font:700 7px/11px Inter,sans-serif;font-style:normal;color:#e8efe9;text-align:center}
+.bslot .unit .trs{top:3px}
+.card .ctr{position:absolute;top:4px;left:5px;display:flex;flex-direction:column;gap:1px;font:600 10px Inter,sans-serif;text-shadow:0 1px 2px #000}
+.card .ctr span{display:flex;align-items:center;gap:3px;background:rgba(0,0,0,.55);border-radius:4px;padding:0 4px 0 1px;width:max-content}
+.card .ctr img,.card .ctr em{width:12px;height:12px;display:block}
+.card .ctr em{font:700 7px/12px Inter,sans-serif;font-style:normal}
+.a-sin{display:flex;flex-direction:column;gap:3px}
+.a-sin .sn{display:grid;grid-template-columns:18px 14px 1fr;align-items:center;gap:4px;font:600 11px Inter,sans-serif;color:#7f918b;background:rgba(255,255,255,.03);border-radius:6px;padding:2px 4px}
+.a-sin .sn.on{color:#f2e3b3;background:rgba(224,165,38,.14)}
+.a-sin .ic img,.a-sin .ic em{width:16px;height:16px;display:block;border-radius:50%;background:#000}
+.a-sin .ic em{font:700 7px/16px Inter,sans-serif;font-style:normal;text-align:center;color:#ccc}
+.a-sin .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a-sin .bp{grid-column:3;display:flex;gap:3px;font-size:9px}
+.a-sin .bp:empty{display:none}
+.a-sin .bp i{font-style:normal;opacity:.55}.a-sin .bp i.ok{opacity:1;color:#ffd76a}
 .unit .its i{width:12px;height:12px;border-radius:3px;background:#f0b43a;border:1px solid #000;display:block;overflow:hidden}
 .unit .its i img{width:100%;height:100%;display:block}
 .u1{background-color:#5b6670}.u2{background-color:#1f7a4a}.u3{background-color:#245f9e}.u4{background-color:#7a2f9e}.u5{background-color:#a77a12}
@@ -383,6 +400,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     </div>
     <div class="a-mid">
       <aside class="a-side">
+        <h4>Sinergias</h4><div class="a-sin" id="s-sin"></div>
         <h4>Encounter</h4><div id="s-enc" style="font-size:12px;line-height:1.3"></div>
         <h4>Itens</h4><div class="a-items" id="s-itens"></div><div class="a-cons" id="s-cons"></div>
         <p class="a-cons" style="margin:0">Arraste um item até a unidade.</p>
@@ -438,7 +456,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   </div>
 </section>
 <section class="band" id="s-rel" hidden style="padding-top:0"><div class="panel rep" id="s-relbox"></div></section>
-<section class="band" style="padding-top:0"><p class="nota">Odds do Set 19 pela <a href="https://www.metatft.com/tables">MetaTFT</a>: loja e pool, loot do stage 1 (Base e High), orbs, encounters e raridade do 2-1. Ouro: 0 no 1-2 (só posicionamento), +2 no 1-3, +2 no 1-4, +3 no 2-1, com juros. XP por nível pelo <a href="https://op.gg/pt/tft/game-guide/gold-xp">OP.GG</a>: nível 2 no 1-2, nível 3 no 1-3 e 4/6 de XP no 2-1. Os 7 adversários compram unidades de 1 custo aleatórias para gastar o pool. As rodadas PvE são sempre vencidas.</p></section>
+<section class="band" style="padding-top:0"><p class="nota">Odds do Set 19 pela <a href="https://www.metatft.com/tables">MetaTFT</a>: loja e pool, loot do stage 1 (Base e High), orbs, encounters e raridade do 2-1. Ouro: 0 no 1-2 (só posicionamento, sem loja; a loja abre no 1-3), +2 no 1-3, +2 no 1-4, +3 no 2-1, com juros. XP por nível pelo <a href="https://op.gg/pt/tft/game-guide/gold-xp">OP.GG</a>: nível 2 no 1-2, nível 3 no 1-3 e 4/6 de XP no 2-1. Os 7 adversários compram unidades de 1 custo aleatórias para gastar o pool. As rodadas PvE são sempre vencidas.</p></section>
 </div>
 
 <datalist id="lu"></datalist><datalist id="li"></datalist><datalist id="la"></datalist>
@@ -635,13 +653,14 @@ function filtrarBoards(){
 
 // ---------- desenho -----------------------------------------------------------
 // ---------- imagens (Data Dragon oficial da Riot) ---------------------------------
-const IMG={u:{},i:{},a:{},lista:[],ok:false};
+const IMG={u:{},i:{},a:{},t:{},lista:[],ok:false};
 async function carregarImagens(){
   try{
     const v=(await (await fetch("https://ddragon.leagueoflegends.com/api/versions.json")).json())[0];
     const base=`https://ddragon.leagueoflegends.com/cdn/${v}`;
     const get=f=>fetch(`${base}/data/en_US/${f}.json`).then(r=>r.json()).then(j=>j.data);
-    const [ch,it,au]=await Promise.all([get("tft-champion"),get("tft-item"),get("tft-augments")]);
+    const [ch,it,au,tr]=await Promise.all([get("tft-champion"),get("tft-item"),get("tft-augments"),get("tft-trait").catch(()=>({}))]);
+    for(const [k,x] of Object.entries(tr).sort(([a],[b])=>/19/.test(b)-/19/.test(a))) IMG.t[norm(x.name)]||=`${base}/img/tft-trait/${x.image.full}`;
     const set19=Object.entries(ch).filter(([k])=>/19/.test(k));
     const cont={}; set19.forEach(([,c])=>cont[c.name]=(cont[c.name]||0)+1);
     for(const [k,c] of set19){
@@ -857,6 +876,16 @@ const S_LOOTHIGH=[[25,3,0,5],[25,0,1,5],[20,0,1,4],[20,0,2,3],[10,5,0,3]];
 const S_PHIGH=0.1135;
 
 function mulberry(a){ return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const TR_UN={"Ahri":["K/DA","Choreographer"],"Akali (K/DA)":["K/DA"],"Akali (True Damage)":["True Damage","Freestyle"],"Alistar":["Country"],"Alune":["Heartsteel","Manager","Prodigy"],"Amumu":["Emo"],"Annie":["Ionic Spark","Arcanist","Juggernaut"],"Aphelios":["Heartsteel"],"Ashe":["Beach Pop","Swiftstriker"],"Aurora":["Ionic Spark","Renegade"],"Bard":["Jazz","Swiftstriker"],"Baron Nashor":["One Monster Band"],"Braum":["Illbeats","Juggernaut"],"Briar":["Ionic Spark","Slayer"],"Camille":["Rock","Slayer"],"Draven":["Illbeats","Trickshot"],"Dr. Mundo":["Record Mogul","Manager"],"Ekko":["True Damage","Juggernaut","Prodigy"],"Elise":["Ionic Spark","Frontman"],"Evelynn":["K/DA","Renegade"],"Ezreal":["Heartsteel","Encore"],"Galio":["Jazz","Frontman"],"Garen":["Synthwave","Choreographer"],"Gnar":["Pentakill","Trickshot"],"Gragas":["K/DA","Juggernaut"],"Graves":["Beach Pop","Renegade"],"Gwen":["Ionic Spark","Melodic Heart"],"Illaoi":["Illbeats","Frontman"],"Janna":["Windblessed","Gu Feng","Prodigy"],"Jax":["EDM","Bodyguard","Swiftstriker"],"Jhin":["Classical","Encore"],"Jinx":["Ionic Spark","Hitmaker"],"Kai'Sa":["K/DA","Trickshot"],"Karthus":["Pentakill","Arcanist"],"Katarina":["Classical","Slayer"],"Kayle":["Pentakill","Swiftstriker"],"Kayn":["Heartsteel","Slayer"],"Kennen":["True Damage","Bodyguard"],"Kobuko":["Hyperpop","Frontman"],"K'Sante":["Heartsteel","Bodyguard"],"Lee Sin":["Gu Feng"],"Leona":["K/DA","Bodyguard","Manager"],"Lillia":["K/DA","Bodyguard"],"Locke":["Rock","Swiftstriker"],"Lucian":["Jazz","Hitmaker","Encore"],"Lulu":["Hyperpop","Choreographer"],"Lux":["Ionic Spark","Prodigy"],"Malzahar":["Composer","Prodigy"],"Mel":["R&B","Arcanist"],"Miss Fortune":["8-Bit","Hitmaker"],"Mordekaiser":["Pentakill"],"Nasus":["Classical","Bodyguard"],"Neeko":["K/DA","Encore","Prodigy"],"Nidalee":["Mariachi","Choreographer"],"Nunu & Willump":["Disco","Frontman"],"Olaf":["Pentakill","Rock","Juggernaut"],"Pyke":["Rock","Renegade"],"Qiyana":["True Damage","Renegade"],"Rakan":["Boy Band","Choreographer"],"Rell":["R&B","Beat Master"],"Renata Glasc":["Classical","Choreographer"],"Renekton":["Beach Pop","Frontman"],"Samira":["Classical","Renegade","Trickshot"],"Senna":["True Damage","Hitmaker"],"Seraphine":["Indie"],"Sett":["Heartsteel","Frontman"],"Shyvana":["Ionic Spark","Frontman"],"Smeech":["Jazz","Slayer"],"Sona":["Producer","Collab"],"Swain":["Rock","Arcanist","Frontman"],"Syndra":["Beach Pop","Choreographer"],"Taliyah":["Beach Pop","Encore"],"Taric":["Beach Pop","Juggernaut"],"Teemo":["Hyperpop","Hype Man"],"Thresh":["Classical","Frontman"],"Tibbers":["Ionic Spark","Bodyguard"],"Tristana":["Hyperpop","Hitmaker"],"Twisted Fate":["Tango","Trickshot"],"Varus":["Rock","Encore"],"Vayne":["Rock","Trickshot"],"Vi":["EDM","Juggernaut"],"Viego":["Pentakill","Choreographer","Slayer"],"Vladimir":["Classical","Arcanist"],"Wukong":["Gu Feng"],"Xayah":["Gu Feng","Hitmaker"],"Yasuo":["True Damage","Slayer"],"Yone":["Heartsteel","Slayer"],"Yorick":["Pentakill","Juggernaut"],"Yunara":["Ionic Spark","Swiftstriker"],"Yuumi":["Illbeats","Encore"],"Zac":["Beach Pop","Juggernaut"],"Zeri":["Goth","Swiftstriker"],"Ziggs":["Hyperpop","Arcanist","Swiftstriker"],"Zoe":["Beach Pop","Arcanist"]};
+const TR_BP={"Arcanist":[2,4,6],"Bodyguard":[2,4,6],"Choreographer":[2,3,4,5],"Collab":[3,5],"Rock":[3,4,5,7],"EDM":[2],"Encore":[2,4],"Frontman":[2,4,6],"Hyperpop":[2,3,4,5],"Heartsteel":[1,3,5,7],"Gu Feng":[2,3,4],"Hitmaker":[2,4],"Illbeats":[2,3,4],"Ionic Spark":[3,5,7,10],"Jazz":[2,3,4],"Juggernaut":[2,4,6],"K/DA":[3,5,7,10,13,15,21],"Manager":[2,3,4],"Slayer":[2,4,6],"Pentakill":[3,5,7],"Prodigy":[2,3,4,5],"Renegade":[2,3,4,5],"R&B":[1,2],"Swiftstriker":[2,3,4,5],"Trickshot":[2,3,4],"True Damage":[3,5],"Classical":[2,4,6]};  // MetaTFT, Set 19.1b; traits únicas = 1
+for(const t of ["Freestyle", "Country", "Emo", "One Monster Band", "Record Mogul", "Synthwave", "Melodic Heart", "Windblessed", "Composer", "8-Bit", "Mariachi", "Disco", "Boy Band", "Beat Master", "Indie", "Rising Star", "Superstar", "Producer", "Hype Man", "Tango", "Goth"]) TR_BP[t]=[1];
+const trDe=n=>TR_UN[n]||TR_UN[String(n).replace(/ \(.*\)/,"")]||[];
+const trIco=t=>{ const u=IMG.t&&IMG.t[norm(t)]; return u?`<img src="${u}" alt="">`:`<em>${esc(t.replace(/[^A-Za-z0-9]/g,"").slice(0,2))}</em>`; };
+function sSinergias(){
+  const cont={}; for(const n of new Set(SM.board.map(u=>u.n))) for(const t of trDe(n)) cont[t]=(cont[t]||0)+1;
+  return Object.entries(cont).map(([t,n])=>{ const bp=TR_BP[t]||[]; return {t,n,bp,nivel:bp.filter(b=>n>=b).length}; })
+    .sort((a,b)=>(b.nivel>0)-(a.nivel>0)||b.nivel-a.nivel||b.n-a.n||a.t.localeCompare(b.t));
+}
 let SM=null;
 const custoDe=n=>+Object.keys(CUSTOS).find(c=>CUSTOS[c].includes(n));
 const pesoSorteio=(lista,r)=>{ let t=lista.reduce((s,x)=>s+x[0],0), v=r()*t; for(const x of lista){ v-=x[0]; if(v<=0) return x; } return lista[lista.length-1]; };
@@ -923,7 +952,8 @@ function sAvancar(){
   if(r>=2) sGanharXP(2);   // 1-2 nível 1, 1-3 nível 2, 1-4 nível 3
   // adversários compram
   for(let i=0;i<7;i++){ const q=1+Math.floor(SM.r()*2); for(let k=0;k<q;k++) sTirarPool(sAleatoria(1)); }
-  if(r<=3){ if(!SM.lock) sRolar(); sFeed(r===1?"Rodada 1-2: começa sem ouro. Venda o que cair do PvE para comprar da loja.":`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
+  if(r===1) sFeed("Rodada 1-2: sem loja e sem ouro. Posicione o que cair do PvE.");
+  if(r===2||r===3){ if(!SM.lock||!SM.shop.length) sRolar(); sFeed(`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
   if(r===4){ sColetarTudo(); sFeed(`Rodada 2-1: +${renda} gold${juros?` +${juros} de juros`:""}. Hora do augment.`); sAbrirAug(); }
 }
 
@@ -1155,8 +1185,8 @@ function sLivre(){ const ocup=new Set(SM.board.map(u=>u.pos)); for(const p of [2
 function sUnitHTML(u,key){
   const c=custoDe(u.n), url=IMG.u[norm(u.n)]?.url;
   const its=u.it.map(it=>{ const nome=typeof it==="number"?COMPLONGO[it]:it; const iu=IMG.i[norm(nome)]; return `<i title="${esc(typeof it==="number"?COMP[it][1]:it)}">${iu?`<img src="${iu}" alt="">`:""}</i>`; }).join("");
-  return `<div class="unit u${c}" data-u="${key}" title="${esc(u.n)}${u.it.length?" · "+esc(u.it.map(it=>typeof it==="number"?COMP[it][1]:it).join(", ")):""}" ${url?`style="background-image:url('${url}')"`:""}>
-    <span class="st">${"★".repeat(u.s)}</span><span class="nm2">${esc(u.n.replace(/ \(.*\)/,""))}</span>${u.it.length?`<span class="its">${its}</span>`:""}</div>`;
+  return `<div class="unit u${c}" data-u="${key}" title="${esc(u.n)}${trDe(u.n).length?" · "+esc(trDe(u.n).join(", ")):""}${u.it.length?" · "+esc(u.it.map(it=>typeof it==="number"?COMP[it][1]:it).join(", ")):""}" ${url?`style="background-image:url('${url}')"`:""}>
+    <span class="trs">${trDe(u.n).map(trIco).join("")}</span><span class="st">${"★".repeat(u.s)}</span><span class="nm2">${esc(u.n.replace(/ \(.*\)/,""))}</span>${u.it.length?`<span class="its">${its}</span>`:""}</div>`;
 }
 function sRender(){
   if(!SM) return;
@@ -1172,6 +1202,8 @@ function sRender(){
   const porPos={}; SM.board.forEach((u,i)=>porPos[u.pos]={u,i});
   let h=""; for(let r=0;r<4;r++){ h+=`<div class="hr">`; for(let c=0;c<7;c++){ const p=r*7+c, x=porPos[p]; h+=`<div class="hx2" data-drop="hex:${p}">${x?sUnitHTML(x.u,"b:"+x.i):""}</div>`; } h+=`</div>`; }
   $("#s-hex").innerHTML=h;
+  const sin=sSinergias();
+  $("#s-sin").innerHTML=sin.map(x=>`<div class="sn ${x.nivel?"on":""}" title="${esc(x.t)}: ${x.bp.length?x.bp.join(" / "):"sem breakpoint conhecido"}"><span class="ic">${trIco(x.t)}</span><b>${x.n}</b><span class="tn">${esc(x.t)}</span><span class="bp">${x.bp.length>1?x.bp.map(b=>`<i class="${x.n>=b?"ok":""}">${b}</i>`).join(""):""}</span></div>`).join("")||`<span class="a-cons">Coloque unidades no tabuleiro.</span>`;
   $("#s-bench").innerHTML=Array.from({length:9},(_,i)=>`<div class="bslot" data-drop="bench:${i}">${SM.bench[i]?sUnitHTML(SM.bench[i],"n:"+i):""}</div>`).join("");
   // combate, loot e encontro
   const luta=emLuta(); $("#s-luta").hidden=!luta; $("#s-hex").classList.toggle("travado",luta);
@@ -1193,10 +1225,10 @@ function sRenderResto(){
   $("#s-players").innerHTML=BOT.map((n,i)=>`<div class="pl ${i?"":"eu"}"><span>${esc(n)}</span><b>100</b><span class="hp"><i style="width:100%"></i></span></div>`).join("");
   $("#s-feed").innerHTML=SM.feed.slice(0,30).map(f=>`<div class="${f.c?"fl":""}"><b>${f.r}</b> · ${f.t}</div>`).join("");
   // loja
-  const naLoja=SM.ri>=1&&SM.ri<=3&&!SM.fim; const semAcao=false;
+  const naLoja=SM.ri>=2&&SM.ri<=3&&!SM.fim; const semAcao=false;   // 1-2 não tem loja
   $("#s-shop").innerHTML=SM.shop.map((n,i)=>{ if(!n||!naLoja) return `<button class="card vazio" disabled></button>`; const c=custoDe(n), url=IMG.u[norm(n)]?.url, par=sCopias(n)>0;
     return `<button class="card c${c} ${par?"par":""}" data-buy="${i}" ${SM.gold<c||semAcao?"disabled":""} aria-label="Comprar ${esc(n)} por ${c}">${url?`<span class="pic" style="background-image:url('${url}')"></span>`:`<span class="ini">${esc(n.slice(0,2))}</span>`}
-      <span class="rod"><span>${esc(n)}</span><span><i style="width:10px;height:10px;border-radius:50%;background:#e0a526;display:inline-block"></i>${c}</span></span></button>`; }).join("");
+      <span class="ctr">${trDe(n).map(t=>`<span>${trIco(t)}${esc(t)}</span>`).join("")}</span><span class="rod"><span>${esc(n)}</span><span><i style="width:10px;height:10px;border-radius:50%;background:#e0a526;display:inline-block"></i>${c}</span></span></button>`; }).join("");
   $("#s-rrtxt").textContent=SM.free?`Reroll grátis (${SM.free})`:"Reroll · 2";
   $("#s-reroll").disabled=!naLoja||semAcao||(!SM.free&&SM.gold<2); $("#s-xp").disabled=!naLoja||semAcao||SM.gold<4;
   $("#s-lock").setAttribute("aria-pressed",SM.lock?"true":"false"); $("#s-lock").textContent=SM.lock?"Loja travada":"Travar loja";
