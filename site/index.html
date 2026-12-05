@@ -351,6 +351,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .lbar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.lbar i{display:block;height:100%;background:#c2307a}
 .hexb.travado{opacity:.75;filter:saturate(.7)}
 .hexb.travado .unit{cursor:not-allowed}
+.toast.pend{cursor:pointer;min-height:30px;color:#fff}.toast.pend:disabled{opacity:.6;cursor:default}
 .toast{background:rgba(240,180,58,.15);border:1px solid #f0b43a;border-radius:99px;padding:4px 12px;font-size:12px}
 .augc2 .en{font-size:12px;color:#9fb3ad;margin-top:-6px}
 .augc2 .ds{font-size:14px;line-height:1.4;color:#dfe8e5;text-align:left}
@@ -386,7 +387,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
       </aside>
       <div class="a-field">
         <div class="loot" id="s-loot"></div>
-        <div class="luta" id="s-luta" hidden><b>Combate PvE <span id="s-lutat"></span></b><div class="lbar"><i id="s-lutabar"></i></div><span>Durante o combate dá para comprar, dar reroll, comprar XP e mexer no banco. O tabuleiro fica travado.</span></div>
+        <div class="luta" id="s-luta" hidden><b>Combate PvE <span id="s-lutat"></span></b><div class="lbar"><i id="s-lutabar"></i></div><span>Os drops caem durante a luta. Dá para vender do banco, comprar, dar reroll, comprar XP e mexer no banco. O tabuleiro fica travado.</span></div>
         <div class="a-cap" id="s-cap"></div>
         <div class="hexb" id="s-hex"></div>
         <div class="bench" id="s-bench"></div>
@@ -896,6 +897,7 @@ function sLog(tipo,d){ SM.log.push({tipo,r:S_ROUNDS[SM.ri],gold:SM.gold,ri:SM.ri
 function sNivelMax(){ return SM.lvl; }
 function sTodas(){ return [...SM.board,...SM.bench.filter(Boolean)]; }
 function bAdd(u,slot){ if(slot!=null&&slot>=0&&slot<9&&!SM.bench[slot]){ SM.bench[slot]=u; return true; } const i=SM.bench.indexOf(null); if(i<0) return false; SM.bench[i]=u; return true; }
+function sFariaUp(n){ return sTodas().filter(u=>u.n===n&&u.s===1).length>=2; }
 function bRem(u){ const i=SM.bench.indexOf(u); if(i>=0) SM.bench[i]=null; }
 const bCheio=()=>!SM.bench.includes(null);
 const emLuta=()=>SM&&SM.fase==="luta";
@@ -950,7 +952,7 @@ function sComprar(i){
   if(bCheio() && !virariaUp) return;
   const antes=sCopias(n);
   SM.gold-=c; SM.shop[i]=null; sTirarPool(n);
-  bAdd({n,s:1,it:[]}); sLog("compra",{n,c,copiasAntes:antes,goldDepois:SM.gold}); sJuntar(); sRender();
+  const nu={n,s:1,it:[]}; bAdd(nu)||SM.bench.push(nu); sLog("compra",{n,c,copiasAntes:antes,goldDepois:SM.gold,luta:emLuta()}); sJuntar(); SM.bench=SM.bench.slice(0,9); sRender();
 }
 function sVender(u){
   const c=custoDe(u.n); const valor=u.s===1?c:u.s===2?3*c-1:9*c-1;
@@ -958,7 +960,7 @@ function sVender(u){
   SM.board=SM.board.filter(x=>x!==u); bRem(u);
   SM.gold+=valor; SM.pool[u.n]=(SM.pool[u.n]||0)+(u.s===1?1:u.s===2?3:9);
   u.it.forEach(it=>SM.itens.push(it));
-  sLog("venda",{n:u.n,s:u.s,valor}); sRender();
+  sLog("venda",{n:u.n,s:u.s,valor,luta:emLuta()}); sRender();
 }
 function sReroll(){
   if(SM.ri===1) return;
@@ -985,7 +987,7 @@ function sEquipar(u){
 
 function sAbrirOrb(tipo){
   const r=SM.r, out=[];
-  const addU=(c,q=1)=>{ for(let i=0;i<q;i++){ const n=sAleatoria(c); sTirarPool(n); if(!bCheio()) { bAdd({n,s:1,it:[]}); out.push(n); } else { SM.gold+=c; out.push(`${n} (vendido, banco cheio)`); } } };
+  const addU=(c,q=1)=>{ for(let i=0;i<q;i++){ const n=sAleatoria(c); sTirarPool(n); if(!bCheio()||sFariaUp(n)) { bAdd({n,s:1,it:[]})||SM.bench.push({n,s:1,it:[]}); sJuntar(); SM.bench=SM.bench.slice(0,9); out.push(n); } else { SM.chao.push({n}); out.push(`${n} (esperando espaço no banco)`); } } };
   if(tipo==="S"){ const x=pesoSorteio([[48,"a"],[47,"b"],[1,"c"],[3,"d"],[1,"e"]],r)[1];
     if(x==="a") addU(1,2); else if(x==="b") addU(2); else if(x==="c"){ SM.gold+=2; SM.consum.push("Remover"); out.push("2 gold + Remover"); } else if(x==="d"){ SM.gold+=2; SM.consum.push("Reforger"); out.push("2 gold + Reforger"); } else { SM.consum.push("Lesser Duplicator"); out.push("Lesser Duplicator"); } }
   else { const x=pesoSorteio([[31,"a"],[33,"b"],[31,"c"],[2,"d"],[1,"e"],[2,"f"]],r)[1];
@@ -1003,12 +1005,17 @@ function sLutar(){
   }
   sLog("lutar",{board:SM.board.map(u=>u.n+u.s),vazio:SM.lvl-SM.board.length,gold:SM.gold});
   SM.fase="luta"; SM.lutaFim=Date.now()+10000; SM.itemSel=null;
+  // os drops caem ao longo da luta, conforme os monstros morrem
+  const ini=Date.now(); SM.lutaDrops=(SM.loot[SM.ri-1]||[]).map(d=>({d,t:ini+1500+SM.r()*7500})).sort((a,b)=>a.t-b.t);
+  SM.ultimoLoot=[]; SM.lootAte=0;
   sFeed(`Combate PvE ${S_ROUNDS[SM.ri]} começou.`);
   sRender(); sLutaTick();
 }
 let sLT=null;
 function sLutaTick(){ clearInterval(sLT);
   const tick=()=>{ if(!SM||SM.fase!=="luta"){ clearInterval(sLT); return; } const left=Math.max(0,SM.lutaFim-Date.now());
+    let caiu=false; while(SM.lutaDrops.length&&SM.lutaDrops[0].t<=Date.now()){ sDrop(SM.lutaDrops.shift().d); caiu=true; }
+    if(caiu){ sJuntar(); sRender(); }
     const el=$("#s-lutabar"); if(el) el.style.width=`${100-left/100}%`; const t=$("#s-lutat"); if(t) t.textContent=`${Math.ceil(left/1000)}s`;
     if(left<=0){ clearInterval(sLT); sFimLuta(); } };
   tick(); sLT=setInterval(tick,250); }
@@ -1016,11 +1023,16 @@ function sFimLuta(){
   if(!SM||SM.fase!=="luta") return; clearInterval(sLT);
   SM.fase="plan"; SM.lutas++;
   if(SM.enc==="Superstar" && SM.lutas%2===0 && !bCheio()){ sTirarPool(SM.ini); bAdd({n:SM.ini,s:1,it:[]}); sFeed(`Superstar: mais uma cópia de <b>${esc(SM.ini)}</b>.`,"loot"); }
-  const drops=SM.loot[SM.ri-1]||[]; const txt=[];
-  for(const d of drops){ if(d==="C"){ const k=Math.floor(SM.r()*8); SM.itens.push(k); txt.push(COMP[k][1]); } else { const o=sAbrirOrb(d); txt.push(`${d==="S"?"orb prata":"orb azul"} (${o.join(", ")})`); } }
-  sFeed(`PvE ${S_ROUNDS[SM.ri]} vencido. Loot: ${txt.map(esc).join(" · ")||"nada"}.`,"loot");
-  SM.ultimoLoot=txt; SM.lootAte=Date.now()+3500;
+  while(SM.lutaDrops.length) sDrop(SM.lutaDrops.shift().d);
+  sFeed(`PvE ${S_ROUNDS[SM.ri]} vencido.`);
+  SM.lootAte=Date.now()+3000;
   sJuntar(); sAvancar(); sRender();
+}
+function sDrop(d){
+  let t; if(d==="C"){ const k=Math.floor(SM.r()*8); SM.itens.push(k); t=COMP[k][1]; }
+  else { const o=sAbrirOrb(d); t=`${d==="S"?"Orb prata":"Orb azul"}: ${o.join(", ")}`; }
+  SM.ultimoLoot.push(t); SM.lootAte=Date.now()+600000;
+  sFeed(`Drop no combate: ${esc(t)}.`,"loot"); sLog("drop",{t});
 }
 function sColetar(i){
   const d=SM.chao.splice(i,1)[0]; if(!d) return;
@@ -1028,7 +1040,7 @@ function sColetar(i){
   else { const o=sAbrirOrb(d); sFeed(`${d==="S"?"Orb prata":"Orb azul"}: ${o.map(esc).join(", ")}.`,"loot"); }
   sJuntar(); sRender();
 }
-function sColetarTudo(){ while(SM.chao.length) sColetar(0); }
+function sColetarTudo(){ /* unidades esperando espaço continuam no chão até você pegar */ }
 
 // ---------- augment ----------
 function sAbrirAug(){
@@ -1089,11 +1101,14 @@ function sAvaliar(linhas){
     if(d.tipo==="item"){ const bis=sTodas().some(u=>(P.bis?.[u.n]||[]).includes(d.item)); const ta=P.itens?.ac?.[d.item];
       out.push({r:d.r,v:(bis||ta==="S")?"bom":"neutro",t:`Montou ${d.item} em ${d.n}${ta?` (Academy ${ta})`:""}${bis?": BIS de uma unidade sua":""}.`}); }
     if(d.tipo==="lutar" && d.vazio>0 && d.ri>=1) out.push({r:d.r,v:"ruim",t:`Lutou com ${d.vazio} espaço(s) vazio(s) no board.`});
-    if(d.tipo==="venda") out.push({r:d.r,v:"neutro",t:`Vendeu ${d.n}${d.s>1?` ${d.s}★`:""} por ${d.valor}.`});
+    if(d.tipo==="venda"){ const i=SM.log.indexOf(d); const depois=SM.log.slice(i+1).find(x=>x.ri===d.ri&&(x.tipo==="pegou"||x.tipo==="compra"));
+      out.push(d.luta&&depois?{r:d.r,v:"bom",t:`Vendeu ${d.n} durante o combate e usou o espaço/ouro para ${depois.tipo==="pegou"?"pegar":"comprar"} ${depois.n}.`}
+        :{r:d.r,v:"neutro",t:`Vendeu ${d.n}${d.s>1?` ${d.s}★`:""} por ${d.valor}${d.luta?" durante o combate":""}.`}); }
   }
   // oportunidades de desbloqueio
   const zig=sTodas().find(u=>u.n==="Ziggs"&&u.s>=2); if(zig && !SM.unl.has("Kobuko")) out.push({r:"1-4",v:"ruim",t:"Tinha Ziggs 2★ mas não lutou com item nele: perdeu o desbloqueio do Kobuko."});
   const ann=sTodas().find(u=>u.n==="Annie"&&u.s>=2); if(ann && !SM.unl.has("Tibbers")) out.push({r:"1-4",v:"ruim",t:"Tinha Annie 2★ mas não lutou com item nela: perdeu o desbloqueio do Tibbers."});
+  if(SM.chao.some(o=>o&&o.n)) out.push({r:"2-1",v:"ruim",t:`Deixou no chão: ${SM.chao.filter(o=>o&&o.n).map(o=>o.n).join(", ")}. Vender algo do banco durante a luta abriria espaço.`});
   if(SM.rerolls>0&&SM.rerolls<4) out.push({r:"1-4",v:"ruim",t:`Fez ${SM.rerolls} reroll(s): faltaram ${4-SM.rerolls} para desbloquear Seraphine.`});
   // augment
   const a=SM.aug; if(a?.pick){ const ts=a.vistos.map(n=>({n,...tierAug(n)})); const melhor=ts.reduce((m,x)=>x.v>m.v?x:m,ts[0]); const meu=ts.find(x=>x.n===a.pick);
@@ -1161,8 +1176,10 @@ function sRender(){
   $("#s-encchip").textContent=`Encontro: ${SM.enc}`;
   const em=$("#s-encmodal"); em.hidden=!SM.intro;
   if(SM.intro){ $("#s-encnome").textContent=SM.enc; $("#s-encdesc").textContent=S_ENCTXT[SM.enc]||""; $("#s-encganho").innerHTML=SM.encGanho.length?`Você começa com: <b>${SM.encGanho.map(esc).join(", ")}</b>`:""; $("#s-encok").textContent=SM.ri<=1?"Começar o 1-2":"Voltar"; }
-  if(SM.lootAte>Date.now()&&SM.ultimoLoot?.length){ $("#s-loot").innerHTML=SM.ultimoLoot.map(t=>`<span class="toast">${esc(t)}</span>`).join(""); clearTimeout(SM.toastT); SM.toastT=setTimeout(()=>{ if(SM.lootAte<=Date.now()) $("#s-loot").innerHTML=""; },SM.lootAte-Date.now()+50); return sRenderResto(); }
-  $("#s-loot").innerHTML=SM.chao.map((o,i)=>`<button class="orb ${o}" data-orb="${i}" title="${o==="S"?"Orb prata":o==="B"?"Orb azul":"Componente"}: clique para pegar" aria-label="Pegar ${o==="S"?"orb prata":o==="B"?"orb azul":"componente"}"></button>`).join("");
+  const toasts=(SM.lootAte>Date.now()?SM.ultimoLoot||[]:[]).map(t=>`<span class="toast">${esc(t)}</span>`).join("");
+  const pend=SM.chao.filter(o=>o&&o.n).map((o,i)=>`<button class="toast pend" data-pend="${SM.chao.indexOf(o)}" ${bCheio()&&!sFariaUp(o.n)?"disabled":""}>Pegar ${esc(o.n)}${bCheio()&&!sFariaUp(o.n)?" · libere espaço no banco":""}</button>`).join("");
+  $("#s-loot").innerHTML=toasts+pend;
+  if(toasts){ clearTimeout(SM.toastT); SM.toastT=setTimeout(()=>sRender(),Math.min(600000,SM.lootAte-Date.now()+50)); }
   sRenderResto();
 }
 function sRenderResto(){
@@ -1273,7 +1290,8 @@ $("#s-encok").addEventListener("click",()=>{ SM.intro=false; sRender(); });
 $("#s-encchip").addEventListener("click",()=>{ SM.intro=true; sRender(); });
 $("#s-lock").addEventListener("click",()=>{ SM.lock=!SM.lock; sRender(); });
 $("#s-novo").addEventListener("click",()=>{ sNovo(); $("#s-rel").hidden=true; sRender(); });
-$("#s-loot").addEventListener("click",e=>{ const b=e.target.closest("[data-orb]"); if(b) sColetar(+b.dataset.orb); });
+$("#s-loot").addEventListener("click",e=>{ const b=e.target.closest("[data-pend]"); if(!b) return; const i=+b.dataset.pend, o=SM.chao[i]; if(!o) return;
+  if(bCheio()&&!sFariaUp(o.n)) return; SM.chao.splice(i,1); bAdd({n:o.n,s:1,it:[]})||SM.bench.push({n:o.n,s:1,it:[]}); sJuntar(); SM.bench=SM.bench.slice(0,9); sFeed(`Pegou ${esc(o.n)}.`,"loot"); sLog("pegou",{n:o.n}); sRender(); });
 $("#s-augs").addEventListener("click",e=>{ const p=e.target.closest("[data-aug]"); if(p){ sEscolherAug(+p.dataset.aug); return; } const r=e.target.closest("[data-augr]"); if(r) sRerollAug(+r.dataset.augr); });
 
 // ---------- abas ----------
