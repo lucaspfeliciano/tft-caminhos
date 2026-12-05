@@ -247,47 +247,104 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .nav{display:flex;gap:6px;flex-wrap:wrap}
 .nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:600;background:var(--card)}
 .nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
-.sbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.rounds{display:flex;gap:4px}
-.rounds span{font:700 14px "Chakra Petch",Inter,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mut)}
-.rounds span.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.rounds span.ok{color:var(--ok);border-color:var(--ok)}
-.stat{font:700 22px "Chakra Petch",Inter,sans-serif}
-.stat small{font:500 12px Inter,sans-serif;color:var(--mut);margin-left:4px}
-.enc{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:8px 12px;font-size:14px;max-width:520px}
-.enc b{display:block}
-.sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding-top:0}
-@media(max-width:1000px){.sgrid{grid-template-columns:minmax(0,1fr)}}
-.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:76px}
-.uc{position:relative;width:86px;min-height:76px;border-radius:10px;border:1px solid var(--line);border-top:4px solid #8a8f94;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;font-size:12px;cursor:pointer;text-align:center;line-height:1.1}
-.uc.empty{border-style:dashed;border-top-width:1px;cursor:default;color:var(--mut)}
-.uc img.p{width:40px;height:40px;border-radius:8px;object-fit:cover}
-.uc .st{color:#e0a526;font-size:11px;letter-spacing:1px}
-.uc .its{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;font-size:10px;color:var(--mut)}
-.uc .x{position:absolute;top:2px;right:2px;border:0;background:none;min-height:0;padding:0 4px;color:var(--mut);font-size:15px}
-.uc.c1{border-top-color:#8a8f94}.uc.c2{border-top-color:#2e9e5b}.uc.c3{border-top-color:#2f7fd1}
-.uc.sel{outline:2px solid var(--acc)}
-.shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.shop button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-top:4px solid #8a8f94;font-size:14px}
-.shop button img{width:44px;height:44px;border-radius:8px;object-fit:cover}
-.shop button.c2{border-top-color:#2e9e5b}.shop button.c3{border-top-color:#2f7fd1}
-.shop button.vazio{opacity:.35;cursor:default}
-.shop button .g{font-size:12px;color:var(--mut)}
-.shop button.par{outline:2px solid #e0a526}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.acts button{min-height:44px;font-weight:600}
-.acts .go{background:var(--acc);color:#fff;border-color:var(--acc)}
-.ibar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;min-height:40px}
-.ibar button{min-height:36px;font-size:13px}
-.ibar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.feed{font-size:14px;display:grid;gap:4px;max-height:220px;overflow:auto}
-.feed div{border-left:3px solid var(--line);padding-left:8px}
-.feed div.loot{border-left-color:#e0a526}
-.augs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:700px){.augs{grid-template-columns:minmax(0,1fr)}.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.augc{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.augc img{width:56px;height:56px;border-radius:10px}
-.augc b{font-size:16px}
+.nota{font-size:13px;color:var(--mut)}
+/* ---------- arena ---------- */
+.arena{--h:clamp(44px,4.6vw,70px);position:relative;border-radius:18px;overflow:hidden;color:#e8efe9;
+  background:radial-gradient(120% 80% at 50% 35%,#1c3b34 0%,#10201d 55%,#0a1412 100%);border:1px solid #23413a;user-select:none;-webkit-user-select:none}
+.arena *{color:inherit}
+.a-top{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;background:rgba(0,0,0,.35);border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+.a-rounds{display:flex;gap:6px;align-items:center}
+.a-rounds span{display:grid;place-items:center;min-width:46px;height:30px;padding:0 6px;border-radius:7px;font:700 13px "Chakra Petch",Inter,sans-serif;background:rgba(255,255,255,.06);color:#9fb3ad}
+.a-rounds span small{font:500 10px Inter,sans-serif;margin-left:4px;opacity:.8}
+.a-rounds span.on{background:#c2307a;color:#fff}
+.a-rounds span.ok{color:#5fd39a}
+.a-timer{width:120px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.a-timer i{display:block;height:100%;background:#f0b43a;transition:width 1s linear}
+.a-mid{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:12px;padding:10px 12px 0}
+@media(max-width:1000px){.a-mid{grid-template-columns:minmax(0,1fr)}.a-side{order:3}}
+.a-side{display:flex;flex-direction:column;gap:8px}
+.a-side h4{margin:0;font:700 12px Inter,sans-serif;text-transform:none;color:#9fb3ad}
+.a-items{display:grid;grid-template-columns:repeat(3,40px);gap:6px}
+@media(max-width:1000px){.a-items{grid-template-columns:repeat(auto-fill,40px)}}
+.a-it{width:40px;height:40px;border-radius:8px;background:#21362f;border:1px solid #3b5c53;display:grid;place-items:center;font:700 10px Inter,sans-serif;text-align:center;line-height:1;cursor:grab;touch-action:none;padding:2px;overflow:hidden}
+.a-it img{width:100%;height:100%;border-radius:6px;object-fit:cover;pointer-events:none}
+.a-it.on{outline:2px solid #f0b43a}
+.a-cons{font-size:11px;color:#9fb3ad}
+.a-field{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+.a-cap{font:700 14px "Chakra Petch",Inter,sans-serif;background:rgba(0,0,0,.45);padding:3px 12px;border-radius:99px}
+.a-cap.cheio{color:#5fd39a}.a-cap.falta{color:#f0b43a}
+.hexb{display:grid;gap:4px}
+.hexb .hr{display:flex;gap:4px}
+.hexb .hr:nth-child(even){margin-left:calc(var(--h) / 2 + 2px)}
+.hexb .hr:nth-child(odd){margin-right:calc(var(--h) / 2 + 2px)}
+.hx2{width:var(--h);height:calc(var(--h) * 1.1);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:rgba(120,190,170,.13);position:relative;display:grid;place-items:center}
+.hx2.alvo{background:rgba(240,180,58,.35)}
+.unit{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:grab;touch-action:none;background-size:cover;background-position:center 20%;font:700 11px Inter,sans-serif;text-align:center;line-height:1.05}
+.unit .st{color:#ffd76a;font-size:11px;letter-spacing:1px;text-shadow:0 1px 2px #000}
+.unit .nm2{background:rgba(0,0,0,.6);padding:1px 4px;border-radius:4px;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unit .its{display:flex;gap:2px;margin-top:2px}
+.unit .its i{width:12px;height:12px;border-radius:3px;background:#f0b43a;border:1px solid #000;display:block;overflow:hidden}
+.unit .its i img{width:100%;height:100%;display:block}
+.u1{background-color:#5b6670}.u2{background-color:#1f7a4a}.u3{background-color:#245f9e}.u4{background-color:#7a2f9e}.u5{background-color:#a77a12}
+.bench{display:grid;grid-template-columns:repeat(9,calc(var(--h) * .92));gap:5px;padding:8px;background:rgba(0,0,0,.3);border-radius:12px}
+@media(max-width:700px){.bench{grid-template-columns:repeat(5,calc(var(--h) * .92))}}
+.bslot{height:calc(var(--h) * .92);border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.bslot .unit{border-radius:9px}
+.bslot.alvo{background:rgba(240,180,58,.3)}
+.loot{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:36px}
+.orb{width:36px;height:36px;border-radius:50%;border:0;padding:0;min-height:0;cursor:pointer;box-shadow:0 0 12px rgba(255,255,255,.35),inset -4px -6px 10px rgba(0,0,0,.35);animation:pulso 1.6s ease-in-out infinite}
+.orb.S{background:radial-gradient(circle at 35% 30%,#fff,#b9c3c8 45%,#6d7a80)}
+.orb.B{background:radial-gradient(circle at 35% 30%,#d6ecff,#3f8fe0 45%,#1d4f8a)}
+.orb.C{background:radial-gradient(circle at 35% 30%,#fff3c4,#e0a526 45%,#7a5a10);border-radius:10px}
+@keyframes pulso{50%{transform:translateY(-3px)}}
+.a-players{display:flex;flex-direction:column;gap:4px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;font-size:12px;background:rgba(0,0,0,.3);border-radius:8px;padding:4px 8px}
+.pl.eu{outline:1px solid #c2307a}
+.pl .hp{height:4px;grid-column:1/3;border-radius:99px;background:#2a3c37;overflow:hidden}.pl .hp i{display:block;height:100%;background:#5fd39a}
+.a-feed{font-size:12px;display:grid;gap:3px;max-height:200px;overflow:auto;color:#c5d3cf}
+.a-feed div{border-left:2px solid rgba(255,255,255,.15);padding-left:6px}
+.a-feed div.fl{border-left-color:#f0b43a}
+.a-hud{display:grid;grid-template-columns:200px minmax(0,1fr) 170px;gap:12px;align-items:end;padding:10px 12px 14px;background:linear-gradient(transparent,rgba(0,0,0,.55) 30%)}
+@media(max-width:1000px){.a-hud{grid-template-columns:minmax(0,1fr)}}
+.a-lvl{display:grid;gap:6px}
+.a-lvl .lv{display:flex;justify-content:space-between;font:700 15px "Chakra Petch",Inter,sans-serif}
+.xpbar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.xpbar i{display:block;height:100%;background:#4fa3ff}
+.hbtn{display:flex;justify-content:space-between;align-items:center;min-height:42px;border-radius:10px;border:1px solid #3b5c53;background:#18302a;font-weight:700;padding:0 12px}
+.hbtn kbd{font:700 11px Inter,sans-serif;background:rgba(255,255,255,.12);border-radius:4px;padding:1px 5px}
+.hbtn:disabled{opacity:.45}
+.a-shopw{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gold{font:700 20px "Chakra Petch",Inter,sans-serif;display:flex;align-items:center;gap:6px}
+.gold i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e0a526 50%,#8a6510);display:inline-block}
+.shop5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:820px}
+@media(max-width:700px){.shop5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;border-radius:10px;border:2px solid #6b7680;min-height:0;height:clamp(84px,7.5vw,112px);padding:0;overflow:hidden;background:#16241f;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;text-align:left}
+.card .pic{position:absolute;inset:0;background-size:cover;background-position:center 20%;opacity:.95}
+.card .ini{position:absolute;inset:0;display:grid;place-items:center;font:700 30px "Chakra Petch",Inter,sans-serif;opacity:.25}
+.card .rod{position:relative;display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85) 35%);font:700 13px Inter,sans-serif}
+.card .rod span:last-child{display:flex;align-items:center;gap:4px}
+.card.c1{border-color:#8a949c}.card.c2{border-color:#2fb36a}.card.c3{border-color:#3a8be0}
+.card.par{box-shadow:0 0 0 2px #f0b43a,0 0 16px rgba(240,180,58,.55)}
+.card.vazio{visibility:hidden}
+.card:disabled{filter:grayscale(.7) brightness(.7);cursor:default}
+.a-right{display:grid;gap:6px}
+.go2{min-height:48px;border-radius:10px;border:0;background:#c2307a;color:#fff;font-weight:700}
+.lock{min-height:36px;border-radius:10px;border:1px solid #3b5c53;background:#18302a;font-size:13px}
+.lock[aria-pressed=true]{background:#f0b43a;color:#1a1300}
+.sell-zone{outline:2px dashed #ff7b6e;outline-offset:4px;border-radius:12px}
+.modal{position:absolute;inset:0;background:rgba(5,10,9,.78);display:grid;place-items:center;padding:20px;z-index:5}
+.modal[hidden]{display:none}
+.mbox{width:min(980px,100%);display:grid;gap:14px;text-align:center}
+.mbox h3{margin:0;font:700 24px "Chakra Petch",Inter,sans-serif}
+.augs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.augs2{grid-template-columns:minmax(0,1fr)}}
+.augc2{border-radius:14px;border:2px solid #8a949c;background:linear-gradient(#1b2f2a,#0f1c19);padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:220px;justify-content:space-between}
+.augc2.Gold{border-color:#e0a526}.augc2.Prismatic{border-color:#c77dff;box-shadow:0 0 18px rgba(199,125,255,.35)}
+.augc2 img{width:72px;height:72px;border-radius:12px}
+.augc2 b{font-size:18px}
+.augc2 .pick{min-height:44px;width:100%;border-radius:10px;border:0;background:#c2307a;color:#fff;font-weight:700}
+.augc2 .rr{min-height:34px;border-radius:8px;border:1px solid #3b5c53;background:#18302a;font-size:13px}
+.ghost{position:fixed;pointer-events:none;z-index:50;width:64px;height:64px;border-radius:12px;opacity:.9;transform:translate(-50%,-50%);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* relatório */
 .rep{display:grid;gap:16px}
 .rep h3{margin:0 0 6px;font:700 18px "Chakra Petch",Inter,sans-serif}
 .dec{display:grid;grid-template-columns:auto 4em minmax(0,1fr);gap:4px 10px;font-size:14px;align-items:start}
@@ -296,50 +353,59 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .dec .r{color:var(--mut);font:700 13px "Chakra Petch",Inter,sans-serif;padding-top:2px}
 .linha{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
 .pct{height:10px;border-radius:99px;background:var(--hex);overflow:hidden}.pct i{display:block;height:100%;background:var(--acc)}
-.nota{font-size:13px;color:var(--mut)}
 </style>
 <div id="v-sim" hidden>
 <section class="band" style="padding-top:0">
-  <div class="panel">
-    <div class="sbar">
-      <div class="rounds" id="s-rounds"></div>
-      <div class="stat" id="s-gold"></div>
-      <div class="stat" id="s-lvl"></div>
-      <div class="enc" id="s-enc"></div>
-      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
-        <span class="mut" id="s-seed"></span>
-        <button id="s-novo">Nova simulação</button>
+  <div class="arena" id="arena">
+    <div class="a-top">
+      <div class="a-rounds" id="s-rounds"></div>
+      <div class="a-timer" id="s-timer" title="Tempo da rodada"><i></i></div>
+      <label class="mut" style="font-size:12px;color:#9fb3ad;display:flex;gap:6px;align-items:center"><input type="checkbox" id="s-timeron"> Timer 30s</label>
+      <span style="font-size:12px;color:#9fb3ad" id="s-seed"></span>
+      <button class="lock" id="s-novo">Nova simulação</button>
+    </div>
+    <div class="a-mid">
+      <aside class="a-side">
+        <h4>Encounter</h4><div id="s-enc" style="font-size:12px;line-height:1.3"></div>
+        <h4>Itens</h4><div class="a-items" id="s-itens"></div><div class="a-cons" id="s-cons"></div>
+        <p class="a-cons" style="margin:0">Arraste um item até a unidade.</p>
+      </aside>
+      <div class="a-field">
+        <div class="loot" id="s-loot"></div>
+        <div class="a-cap" id="s-cap"></div>
+        <div class="hexb" id="s-hex"></div>
+        <div class="bench" id="s-bench"></div>
+      </div>
+      <aside class="a-side">
+        <h4>Jogadores</h4><div class="a-players" id="s-players"></div>
+        <h4>O que aconteceu</h4><div class="a-feed" id="s-feed"></div>
+      </aside>
+    </div>
+    <div class="a-hud">
+      <div class="a-lvl">
+        <div class="lv"><span id="s-nivel"></span><span id="s-xptxt" style="font:500 12px Inter,sans-serif;color:#9fb3ad"></span></div>
+        <div class="xpbar"><i id="s-xpbar"></i></div>
+        <button class="hbtn" id="s-xp"><span>Comprar XP · 4</span><kbd>F</kbd></button>
+        <button class="hbtn" id="s-reroll"><span id="s-rrtxt">Reroll · 2</span><kbd>D</kbd></button>
+      </div>
+      <div class="a-shopw" id="s-shopw">
+        <div class="gold"><i></i><span id="s-gold"></span></div>
+        <div class="shop5" id="s-shop"></div>
+      </div>
+      <div class="a-right">
+        <button class="lock" id="s-lock" aria-pressed="false">Travar loja</button>
+        <button class="go2" id="s-lutar">Lutar</button>
+        <span style="font-size:11px;color:#9fb3ad">Atalhos: D reroll · F XP · E vende a unidade sob o mouse. Arraste unidade para a loja para vender.</span>
       </div>
     </div>
-  </div>
-</section>
-<section class="band sgrid" id="s-jogo">
-  <div class="panel">
-    <div class="res-head"><h2>Board</h2><span class="mut" id="s-boardn"></span></div>
-    <div class="slots" id="s-board"></div>
-    <h2 style="margin-top:16px">Banco</h2>
-    <div class="slots" id="s-bench"></div>
-    <div class="res-head" style="margin-top:16px"><h2>Itens</h2><span class="mut">Clique num item e depois numa unidade para equipar</span></div>
-    <div class="ibar" id="s-itens"></div>
-    <p class="nota" style="margin:10px 0 0">Clique numa unidade para mover entre banco e board. O × vende.</p>
-  </div>
-  <div class="panel" id="s-direita">
-    <div id="s-loja-box">
-      <div class="res-head"><h2>Loja</h2><span class="mut" id="s-lojainfo"></span></div>
-      <div class="shop" id="s-shop"></div>
-      <div class="acts">
-        <button id="s-reroll">Reroll (2)</button>
-        <button id="s-xp">Comprar XP (4)</button>
-        <button id="s-lutar" class="go">Lutar</button>
+    <div class="modal" id="s-augmodal" hidden>
+      <div class="mbox">
+        <h3>Escolha um augment</h3>
+        <span style="color:#9fb3ad" id="s-augrar"></span>
+        <div class="augs2" id="s-augs"></div>
+        <span style="color:#9fb3ad;font-size:13px">Os tiers ficam escondidos durante a escolha. O relatório mostra depois.</span>
       </div>
     </div>
-    <div id="s-aug-box" hidden>
-      <div class="res-head"><h2>Augment do 2-1</h2><span class="mut" id="s-augrar"></span></div>
-      <div class="augs" id="s-augs"></div>
-      <p class="nota">Os tiers ficam escondidos durante a escolha. O relatório mostra depois.</p>
-    </div>
-    <h3 style="margin:16px 0 6px;font-size:15px">O que aconteceu</h3>
-    <div class="feed" id="s-feed"></div>
   </div>
 </section>
 <section class="band" id="s-rel" hidden style="padding-top:0"><div class="panel rep" id="s-relbox"></div></section>
@@ -771,14 +837,14 @@ function sNovo(seed){
   const r=mulberry(seed);
   const pool={}; for(const c of [1,2,3]) for(const n of CUSTOS[c]) pool[n]=S_COPIAS[c];
   SM={seed,r,ri:0,gold:0,lvl:1,xp:0,board:[],bench:[],itens:[],consum:[],unl:new Set(),pool,shop:[],log:[],feed:[],
-      rerolls:0,free:0,itemSel:null,aug:null,augRerolls:3,fim:false,forcar:[],cheap:false};
+      rerolls:0,free:0,itemSel:null,aug:null,augRerolls:3,fim:false,forcar:[],cheap:false,lock:false,chao:[]};
   SM.enc=S_ENC[Math.floor(r()*S_ENC.length)];
   // adversários pegam a unidade inicial
   for(let i=0;i<7;i++) sTirarPool(sAleatoria(1));
   // unidade inicial
   const cIni = SM.enc==="2 Cost Start"?2 : SM.enc==="3 Cost Start"?3 : 1;
-  const ini=sAleatoria(cIni); sTirarPool(ini, SM.enc==="Upgraded Start"?3:1);
-  SM.board.push({n:ini,s:SM.enc==="Upgraded Start"?2:1,it:[]});
+  const ini=sAleatoria(cIni); SM.ini=ini; SM.lutas=0; sTirarPool(ini, SM.enc==="Upgraded Start"?3:1);
+  SM.board.push({n:ini,s:SM.enc==="Upgraded Start"?2:1,it:[],pos:24});
   if(SM.enc==="Component Anvils") for(let i=0;i<2;i++) SM.itens.push(Math.floor(r()*8));
   if(SM.enc==="Completed Item Anvil") SM.itens.push(REC[Math.floor(r()*REC.length)].nome);
   if(SM.enc==="Emblem Ensemble") for(let i=0;i<3;i++){ const e=ITEMCAT.Emblemas; SM.itens.push(e[Math.floor(r()*e.length)]); }
@@ -822,8 +888,8 @@ function sAvancar(){
   sGanharXP(2);
   // adversários compram
   for(let i=0;i<7;i++){ const q=1+Math.floor(SM.r()*2); for(let k=0;k<q;k++) sTirarPool(sAleatoria(1)); }
-  if(r<=3){ sRolar(); sFeed(`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
-  if(r===4){ sFeed(`Rodada 2-1: +${renda} gold${juros?` +${juros} de juros`:""}. Hora do augment.`); sAbrirAug(); }
+  if(r<=3){ if(!SM.lock) sRolar(); sFeed(`Rodada ${S_ROUNDS[r]}: +${renda} gold${juros?` +${juros} de juros`:""}.`); }
+  if(r===4){ sColetarTudo(); sFeed(`Rodada 2-1: +${renda} gold${juros?` +${juros} de juros`:""}. Hora do augment.`); sAbrirAug(); }
 }
 
 function sGanharXP(q){ SM.xp+=q; let need=()=>Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap?2:0)); while(SM.xp>=need()){ SM.xp-=need(); SM.lvl++; } }
@@ -836,8 +902,9 @@ function sJuntar(){
       for(const [n,us] of Object.entries(grupos)) if(us.length>=3){
         const tres=us.slice(0,3); const its=tres.flatMap(u=>u.it).slice(0,3);
         const noBoard=tres.some(u=>SM.board.includes(u));
+        const pos=(tres.find(u=>SM.board.includes(u))||{}).pos;
         SM.board=SM.board.filter(u=>!tres.includes(u)); SM.bench=SM.bench.filter(u=>!tres.includes(u));
-        const novo={n,s:st+1,it:its}; (noBoard?SM.board:SM.bench).push(novo);
+        const novo={n,s:st+1,it:its}; if(noBoard) novo.pos=pos; (noBoard?SM.board:SM.bench).push(novo);
         sFeed(`<b>${esc(n)}</b> virou ${st+1}★.`); sLog("upgrade",{n,s:st+1}); mudou=true; break;
       }
       if(mudou) break;
@@ -869,12 +936,6 @@ function sReroll(){
 }
 function sXP(){ if(SM.gold<4) return; SM.gold-=4; const l=SM.lvl; sGanharXP(4); sLog("xp",{nivel:SM.lvl,subiu:SM.lvl>l,goldDepois:SM.gold}); sRender(); }
 
-function sMover(u){
-  if(SM.itemSel!==null){ sEquipar(u); return; }
-  if(SM.board.includes(u)){ if(SM.bench.length<9){ SM.board=SM.board.filter(x=>x!==u); SM.bench.push(u); } }
-  else if(SM.board.length<SM.lvl){ SM.bench=SM.bench.filter(x=>x!==u); SM.board.push(u); }
-  sRender();
-}
 function sEquipar(u){
   const idx=SM.itemSel; const it=SM.itens[idx]; SM.itemSel=null;
   if(it===undefined){ sRender(); return; }
@@ -907,14 +968,20 @@ function sLutar(){
     if(["Taric","Zoe"].includes(u.n)&&u.it.length>=2&&!SM.unl.has("Ashe")){ SM.unl.add("Ashe"); SM.forcar.push("Ashe"); sFeed("Beach Pop com 2 itens: <b>Ashe</b> desbloqueada.","loot"); sLog("unlock",{n:"Ashe"}); }
   }
   sLog("lutar",{board:SM.board.map(u=>u.n+u.s),vazio:SM.lvl-SM.board.length,gold:SM.gold});
-  const drops=SM.loot[SM.ri-1]; const txt=[];
-  for(const d of drops){
-    if(d==="C"){ const k=Math.floor(SM.r()*8); SM.itens.push(k); txt.push(COMP[k][1]); }
-    else { const o=sAbrirOrb(d); txt.push(`${d==="S"?"Orb prata":"Orb azul"}: ${o.join(", ")}`); }
-  }
-  sFeed(`PvE ${S_ROUNDS[SM.ri]} vencido. Drop: ${txt.map(esc).join(" · ")||"nada"}.`,"loot");
-  sJuntar(); sAvancar(); sRender();
+  sColetarTudo();
+  SM.lutas++;
+  if(SM.enc==="Superstar" && SM.lutas%2===0 && SM.bench.length<9){ sTirarPool(SM.ini); SM.bench.push({n:SM.ini,s:1,it:[]}); sFeed(`Superstar: mais uma cópia de <b>${esc(SM.ini)}</b>.`,"loot"); sJuntar(); }
+  const drops=SM.loot[SM.ri-1]; SM.chao.push(...drops);
+  sFeed(`PvE ${S_ROUNDS[SM.ri]} vencido: ${drops.length} drop(s) no campo. Clique para pegar.`,"loot");
+  sAvancar(); sRender();
 }
+function sColetar(i){
+  const d=SM.chao.splice(i,1)[0]; if(!d) return;
+  if(d==="C"){ const k=Math.floor(SM.r()*8); SM.itens.push(k); sFeed(`Pegou ${esc(COMP[k][1])}.`,"loot"); }
+  else { const o=sAbrirOrb(d); sFeed(`${d==="S"?"Orb prata":"Orb azul"}: ${o.map(esc).join(", ")}.`,"loot"); }
+  sJuntar(); sRender();
+}
+function sColetarTudo(){ while(SM.chao.length) sColetar(0); }
 
 // ---------- augment ----------
 function sAbrirAug(){
@@ -1013,59 +1080,141 @@ function sRelatorio(){
   $("#s-rel").scrollIntoView({behavior:"smooth"});
 }
 
-// ---------- render ----------
-const sCard=(u,onde,i)=>{ const c=custoDe(u.n); const url=IMG.u[norm(u.n)]?.url;
-  return `<div class="uc c${c}" data-u="${onde}:${i}" title="${esc(u.n)}">${url?`<img class="p" src="${url}" alt="">`:""}<span class="st">${"★".repeat(u.s)}</span><b>${esc(u.n)}</b>
-    ${u.it.length?`<span class="its">${u.it.map(it=>typeof it==="number"?esc(COMP[it][1]):esc(it)).join(" · ")}</span>`:""}
-    ${SM.fim?"":`<button class="x" data-vend="${onde}:${i}" aria-label="Vender ${esc(u.n)}">×</button>`}</div>`; };
+// ---------- render (arena) ----------
+const S_ROUNDTIPO={"1-1":"enc","1-2":"PvE","1-3":"PvE","1-4":"PvE","2-1":"aug"};
+const BOT=["Você","Adversário 1","Adversário 2","Adversário 3","Adversário 4","Adversário 5","Adversário 6","Adversário 7"];
+function sLivre(){ const ocup=new Set(SM.board.map(u=>u.pos)); for(const p of [21,22,23,24,25,26,27,14,15,16,17,18,19,20,7,8,9,10,11,12,13,0,1,2,3,4,5,6]) if(!ocup.has(p)) return p; return -1; }
+function sUnitHTML(u,key){
+  const c=custoDe(u.n), url=IMG.u[norm(u.n)]?.url;
+  const its=u.it.map(it=>{ const nome=typeof it==="number"?COMPLONGO[it]:it; const iu=IMG.i[norm(nome)]; return `<i title="${esc(typeof it==="number"?COMP[it][1]:it)}">${iu?`<img src="${iu}" alt="">`:""}</i>`; }).join("");
+  return `<div class="unit u${c}" data-u="${key}" title="${esc(u.n)}${u.it.length?" · "+esc(u.it.map(it=>typeof it==="number"?COMP[it][1]:it).join(", ")):""}" ${url?`style="background-image:url('${url}')"`:""}>
+    <span class="st">${"★".repeat(u.s)}</span><span class="nm2">${esc(u.n.replace(/ \(.*\)/,""))}</span>${u.it.length?`<span class="its">${its}</span>`:""}</div>`;
+}
 function sRender(){
   if(!SM) return;
-  $("#s-rounds").innerHTML=S_ROUNDS.map((r,i)=>`<span class="${i===SM.ri?"on":i<SM.ri?"ok":""}">${r}</span>`).join("");
-  $("#s-gold").innerHTML=`${SM.gold}<small>gold</small>`;
-  const need=Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap?2:0));
-  $("#s-lvl").innerHTML=`Nv ${SM.lvl}<small>${SM.xp}/${need} XP</small>`;
-  $("#s-enc").innerHTML=`<b>${esc(SM.enc)}</b>${esc(S_ENCTXT[SM.enc]||"")}`;
+  $("#s-rounds").innerHTML=S_ROUNDS.map((r,i)=>`<span class="${i===SM.ri?"on":i<SM.ri?"ok":""}">${r}<small>${{enc:"encontro",PvE:"PvE",aug:"augment"}[S_ROUNDTIPO[r]]}</small></span>`).join("");
   $("#s-seed").textContent=`seed ${SM.seed}`;
-  $("#s-boardn").textContent=`${SM.board.length}/${SM.lvl}`;
-  $("#s-board").innerHTML=SM.board.map((u,i)=>sCard(u,"b",i)).join("")+Array(Math.max(0,SM.lvl-SM.board.length)).fill(`<div class="uc empty">vazio</div>`).join("");
-  $("#s-bench").innerHTML=SM.bench.map((u,i)=>sCard(u,"n",i)).join("")||`<span class="nota">Banco vazio</span>`;
+  $("#s-enc").innerHTML=`<b>${esc(SM.enc)}</b><br>${esc(S_ENCTXT[SM.enc]||"")}`;
+  $("#s-gold").textContent=SM.gold;
+  const need=Math.max(1,(S_XPNIVEL[SM.lvl]||99)-(SM.cheap?2:0));
+  $("#s-nivel").textContent=`Nível ${SM.lvl}`; $("#s-xptxt").textContent=`${SM.xp}/${need} XP`;
+  $("#s-xpbar").style.width=`${Math.min(100,100*SM.xp/need)}%`;
+  const cap=$("#s-cap"); cap.textContent=`${SM.board.length}/${SM.lvl}`; cap.className=`a-cap ${SM.board.length>=SM.lvl?"cheio":"falta"}`;
+  // tabuleiro
+  const porPos={}; SM.board.forEach((u,i)=>porPos[u.pos]={u,i});
+  let h=""; for(let r=0;r<4;r++){ h+=`<div class="hr">`; for(let c=0;c<7;c++){ const p=r*7+c, x=porPos[p]; h+=`<div class="hx2" data-drop="hex:${p}">${x?sUnitHTML(x.u,"b:"+x.i):""}</div>`; } h+=`</div>`; }
+  $("#s-hex").innerHTML=h;
+  $("#s-bench").innerHTML=Array.from({length:9},(_,i)=>`<div class="bslot" data-drop="bench:${i}">${SM.bench[i]?sUnitHTML(SM.bench[i],"n:"+i):""}</div>`).join("");
+  // loot no chão
+  $("#s-loot").innerHTML=SM.chao.map((o,i)=>`<button class="orb ${o}" data-orb="${i}" title="${o==="S"?"Orb prata":o==="B"?"Orb azul":"Componente"}: clique para pegar" aria-label="Pegar ${o==="S"?"orb prata":o==="B"?"orb azul":"componente"}"></button>`).join("");
+  // itens
   $("#s-itens").innerHTML=SM.itens.map((it,i)=>{ const nome=typeof it==="number"?COMP[it][1]:it; const url=IMG.i[norm(typeof it==="number"?COMPLONGO[it]:it)];
-    return `<button data-it="${i}" class="${SM.itemSel===i?"on":""}">${url?`<img class="ii" src="${url}" alt="">`:""}${esc(nome)}</button>`; }).join("")
-    + SM.consum.map(c=>`<span class="chip" style="padding-right:10px">${esc(c)}</span>`).join("") || `<span class="nota">Sem itens</span>`;
+    return `<div class="a-it ${SM.itemSel===i?"on":""}" data-it="${i}" title="${esc(nome)}">${url?`<img src="${url}" alt="">`:esc(nome.split(" ").map(w=>w[0]).join("").slice(0,3))}</div>`; }).join("") || `<span class="a-cons">Sem itens</span>`;
+  $("#s-cons").textContent=SM.consum.length?`Consumíveis: ${SM.consum.join(", ")}`:"";
+  // jogadores
+  $("#s-players").innerHTML=BOT.map((n,i)=>`<div class="pl ${i?"":"eu"}"><span>${esc(n)}</span><b>100</b><span class="hp"><i style="width:100%"></i></span></div>`).join("");
+  $("#s-feed").innerHTML=SM.feed.slice(0,30).map(f=>`<div class="${f.c?"fl":""}"><b>${f.r}</b> · ${f.t}</div>`).join("");
+  // loja
   const naLoja=SM.ri>=1&&SM.ri<=3&&!SM.fim;
-  $("#s-loja-box").hidden=!naLoja; $("#s-aug-box").hidden=!(SM.ri===4);
-  if(naLoja){
-    $("#s-lojainfo").textContent=`Nível ${SM.lvl}: ${SM.lvl<=2?"100% 1-custo":"75% 1 · 25% 2"}${SM.free?` · ${SM.free} reroll(s) grátis`:""} · ${SM.rerolls} reroll(s) feitos`;
-    $("#s-shop").innerHTML=SM.shop.map((n,i)=>{ if(!n) return `<button class="vazio" disabled>—</button>`; const c=custoDe(n); const url=IMG.u[norm(n)]?.url; const par=sCopias(n)>0;
-      return `<button class="c${c} ${par?"par":""}" data-buy="${i}" ${SM.gold<c?"disabled":""}>${url?`<img src="${url}" alt="">`:""}${esc(n)}<span class="g">${c} gold${par?" · par":""}</span></button>`; }).join("");
-    $("#s-reroll").textContent=SM.free?`Reroll grátis (${SM.free})`:"Reroll (2)";
-    $("#s-reroll").disabled=!SM.free&&SM.gold<2; $("#s-xp").disabled=SM.gold<4;
-    $("#s-lutar").textContent=`Lutar o PvE ${S_ROUNDS[SM.ri]}`;
-  }
-  if(SM.ri===4&&SM.aug){
-    const a=SM.aug; $("#s-augrar").textContent=`${RAR[a.rar]||a.rar} · ${SM.augRerolls} reroll(s)`;
-    $("#s-augs").innerHTML=a.opts.map((n,i)=>`<div class="augc">${iA(n).replace('class="ia"','')}<b>${esc(n)}</b>
-      ${a.pick?(a.pick===n?`<span class="tier S">escolhido</span>`:""):`<button data-aug="${i}" class="go" style="background:var(--acc);color:#fff;border-color:var(--acc)">Escolher</button>${a.rer[i]&&SM.augRerolls>0?`<button data-augr="${i}">Reroll</button>`:""}`}</div>`).join("");
-  }
-  $("#s-feed").innerHTML=SM.feed.map(f=>`<div class="${f.c}"><b>${f.r}</b> · ${f.t}</div>`).join("");
+  $("#s-shop").innerHTML=SM.shop.map((n,i)=>{ if(!n||!naLoja) return `<button class="card vazio" disabled></button>`; const c=custoDe(n), url=IMG.u[norm(n)]?.url, par=sCopias(n)>0;
+    return `<button class="card c${c} ${par?"par":""}" data-buy="${i}" ${SM.gold<c?"disabled":""} aria-label="Comprar ${esc(n)} por ${c}">${url?`<span class="pic" style="background-image:url('${url}')"></span>`:`<span class="ini">${esc(n.slice(0,2))}</span>`}
+      <span class="rod"><span>${esc(n)}</span><span><i style="width:10px;height:10px;border-radius:50%;background:#e0a526;display:inline-block"></i>${c}</span></span></button>`; }).join("");
+  $("#s-rrtxt").textContent=SM.free?`Reroll grátis (${SM.free})`:"Reroll · 2";
+  $("#s-reroll").disabled=!naLoja||(!SM.free&&SM.gold<2); $("#s-xp").disabled=!naLoja||SM.gold<4;
+  $("#s-lock").setAttribute("aria-pressed",SM.lock?"true":"false"); $("#s-lock").textContent=SM.lock?"Loja travada":"Travar loja";
+  $("#s-lutar").disabled=!naLoja; $("#s-lutar").textContent=naLoja?`Lutar o PvE ${S_ROUNDS[SM.ri]}`:SM.fim?"Fim do stage 1":"—";
+  // augment
+  const am=$("#s-augmodal"); am.hidden=!(SM.ri===4&&SM.aug&&!SM.aug.pick);
+  if(!am.hidden){ const a=SM.aug; $("#s-augrar").textContent=`${RAR[a.rar]||a.rar} · ${SM.augRerolls} reroll(s)`;
+    $("#s-augs").innerHTML=a.opts.map((n,i)=>{ const u=IMG.a[ak(n)]; return `<div class="augc2 ${a.rar}">${u?`<img src="${u}" alt="">`:""}<b>${esc(n)}</b>
+      <div style="display:grid;gap:6px;width:100%"><button class="pick" data-aug="${i}">Escolher</button>${a.rer[i]&&SM.augRerolls>0?`<button class="rr" data-augr="${i}">Reroll</button>`:""}</div></div>`; }).join(""); }
+  sTimer();
 }
+
+// ---------- timer ----------
+let sT=null, sTfim=0;
+function sTimer(){ const on=$("#s-timeron").checked, naLoja=SM&&SM.ri>=1&&SM.ri<=3&&!SM.fim; const bar=$("#s-timer i");
+  if(!on||!naLoja){ clearInterval(sT); sT=null; bar.style.width="0%"; return; }
+  if(sT && sTfim.r===SM.ri) return;
+  clearInterval(sT); sTfim={r:SM.ri,t:Date.now()+30000};
+  const tick=()=>{ const left=Math.max(0,sTfim.t-Date.now()); bar.style.width=`${left/300}%`; if(left<=0){ clearInterval(sT); sT=null; sLutar(); } };
+  tick(); sT=setInterval(tick,1000); }
+$("#s-timeron").addEventListener("change",()=>{ clearInterval(sT); sT=null; sTimer(); });
+
+// ---------- ações de posição ----------
+const sAchar=k=>{ const [o,i]=k.split(":"); return (o==="b"?SM.board:SM.bench)[+i]; };
+function sParaHex(u,pos){
+  const alvo=SM.board.find(x=>x.pos===pos); const noBoard=SM.board.includes(u);
+  if(alvo===u) return;
+  if(noBoard){ if(alvo) alvo.pos=u.pos; u.pos=pos; }
+  else { if(alvo){ SM.board=SM.board.filter(x=>x!==alvo); const bi=SM.bench.indexOf(u); SM.bench[bi]=alvo; delete alvo.pos; SM.board.push(u); u.pos=pos; }
+         else if(SM.board.length<SM.lvl){ SM.bench=SM.bench.filter(x=>x!==u); u.pos=pos; SM.board.push(u); } }
+  sRender();
+}
+function sParaBanco(u,slot){
+  if(SM.bench.includes(u)){ const i=SM.bench.indexOf(u); if(slot<SM.bench.length&&slot!==i){ [SM.bench[i],SM.bench[slot]]=[SM.bench[slot],SM.bench[i]]; } sRender(); return; }
+  if(SM.bench.length>=9) return; SM.board=SM.board.filter(x=>x!==u); delete u.pos; SM.bench.push(u); sRender();
+}
+
+// ---------- arrastar e soltar (pointer events: mouse e toque) ----------
+let sDrag=null, sHover=null;
+$("#arena").addEventListener("pointerdown",e=>{
+  if(!SM||SM.fim) return;
+  const u=e.target.closest("[data-u]"), it=e.target.closest("[data-it]");
+  if(!u&&!it) return;
+  sDrag={tipo:u?"u":"it",key:u?u.dataset.u:it.dataset.it,x:e.clientX,y:e.clientY,moveu:false,el:(u||it),g:null};
+});
+window.addEventListener("pointermove",e=>{
+  if(!sDrag) return;
+  if(!sDrag.moveu && Math.hypot(e.clientX-sDrag.x,e.clientY-sDrag.y)>6){
+    sDrag.moveu=true; const g=sDrag.el.cloneNode(true); g.className+=" ghost"; g.removeAttribute("data-u"); g.removeAttribute("data-it"); document.body.appendChild(g); sDrag.g=g;
+    if(sDrag.tipo==="u") $("#s-shopw").classList.add("sell-zone");
+  }
+  if(sDrag.moveu){ sDrag.g.style.left=e.clientX+"px"; sDrag.g.style.top=e.clientY+"px";
+    document.querySelectorAll(".alvo").forEach(x=>x.classList.remove("alvo"));
+    const t=document.elementFromPoint(e.clientX,e.clientY); const d=t&&(sDrag.tipo==="u"?t.closest("[data-drop]"):t.closest("[data-u]")); if(d) (d.closest("[data-drop]")||d).classList.add("alvo"); }
+});
+window.addEventListener("pointerup",e=>{
+  if(!sDrag) return; const d=sDrag; sDrag=null;
+  document.querySelectorAll(".alvo").forEach(x=>x.classList.remove("alvo")); $("#s-shopw").classList.remove("sell-zone");
+  if(d.g) d.g.remove();
+  if(!d.moveu){ // clique
+    if(d.tipo==="it"){ const i=+d.key; SM.itemSel=SM.itemSel===i?null:i; sRender(); return; }
+    const u=sAchar(d.key); if(!u) return;
+    if(SM.itemSel!==null){ sEquipar(u); return; }
+    if(SM.board.includes(u)) sParaBanco(u,SM.bench.length); else { const p=sLivre(); if(p>=0&&SM.board.length<SM.lvl) sParaHex(u,p); }
+    return; }
+  const t=document.elementFromPoint(e.clientX,e.clientY); if(!t) return;
+  if(d.tipo==="it"){ const alvo=t.closest("[data-u]"); if(alvo){ SM.itemSel=+d.key; sEquipar(sAchar(alvo.dataset.u)); } return; }
+  const u=sAchar(d.key); if(!u) return;
+  if(t.closest("#s-shopw")){ sVender(u); return; }
+  const drop=t.closest("[data-drop]"); if(!drop) return;
+  const [tipo,v]=drop.dataset.drop.split(":");
+  if(tipo==="hex") sParaHex(u,+v); else sParaBanco(u,+v);
+});
+$("#arena").addEventListener("pointerover",e=>{ const u=e.target.closest("[data-u]"); sHover=u?u.dataset.u:null; });
+document.addEventListener("keydown",e=>{
+  if(location.hash!=="#simulador"||!SM||SM.fim||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k=e.key.toLowerCase();
+  if(k==="d"){ e.preventDefault(); if(!$("#s-reroll").disabled) sReroll(); }
+  if(k==="f"){ e.preventDefault(); if(!$("#s-xp").disabled) sXP(); }
+  if(k==="e"&&sHover){ e.preventDefault(); const u=sAchar(sHover); if(u){ sHover=null; sVender(u); } }
+});
 
 // eventos do simulador
 $("#s-shop").addEventListener("click",e=>{ const b=e.target.closest("[data-buy]"); if(b) sComprar(+b.dataset.buy); });
 $("#s-reroll").addEventListener("click",sReroll);
 $("#s-xp").addEventListener("click",sXP);
 $("#s-lutar").addEventListener("click",sLutar);
+$("#s-lock").addEventListener("click",()=>{ SM.lock=!SM.lock; sRender(); });
 $("#s-novo").addEventListener("click",()=>{ sNovo(); $("#s-rel").hidden=true; sRender(); });
-$("#s-itens").addEventListener("click",e=>{ const b=e.target.closest("[data-it]"); if(!b) return; const i=+b.dataset.it; SM.itemSel=SM.itemSel===i?null:i; sRender(); });
-const sAchar=k=>{ const [o,i]=k.split(":"); return (o==="b"?SM.board:SM.bench)[+i]; };
-["#s-board","#s-bench"].forEach(id=>$(id).addEventListener("click",e=>{ if(SM.fim) return;
-  const v=e.target.closest("[data-vend]"); if(v){ e.stopPropagation(); sVender(sAchar(v.dataset.vend)); return; }
-  const c=e.target.closest("[data-u]"); if(c) sMover(sAchar(c.dataset.u)); }));
+$("#s-loot").addEventListener("click",e=>{ const b=e.target.closest("[data-orb]"); if(b) sColetar(+b.dataset.orb); });
 $("#s-augs").addEventListener("click",e=>{ const p=e.target.closest("[data-aug]"); if(p){ sEscolherAug(+p.dataset.aug); return; } const r=e.target.closest("[data-augr]"); if(r) sRerollAug(+r.dataset.augr); });
 
 // ---------- abas ----------
 function rota(){ const sim=location.hash==="#simulador";
   $("header h1").textContent=sim?"Simulador de stage 1":"Caminhos do board";
+  $("#fonte").style.display=sim?"none":""; $("header h1").style.fontSize=sim?"30px":"";
   $("header h1+p").textContent=sim?"Jogue do 1-1 ao augment do 2-1 com as odds reais do Set 19. No fim, o relatório avalia cada decisão e mostra a linha mais provável.":"Monte o board e os itens que você tem. A página cruza com as comps dos pros e, quando houver coleta, com boards reais de Challenger/GM.";
   $("#v-cam").hidden=sim; $("#v-sim").hidden=!sim;
   document.querySelectorAll(".nav a").forEach(a=>a.setAttribute("aria-current",(a.getAttribute("href")==="#simulador")===sim?"page":"false"));
