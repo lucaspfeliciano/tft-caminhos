@@ -2,11 +2,11 @@ name: Coletar partidas e publicar
 
 on:
   schedule:
-    - cron: "17 7 * * *"   # todo dia às 04:17 de Brasília
+    - cron: "17 1,7,13,19 * * *"   # a cada 6h (22:17, 04:17, 10:17 e 16:17 de Brasília)
   workflow_dispatch:        # botão "Run workflow" para rodar na hora
 
 permissions:
-  contents: read
+  contents: write   # backup semanal do banco como release
   pages: write
   id-token: write
 
@@ -34,12 +34,19 @@ jobs:
           key: tftdb-${{ github.run_id }}
           restore-keys: tftdb-
 
+      - name: Recuperar backup se o cache sumiu
+        if: hashFiles('tft.db') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download banco -p tft.db.gz 2>/dev/null && gunzip tft.db.gz && echo "::notice::Banco recuperado do backup" || echo "Sem backup ainda"
+
       - name: Coletar
         id: coleta
         continue-on-error: true
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
-        run: python coletor.py --partidas 10 --max-minutos 300
+        run: python coletor.py --partidas 20 --max-minutos 300
 
       - name: Salvar banco
         if: always() && hashFiles('tft.db') != ''
@@ -47,6 +54,17 @@ jobs:
         with:
           path: tft.db
           key: tftdb-${{ github.run_id }}
+
+      - name: Backup semanal do banco (domingo, 1ª execução)
+        if: always() && hashFiles('tft.db') != '' && github.event_name == 'schedule' && github.event.schedule == '17 1,7,13,19 * * *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%u)" = "7" ] && [ "$(date -u +%H)" -lt 6 ]; then
+            gzip -k tft.db
+            gh release view banco >/dev/null 2>&1 || gh release create banco --title "Backup do banco" --notes "Cópia semanal do tft.db (gerada pelo workflow)."
+            gh release upload banco tft.db.gz --clobber
+          fi
 
       - name: Exportar dados e montar o site
         run: |

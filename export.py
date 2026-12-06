@@ -28,6 +28,8 @@ class Indice:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dias", type=int)
+    ap.add_argument("--max-partidas", type=int, default=15000,
+                    help="só as N partidas mais recentes, para o dados.json não pesar no navegador")
     ap.add_argument("--saida", default=os.path.join(PASTA, "dados.json"))
     args = ap.parse_args()
 
@@ -37,6 +39,9 @@ def main():
     if args.dias:
         filtro += " AND p.data_ms >= ?"
         params.append(int((time.time() - args.dias * 86400) * 1000))
+
+    filtro += f" AND p.match_id IN (SELECT match_id FROM partidas p WHERE {filtro} ORDER BY data_ms DESC LIMIT ?)"
+    params = params + params + [args.max_partidas]
 
     U, I, A, T = Indice(), Indice(), Indice(), Indice()
     unidades = {}
