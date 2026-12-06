@@ -259,7 +259,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .a-rounds span.ok{color:#5fd39a}
 .a-timer{width:120px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .a-timer i{display:block;height:100%;background:#f0b43a;transition:width 1s linear}
-.a-mid{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:12px;padding:10px 12px 0}
+.a-mid{display:grid;grid-template-columns:180px minmax(0,1fr) 190px;gap:12px;padding:10px 12px 0}
 @media(max-width:1000px){.a-mid{grid-template-columns:minmax(0,1fr)}.a-side{order:3}}
 .a-side{display:flex;flex-direction:column;gap:8px}
 .a-side h4{margin:0;font:700 12px Inter,sans-serif;text-transform:none;color:#9fb3ad}
@@ -291,15 +291,20 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .card .ctr span{display:flex;align-items:center;gap:3px;background:rgba(0,0,0,.55);border-radius:4px;padding:0 4px 0 1px;width:max-content}
 .card .ctr img,.card .ctr em{width:12px;height:12px;display:block}
 .card .ctr em{font:700 7px/12px Inter,sans-serif;font-style:normal}
-.a-sin{display:flex;flex-direction:column;gap:3px}
-.a-sin .sn{display:grid;grid-template-columns:18px 14px 1fr;align-items:center;gap:4px;font:600 11px Inter,sans-serif;color:#7f918b;background:rgba(255,255,255,.03);border-radius:6px;padding:2px 4px}
-.a-sin .sn.on{color:#f2e3b3;background:rgba(224,165,38,.14)}
-.a-sin .ic img,.a-sin .ic em{width:16px;height:16px;display:block;border-radius:50%;background:#000}
-.a-sin .ic em{font:700 7px/16px Inter,sans-serif;font-style:normal;text-align:center;color:#ccc}
+.a-sin{display:flex;flex-direction:column;gap:4px}
+.a-sin .sn{display:flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;color:#8c9a95;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.15));border-radius:6px;padding:3px 6px 3px 3px}
+.a-sin .hx3{flex:none;width:26px;height:29px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#3a4441;display:grid;place-items:center}
+.a-sin .hx3 img{width:17px;height:17px;display:block;filter:brightness(.75)}
+.a-sin .hx3 em{font:700 9px Inter,sans-serif;font-style:normal;color:#cfd8d4}
+.a-sin .sn.bronze .hx3{background:#a0643c}.a-sin .sn.prata .hx3{background:#a9b6bc}.a-sin .sn.ouro .hx3{background:#e2b43c}.a-sin .sn.uni .hx3{background:linear-gradient(135deg,#7fe3ff,#d48cff,#ffe08a)}
+.a-sin .sn:is(.bronze,.prata,.ouro,.uni){color:#eef2ef}
+.a-sin .sn:is(.bronze,.prata,.ouro,.uni) .hx3 img{filter:brightness(0)}
+.a-sin .sd{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.15}
 .a-sin .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.a-sin .bp{grid-column:3;display:flex;gap:3px;font-size:9px}
+.a-sin .bp{font-size:10px;color:#7f918b;display:flex;gap:3px;align-items:center}
 .a-sin .bp:empty{display:none}
-.a-sin .bp i{font-style:normal;opacity:.55}.a-sin .bp i.ok{opacity:1;color:#ffd76a}
+.a-sin .bp i{font-style:normal}.a-sin .bp i.ok{color:#fff;font-weight:800}.a-sin .bp s{text-decoration:none;opacity:.6}
+.a-sin .nn{flex:none;min-width:20px;height:20px;border-radius:5px;background:rgba(0,0,0,.6);display:grid;place-items:center;font:800 13px Inter,sans-serif;color:#fff}
 .unit .its i{width:12px;height:12px;border-radius:3px;background:#f0b43a;border:1px solid #000;display:block;overflow:hidden}
 .unit .its i img{width:100%;height:100%;display:block}
 .u1{background-color:#5b6670}.u2{background-color:#1f7a4a}.u3{background-color:#245f9e}.u4{background-color:#7a2f9e}.u5{background-color:#a77a12}
@@ -978,14 +983,17 @@ function sJuntar(){
   }
 }
 
-function sComprar(i){
+function sComprar(i,destino){
   const n=SM.shop[i]; if(!n) return; const c=custoDe(n);
   if(SM.gold<c){ return; }
   const virariaUp = sTodas().filter(u=>u.n===n&&u.s===1).length>=2;
   if(bCheio() && !virariaUp) return;
   const antes=sCopias(n);
   SM.gold-=c; SM.shop[i]=null; sTirarPool(n);
-  const nu={n,s:1,it:[]}; bAdd(nu)||SM.bench.push(nu); sLog("compra",{n,c,copiasAntes:antes,goldDepois:SM.gold,luta:emLuta()}); sJuntar(); SM.bench=SM.bench.slice(0,9); sRender();
+  const [dt,dv]=(destino||"").split(":");
+  const nu={n,s:1,it:[]}; bAdd(nu,dt==="bench"?+dv:null)||SM.bench.push(nu); sLog("compra",{n,c,copiasAntes:antes,goldDepois:SM.gold,luta:emLuta()}); sJuntar(); SM.bench=SM.bench.slice(0,9);
+  if(dt==="hex"&&SM.bench.includes(nu)&&!emLuta()) sParaHex(nu,+dv);
+  sRender();
 }
 function sVender(u){
   const c=custoDe(u.n); const valor=u.s===1?c:u.s===2?3*c-1:9*c-1;
@@ -1077,10 +1085,12 @@ function sColetar(i){
 function sColetarTudo(){ /* unidades esperando espaço continuam no chão até você pegar */ }
 
 // ---------- augment ----------
+// augments que podem aparecer no 2-1 (MetaTFT, campo rounds; dados_pros/augments_21_metatft.txt)
+const A21={"Gold":["Advanced Loan","All That Shimmers","Armed and Generous","Armor Stand","Backline Blueprint","Blind Box II","Bodyguard Training","Bonus Gifts","Booster Pack","Bundle o' Shrooms II","Calculated Loss","Capital Gains II","Champion Airdrop","Cheat Code II","Clear Mind","Cluttered Mind","Gold Destiny","Double Trouble","Early Learnings","Electrocharge II","Epoch","Frontline Foundation","Hard Bargain","Hustler","Investment Strategy","Late Game Scaling","Money Hungry","NO SCOUT NO PIVOT","Patient Study","Piñata","Sacrificial Dummy","Stats On Stats II","Zz'Rot Portal","Espresso","Time Skip","Trade Sector","Worth the Wait","Birthday Reunion","Caretaker's Favor","Cooking Pot","Cry Me A River","Heart of Steel","Heroic Grab Bag","Infinity Protection","Legion Of Threes","Pandora's Items II","Portable Forge","Promised Protection","Replication","Salvage Bin","Seraphim's Staff","Slammin'","Solo Leveling","Solo Plate","Speedy Double Kill","Spirit Of Redemption","Spreading Roots","U.R.F","Warpath","Woven Magic","Tibbers! I Can't See the Stage","Lifeguard on Duty","Deathbringer","Rock All Nite","reroll.exe","Big Solo","Small Squad","Forever Burning Brighter","Light up the Sky","Dig on This","Star Power","Gathering Storm","High Rolling","Death by a Thousand Cuts","Immortalized in Theater"],"Prismatic":["Birthday Present","Booster Box","Build A Bud","Cheat Code III","Cloning","Comeback Story","Cursed Crown","Prismatic Destiny","Going Long","Hedge Fund","Investment Strategy II","Level Up!","Prismatic Ticket","Shopping Spree","Star of the Show","Upward Mobility","Worth the Wait II","Band of Thieves II","Buried Treasures III","Component Quest","Deadlier Blades","Deadlier Caps","Flexible","Forged In Strength","Golden Gamble","Living Forge","Lucky Gloves","Expected Unexpectedness","Pandora's Items III","Radiant Relics","Shimmerscale Essence","Tactician's Kitchen","The Trait Tree","Trait Ladder","We Stick Together","Arcanist Crown","Choreographer Crown","Rock Crown","Heartsteel Crown","Heartsteel Prismatic Tour","Hitmaker Crown","Illbeats Crown","Ionic Spark Crown","Ionic Spark Prismatic Tour","Jazz Crown","K/DA Crown","K/DA Prismatic Tour","Slayer Crown","Beach Pop Crown","Unearthed Treasure","Pentakill Crown","Pentakill Prismatic Tour","Renegade Crown","Swiftstriker Crown","True Damage Crown","Pain into Passion","Classical Crown"],"Silver":["Blind Box","Branching Out","Bundle o' Shrooms","Called Shot","Capital Gains","Caretaker's Ally","Champ Delivery","Cheat Code","Cognitive Tax","Crit Rune","Silver Destiny","Electrocharge","3/4 Time","Future Focused","Good For Something","Keeping Tempo","Kick Start","Kingslayer","Loaded Dice","One Twos Three","Pandora's Bench","Patience Is A Virtue","Quick Streaks","Silver Spoon","Slice of Life","Stats On Stats","World Tour","Young and Wild and Free","Backup Bows","Band of Thieves","Carve a Path","Crafted Crafting","Expedition","Extra Buckles","Flowing Tears","Iron Assets","Item Grab Bag","Latent Forge","Slightly Magic Roll","Pandora's Items","Team Building","The Tower","Bite Marks","He's Electric","Dancin' n' Prancin'","Axe Crescendo","Punch Line"]};
 function sAbrirAug(){
   let rar = {"Golden Prelude":"Gold","Golden Gala":"Gold","Prismatic Opener":"Prismatic","Prismatic Party":"Prismatic","Prismatic Tour":"Prismatic","Augment Crescendo":"Silver"}[SM.enc];
   if(!rar){ const v=SM.r(); rar=v<.26?"Silver":v<.91?"Gold":"Prismatic"; }
-  const lista=Object.values((P.augAc||{})[rar]||{}).flat();
+  const lista=(A21[rar]||[]).filter(n=>!/Prismatic Tour$/.test(n)||SM.enc==="Prismatic Tour");   // "<trait> Prismatic Tour" só com o encontro Prismatic Tour
   const opts=[]; while(opts.length<3 && lista.length){ const n=lista[Math.floor(SM.r()*lista.length)]; if(!opts.includes(n)) opts.push(n); }
   SM.aug={rar,lista,opts,rer:[1,1,1],vistos:[...opts]};
 }
@@ -1186,7 +1196,7 @@ function sUnitHTML(u,key){
   const c=custoDe(u.n), url=IMG.u[norm(u.n)]?.url;
   const its=u.it.map(it=>{ const nome=typeof it==="number"?COMPLONGO[it]:it; const iu=IMG.i[norm(nome)]; return `<i title="${esc(typeof it==="number"?COMP[it][1]:it)}">${iu?`<img src="${iu}" alt="">`:""}</i>`; }).join("");
   return `<div class="unit u${c}" data-u="${key}" title="${esc(u.n)}${trDe(u.n).length?" · "+esc(trDe(u.n).join(", ")):""}${u.it.length?" · "+esc(u.it.map(it=>typeof it==="number"?COMP[it][1]:it).join(", ")):""}" ${url?`style="background-image:url('${url}')"`:""}>
-    <span class="trs">${trDe(u.n).map(trIco).join("")}</span><span class="st">${"★".repeat(u.s)}</span><span class="nm2">${esc(u.n.replace(/ \(.*\)/,""))}</span>${u.it.length?`<span class="its">${its}</span>`:""}</div>`;
+    <span class="st">${"★".repeat(u.s)}</span><span class="nm2">${esc(u.n.replace(/ \(.*\)/,""))}</span>${u.it.length?`<span class="its">${its}</span>`:""}</div>`;
 }
 function sRender(){
   if(!SM) return;
@@ -1203,7 +1213,10 @@ function sRender(){
   let h=""; for(let r=0;r<4;r++){ h+=`<div class="hr">`; for(let c=0;c<7;c++){ const p=r*7+c, x=porPos[p]; h+=`<div class="hx2" data-drop="hex:${p}">${x?sUnitHTML(x.u,"b:"+x.i):""}</div>`; } h+=`</div>`; }
   $("#s-hex").innerHTML=h;
   const sin=sSinergias();
-  $("#s-sin").innerHTML=sin.map(x=>`<div class="sn ${x.nivel?"on":""}" title="${esc(x.t)}: ${x.bp.length?x.bp.join(" / "):"sem breakpoint conhecido"}"><span class="ic">${trIco(x.t)}</span><b>${x.n}</b><span class="tn">${esc(x.t)}</span><span class="bp">${x.bp.length>1?x.bp.map(b=>`<i class="${x.n>=b?"ok":""}">${b}</i>`).join(""):""}</span></div>`).join("")||`<span class="a-cons">Coloque unidades no tabuleiro.</span>`;
+  $("#s-sin").innerHTML=sin.map(x=>{ const cor=!x.nivel?"":x.bp.length===1?"uni":x.nivel>=x.bp.length?"ouro":x.nivel>=2?"prata":"bronze";
+    const prox=x.bp.find(b=>b>x.n);
+    return `<div class="sn ${cor}" title="${esc(x.t)}: ${x.bp.length?x.bp.join(" / "):"sem breakpoint conhecido"}"><span class="hx3">${trIco(x.t)}</span>
+      <span class="sd"><span class="tn">${esc(x.t)}</span><span class="bp">${x.nivel? (x.bp.length>1?x.bp.map(b=>`<i class="${b===x.bp[x.nivel-1]?"ok":""}">${b}</i>`).join("<s>›</s>"):"") : `<i class="ok">${x.n}</i> / ${prox??"?"}`}</span></span>${x.nivel?`<b class="nn">${x.n}</b>`:""}</div>`; }).join("")||`<span class="a-cons">Coloque unidades no tabuleiro.</span>`;
   $("#s-bench").innerHTML=Array.from({length:9},(_,i)=>`<div class="bslot" data-drop="bench:${i}">${SM.bench[i]?sUnitHTML(SM.bench[i],"n:"+i):""}</div>`).join("");
   // combate, loot e encontro
   const luta=emLuta(); $("#s-luta").hidden=!luta; $("#s-hex").classList.toggle("travado",luta);
@@ -1275,14 +1288,16 @@ function sParaBanco(u,slot){
 let sDrag=null, sHover=null, sRaf=0;
 $("#arena").addEventListener("pointerdown",e=>{
   if(!SM||SM.fim||e.button>0) return;
-  const u=e.target.closest("[data-u]"), it=e.target.closest("[data-it]");
+  const u=e.target.closest("[data-u]"), it=e.target.closest("[data-it]"), lj=e.target.closest("[data-buy]");
+  if(lj){ sDrag={tipo:"loja",key:lj.dataset.buy,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,moveu:false,el:lj,g:null,zonas:null,alvo:null}; return; }
   if(!u&&!it) return;
   sDrag={tipo:u?"u":"it",key:u?u.dataset.u:it.dataset.it,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,moveu:false,el:(u||it),g:null,zonas:null,alvo:null};
 });
 function sZonas(tipo){
   // mede tudo uma vez só, no começo do arrasto; durante o movimento é só conta
   if(tipo==="it") return [...document.querySelectorAll("#s-hex [data-u],#s-bench [data-u]")].map(el=>{ const r=el.getBoundingClientRect(); return {el,r,acao:"u:"+el.dataset.u}; });
-  const z=[...document.querySelectorAll("#s-hex [data-drop],#s-bench [data-drop]")].map(el=>({el,r:el.getBoundingClientRect(),acao:el.dataset.drop}));
+  const z=[...document.querySelectorAll(`${tipo==="loja"&&emLuta()?"":"#s-hex [data-drop],"}#s-bench [data-drop]`)].map(el=>({el,r:el.getBoundingClientRect(),acao:el.dataset.drop}));
+  if(tipo==="loja") return z;
   const sh=$("#s-shopw"); z.push({el:sh,r:sh.getBoundingClientRect(),acao:"vender"});
   return z;
 }
@@ -1314,6 +1329,7 @@ window.addEventListener("pointerup",e=>{
   $("#s-shopw").classList.remove("sell-zone");
   if(d.g) d.g.remove(); if(d.el) d.el.style.opacity="";
   if(d.alvo) d.alvo.el.classList.remove("alvo");
+  if(d.tipo==="loja"){ if(!d.moveu) return; const z=sAcharZona(e.clientX,e.clientY,d.zonas); if(z) sComprar(+d.key,z.acao); else sRender(); return; }
   if(!d.moveu){ // clique
     if(d.tipo==="it"){ const i=+d.key; SM.itemSel=SM.itemSel===i?null:i; sRender(); return; }
     const u=sAchar(d.key); if(!u) return;
